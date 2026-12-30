@@ -1,0 +1,12 @@
+general:
+  name: Ten-row acceptance fixture
+  title_case: true
+  observation_grain: trip_category
+dates:
+  dayfirst: true
+anomaly:
+  enabled: true
+  methods: [threshold, iqr]
+  maximum: 5000
+  group_by: [waste_category_standardized]
+  minimum_group_size: 8

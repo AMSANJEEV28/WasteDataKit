@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Cite the precise version used and report your configuration, taxonomy and validation rule versions."
+type: software
+repository-code: "https://github.com/AMSANJEEV28/WasteDataKit"
+title: "WasteDataKit: An Open-Source Python Toolkit for Standardisation, Validation and Preprocessing of Heterogeneous Solid Waste Management Data"
+authors:
+  - family-names: Sanjeev
+    given-names: A. M.
+version: "0.1.1rc1"
+license: MIT
+keywords:
+  - solid waste management
+  - data validation
+  - preprocessing
+  - reproducibility

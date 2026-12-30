@@ -1,0 +1,148 @@
+{
+  "india": {
+    "source_rows": 36,
+    "measurements": 108,
+    "observed_numeric": 105,
+    "unresolved": 3,
+    "issues": {
+      "MISSING": 2,
+      "WDK-009": 1
+    },
+    "converted_by_basis": {
+      "collected_tpd": 34,
+      "generated_tpd": 36,
+      "processed_tpd": 35
+    },
+    "config": {
+      "dates": {
+        "period_column": "financial_year",
+        "period_kind": "year",
+        "year_start_month": 4
+      },
+      "general": {
+        "observation_grain": "state_fiscal_year_measure_daily_rate",
+        "markers": {
+          "missing": [
+            "",
+            "Not provided"
+          ]
+        }
+      },
+      "units": {
+        "allowed_source_units": [
+          "tonne"
+        ]
+      },
+      "duplicates": {
+        "mode": "key",
+        "keys": [
+          "source_row",
+          "measurement_basis"
+        ]
+      }
+    },
+    "unit": "kg per day"
+  },
+  "nyc": {
+    "source_rows": 1000,
+    "retained_records": 1000,
+    "districts": 59,
+    "complete_months": 16,
+    "start": "2025-08-01",
+    "end": "2026-11-01",
+    "forecast_panel_records": 944,
+    "omitted_from_forecast": {
+      "2025-07-01": 56
+    },
+    "open_findings": {},
+    "missing_source_cells": {
+      "month": 0,
+      "borough": 0,
+      "communitydistrict": 0,
+      "refusetonscollected": 0,
+      "papertonscollected": 0,
+      "mgptonscollected": 0,
+      "resorganicstons": 0,
+      "schoolorganictons": 427,
+      "leavesorganictons": 996,
+      "xmastreetons": 1000,
+      "otherorganicstons": 810,
+      "borough_id": 0
+    },
+    "config": {
+      "general": {
+        "observation_grain": "district_month"
+      },
+      "dates": {
+        "period_column": "month",
+        "period_kind": "month",
+        "group_by": [
+          "borough_id",
+          "communitydistrict"
+        ],
+        "check_period_gaps": true
+      },
+      "columns": {
+        "auto_detect": false
+      },
+      "units": {
+        "enabled": false
+      },
+      "duplicates": {
+        "mode": "key",
+        "keys": [
+          "borough_id",
+          "communitydistrict",
+          "month"
+        ]
+      },
+      "validation": {
+        "required": [
+          "borough_id",
+          "communitydistrict",
+          "month",
+          "refusetonscollected"
+        ],
+        "reporting_key": [
+          "borough_id",
+          "communitydistrict",
+          "month"
+        ]
+      }
+    },
+    "unit": "DSNY reported tons per district-month"
+  },
+  "input_sha256": {
+    "india-state-tpd.csv": "9a540b979de2e3d43b846715dce96ba5ba2f8d64f3545a88d0db5e21b25976a8",
+    "nyc-district-month.csv": "437b5ea16230f570686ec290e855b9a74962a3a30e706f0ecdb1aeef8261eb89"
+  },
+  "package_version": "0.1.1rc1",
+  "seed": 42,
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "x86_64",
+    "dependencies": {
+      "wastedatakit": "0.1.1rc1",
+      "pandas": "2.3.3",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "rapidfuzz": "4.0.1",
+      "pyogrio": "0.13.0",
+      "streamlit": "1.69.0",
+      "plotly": "7.3.0",
+      "matplotlib": "3.11.2",
+      "weasyprint": "70.0",
+      "pydantic": "2.14.4",
+      "PyYAML": "6.0.5",
+      "openpyxl": "3.1.5",
+      "pyarrow": "26.0.1",
+      "jinja2": "3.1.6",
+      "typer": "0.30.1"
+    }
+  }
+}

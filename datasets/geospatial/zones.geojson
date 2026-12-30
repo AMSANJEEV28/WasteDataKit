@@ -1,0 +1,380 @@
+{
+  "type": "FeatureCollection",
+  "name": "Synthetic_zones",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z01"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.0,
+              28
+            ],
+            [
+              76.1,
+              28
+            ],
+            [
+              76.1,
+              28.1
+            ],
+            [
+              76.0,
+              28.1
+            ],
+            [
+              76.0,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z02"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.1,
+              28
+            ],
+            [
+              76.2,
+              28
+            ],
+            [
+              76.2,
+              28.1
+            ],
+            [
+              76.1,
+              28.1
+            ],
+            [
+              76.1,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z03"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.2,
+              28
+            ],
+            [
+              76.3,
+              28
+            ],
+            [
+              76.3,
+              28.1
+            ],
+            [
+              76.2,
+              28.1
+            ],
+            [
+              76.2,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z04"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.3,
+              28
+            ],
+            [
+              76.4,
+              28
+            ],
+            [
+              76.4,
+              28.1
+            ],
+            [
+              76.3,
+              28.1
+            ],
+            [
+              76.3,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z05"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.4,
+              28
+            ],
+            [
+              76.5,
+              28
+            ],
+            [
+              76.5,
+              28.1
+            ],
+            [
+              76.4,
+              28.1
+            ],
+            [
+              76.4,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z06"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.5,
+              28
+            ],
+            [
+              76.6,
+              28
+            ],
+            [
+              76.6,
+              28.1
+            ],
+            [
+              76.5,
+              28.1
+            ],
+            [
+              76.5,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z07"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.6,
+              28
+            ],
+            [
+              76.7,
+              28
+            ],
+            [
+              76.7,
+              28.1
+            ],
+            [
+              76.6,
+              28.1
+            ],
+            [
+              76.6,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z08"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.7,
+              28
+            ],
+            [
+              76.8,
+              28
+            ],
+            [
+              76.8,
+              28.1
+            ],
+            [
+              76.7,
+              28.1
+            ],
+            [
+              76.7,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z09"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.8,
+              28
+            ],
+            [
+              76.9,
+              28
+            ],
+            [
+              76.9,
+              28.1
+            ],
+            [
+              76.8,
+              28.1
+            ],
+            [
+              76.8,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z10"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.9,
+              28
+            ],
+            [
+              77.0,
+              28
+            ],
+            [
+              77.0,
+              28.1
+            ],
+            [
+              76.9,
+              28.1
+            ],
+            [
+              76.9,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z11"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.0,
+              28
+            ],
+            [
+              77.1,
+              28
+            ],
+            [
+              77.1,
+              28.1
+            ],
+            [
+              77.0,
+              28.1
+            ],
+            [
+              77.0,
+              28
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

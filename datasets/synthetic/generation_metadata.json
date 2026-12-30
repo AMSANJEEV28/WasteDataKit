@@ -1,0 +1,114 @@
+{
+  "synthetic": true,
+  "clean_rows": 500,
+  "corrupted_rows": 525,
+  "realised_rates": {
+    "missing": 0.1,
+    "duplicate": 0.05,
+    "spelling": 0.08,
+    "representation": 0.1,
+    "wrong_unit": 0.03,
+    "anomaly": 0.03,
+    "coordinates": 0.02,
+    "logical": 0.05,
+    "date": 0.02,
+    "column": 0.0,
+    "case": 0.15,
+    "whitespace": 0.1
+  },
+  "exceptional_indices": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    135,
+    136,
+    137,
+    138,
+    139
+  ],
+  "profiles": [
+    {
+      "village": "Synthetic village 001",
+      "households": 191,
+      "population": 774,
+      "kg_per_capita": 0.44861339105582504,
+      "composition": [
+        0.40523585226553743,
+        0.3355224009281336,
+        0.15148303345137737,
+        0.06050192102728759,
+        0.04725679232766396
+      ],
+      "schedule": "daily",
+      "coverage": 0.85,
+      "facility": "SYN-MRF"
+    },
+    {
+      "village": "Synthetic village 002",
+      "households": 197,
+      "population": 784,
+      "kg_per_capita": 0.3501244716959103,
+      "composition": [
+        0.3539231396040028,
+        0.1842600843508827,
+        0.32585091460088117,
+        0.04525636037410126,
+        0.09070950107013222
+      ],
+      "schedule": "daily",
+      "coverage": 0.85,
+      "facility": "SYN-MRF"
+    },
+    {
+      "village": "Synthetic village 003",
+      "households": 191,
+      "population": 768,
+      "kg_per_capita": 0.3332873475545859,
+      "composition": [
+        0.3366210952397117,
+        0.26621186057064505,
+        0.19787658807571007,
+        0.11393680881459801,
+        0.08535364729933524
+      ],
+      "schedule": "daily",
+      "coverage": 0.85,
+      "facility": "SYN-MRF"
+    },
+    {
+      "village": "Synthetic village 004",
+      "households": 162,
+      "population": 672,
+      "kg_per_capita": 0.3378898626932092,
+      "composition": [
+        0.2278052035349603,
+        0.29741125033847093,
+        0.23498981781213138,
+        0.08176504192934415,
+        0.1580286863850934
+      ],
+      "schedule": "daily",
+      "coverage": 0.85,
+      "facility": "SYN-MRF"
+    },
+    {
+      "village": "Synthetic village 005",
+      "households": 175,
+      "population": 718,
+      "kg_per_capita": 0.396200218141959,
+      "composition": [
+        0.2532256245936188,
+        0.31224892009865257,
+        0.26616384531543213,
+        0.07241758084626844,
+        0.095944029146028
+      ],
+      "schedule": "daily",
+      "coverage": 0.85,
+      "facility": "SYN-MRF"
+    }
+  ],
+  "indexing": "corrupted_row_id is zero-based position. -1 means the header. Duplicate events refer to the copied parent after cell changes."
+}

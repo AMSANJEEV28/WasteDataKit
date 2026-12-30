@@ -1,0 +1,416 @@
+clean_row_id,corrupted_row_id,error_type,column,original_value,corrupted_value,injection_method,expected_action,auto_justified,seed
+SYN-0000253,252,missing,waste_quantity,50.923,,missing,review,False,42
+SYN-0000255,254,missing,waste_quantity,15.777,,missing,review,False,42
+SYN-0000050,49,missing,waste_quantity,22.496,,missing,review,False,42
+SYN-0000122,121,missing,waste_quantity,64.901,,missing,review,False,42
+SYN-0000211,210,missing,waste_quantity,72.049,,missing,review,False,42
+SYN-0000170,169,missing,waste_quantity,33.067,,missing,review,False,42
+SYN-0000094,93,missing,waste_quantity,65.52,,missing,review,False,42
+SYN-0000235,234,missing,waste_quantity,12.758,,missing,review,False,42
+SYN-0000281,280,missing,waste_quantity,68.038,,missing,review,False,42
+SYN-0000044,43,missing,waste_quantity,17.823,,missing,review,False,42
+SYN-0000021,20,missing,waste_quantity,59.349,,missing,review,False,42
+SYN-0000358,357,missing,waste_quantity,116.605,,missing,review,False,42
+SYN-0000139,138,missing,waste_quantity,103.24,,missing,review,False,42
+SYN-0000193,192,missing,waste_quantity,69.762,,missing,review,False,42
+SYN-0000409,408,missing,waste_quantity,20.754,,missing,review,False,42
+SYN-0000383,382,missing,waste_quantity,84.592,,missing,review,False,42
+SYN-0000483,482,missing,waste_quantity,91.75,,missing,review,False,42
+SYN-0000119,118,missing,waste_quantity,28.194,,missing,review,False,42
+SYN-0000287,286,missing,waste_quantity,66.764,,missing,review,False,42
+SYN-0000030,29,missing,waste_quantity,7.654,,missing,review,False,42
+SYN-0000183,182,missing,waste_quantity,105.1,,missing,review,False,42
+SYN-0000300,299,missing,waste_quantity,21.063,,missing,review,False,42
+SYN-0000164,163,missing,waste_quantity,27.381,,missing,review,False,42
+SYN-0000318,317,missing,waste_quantity,50.801,,missing,review,False,42
+SYN-0000308,307,missing,waste_quantity,86.73,,missing,review,False,42
+SYN-0000197,196,missing,waste_quantity,54.653,,missing,review,False,42
+SYN-0000449,448,missing,waste_quantity,23.743,,missing,review,False,42
+SYN-0000478,477,missing,waste_quantity,25.683,,missing,review,False,42
+SYN-0000128,127,missing,waste_quantity,49.535,,missing,review,False,42
+SYN-0000366,365,missing,waste_quantity,50.836,,missing,review,False,42
+SYN-0000225,224,missing,waste_quantity,8.013,,missing,review,False,42
+SYN-0000290,289,missing,waste_quantity,12.594,,missing,review,False,42
+SYN-0000212,211,missing,waste_quantity,54.739,,missing,review,False,42
+SYN-0000207,206,missing,waste_quantity,53.147,,missing,review,False,42
+SYN-0000048,47,missing,waste_quantity,85.434,,missing,review,False,42
+SYN-0000325,324,missing,waste_quantity,51.432,,missing,review,False,42
+SYN-0000204,203,missing,waste_quantity,33.402,,missing,review,False,42
+SYN-0000162,161,missing,waste_quantity,50.502,,missing,review,False,42
+SYN-0000399,398,missing,waste_quantity,22.12,,missing,review,False,42
+SYN-0000382,381,missing,waste_quantity,58.726,,missing,review,False,42
+SYN-0000095,94,missing,waste_quantity,54.858,,missing,review,False,42
+SYN-0000419,418,missing,waste_quantity,17.586,,missing,review,False,42
+SYN-0000077,76,missing,waste_quantity,76.424,,missing,review,False,42
+SYN-0000184,183,missing,waste_quantity,3.657,,missing,review,False,42
+SYN-0000019,18,missing,waste_quantity,8.994,,missing,review,False,42
+SYN-0000025,24,missing,waste_quantity,38.008,,missing,review,False,42
+SYN-0000438,437,missing,waste_quantity,47.054,,missing,review,False,42
+SYN-0000394,393,missing,waste_quantity,21.858,,missing,review,False,42
+SYN-0000432,431,missing,waste_quantity,53.968,,missing,review,False,42
+SYN-0000414,413,missing,waste_quantity,19.321,,missing,review,False,42
+SYN-0000146,145,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000133,132,spelling,waste_category,Paper and cardboard,Pper and cardboard,spelling,review,False,42
+SYN-0000183,182,spelling,waste_category,Paper and cardboard,Pper and cardboard,spelling,review,False,42
+SYN-0000475,474,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000354,353,spelling,waste_category,Glass,Gass,spelling,review,False,42
+SYN-0000274,273,spelling,waste_category,Glass,Gass,spelling,review,False,42
+SYN-0000125,124,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000256,255,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000213,212,spelling,waste_category,Paper and cardboard,Pper and cardboard,spelling,review,False,42
+SYN-0000092,91,spelling,waste_category,Plastic,Pastic,spelling,review,False,42
+SYN-0000176,175,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000364,363,spelling,waste_category,Glass,Gass,spelling,review,False,42
+SYN-0000357,356,spelling,waste_category,Plastic,Pastic,spelling,review,False,42
+SYN-0000310,309,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000266,265,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000006,5,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000439,438,spelling,waste_category,Glass,Gass,spelling,review,False,42
+SYN-0000397,396,spelling,waste_category,Plastic,Pastic,spelling,review,False,42
+SYN-0000296,295,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000289,288,spelling,waste_category,Glass,Gass,spelling,review,False,42
+SYN-0000491,490,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000019,18,spelling,waste_category,Glass,Gass,spelling,review,False,42
+SYN-0000476,475,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000463,462,spelling,waste_category,Paper and cardboard,Pper and cardboard,spelling,review,False,42
+SYN-0000036,35,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000141,140,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000207,206,spelling,waste_category,Plastic,Pastic,spelling,review,False,42
+SYN-0000080,79,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000400,399,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000251,250,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000045,44,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000115,114,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000311,310,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000305,304,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000163,162,spelling,waste_category,Paper and cardboard,Pper and cardboard,spelling,review,False,42
+SYN-0000351,350,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000498,497,spelling,waste_category,Paper and cardboard,Pper and cardboard,spelling,review,False,42
+SYN-0000151,150,spelling,waste_category,Organic,Oganic,spelling,review,False,42
+SYN-0000190,189,spelling,waste_category,Metal,Mtal,spelling,review,False,42
+SYN-0000467,466,spelling,waste_category,Plastic,Pastic,spelling,review,False,42
+SYN-0000319,318,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000390,389,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000311,310,case,waste_category,Oganic,OGANIC,case,standardize,True,42
+SYN-0000141,140,case,waste_category,Oganic,OGANIC,case,standardize,True,42
+SYN-0000316,315,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000308,307,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000276,275,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000489,488,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000019,18,case,waste_category,Gass,GASS,case,standardize,True,42
+SYN-0000136,135,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000368,367,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000152,151,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000263,262,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000392,391,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000396,395,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000105,104,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000038,37,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000389,388,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000070,69,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000441,440,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000295,294,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000032,31,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000344,343,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000139,138,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000172,171,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000112,111,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000442,441,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000498,497,case,waste_category,Pper and cardboard,PPER AND CARDBOARD,case,standardize,True,42
+SYN-0000307,306,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000293,292,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000485,484,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000175,174,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000456,455,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000437,436,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000202,201,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000119,118,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000095,94,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000155,154,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000106,105,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000384,383,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000200,199,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000237,236,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000285,284,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000299,298,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000434,433,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000428,427,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000353,352,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000157,156,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000472,471,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000022,21,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000313,312,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000118,117,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000309,308,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000331,330,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000304,303,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000338,337,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000016,15,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000213,212,case,waste_category,Pper and cardboard,PPER AND CARDBOARD,case,standardize,True,42
+SYN-0000366,365,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000123,122,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000352,351,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000345,344,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000194,193,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000193,192,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000222,221,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000425,424,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000122,121,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000481,480,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000212,211,case,waste_category,Plastic,PLASTIC,case,standardize,True,42
+SYN-0000059,58,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000145,144,case,waste_category,Metal,METAL,case,standardize,True,42
+SYN-0000249,248,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000391,390,case,waste_category,Organic,ORGANIC,case,standardize,True,42
+SYN-0000318,317,case,waste_category,Paper and cardboard,PAPER AND CARDBOARD,case,standardize,True,42
+SYN-0000414,413,case,waste_category,Glass,GLASS,case,standardize,True,42
+SYN-0000089,88,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000381,380,whitespace,village_name,Synthetic village 002,  Synthetic village 002  ,whitespace,standardize,True,42
+SYN-0000455,454,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000359,358,whitespace,village_name,Synthetic village 002,  Synthetic village 002  ,whitespace,standardize,True,42
+SYN-0000061,60,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000319,318,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000472,471,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000147,146,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000221,220,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000170,169,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000456,455,whitespace,village_name,Synthetic village 002,  Synthetic village 002  ,whitespace,standardize,True,42
+SYN-0000469,468,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000376,375,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000014,13,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000051,50,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000462,461,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000022,21,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000405,404,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000071,70,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000345,344,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000414,413,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000370,369,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000104,103,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000003,2,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000300,299,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000074,73,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000451,450,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000015,14,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000318,317,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000065,64,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000161,160,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000075,74,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000218,217,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000237,236,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000229,228,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000231,230,whitespace,village_name,Synthetic village 002,  Synthetic village 002  ,whitespace,standardize,True,42
+SYN-0000013,12,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000482,481,whitespace,village_name,Synthetic village 002,  Synthetic village 002  ,whitespace,standardize,True,42
+SYN-0000141,140,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000073,72,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000124,123,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000321,320,whitespace,village_name,Synthetic village 005,  Synthetic village 005  ,whitespace,standardize,True,42
+SYN-0000277,276,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000342,341,whitespace,village_name,Synthetic village 004,  Synthetic village 004  ,whitespace,standardize,True,42
+SYN-0000155,154,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000186,185,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000489,488,whitespace,village_name,Synthetic village 003,  Synthetic village 003  ,whitespace,standardize,True,42
+SYN-0000158,157,whitespace,village_name,Synthetic village 002,  Synthetic village 002  ,whitespace,standardize,True,42
+SYN-0000329,328,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000328,327,whitespace,village_name,Synthetic village 001,  Synthetic village 001  ,whitespace,standardize,True,42
+SYN-0000032,31,representation,waste_quantity,44.036,44036.0,representation,standardize,True,42
+SYN-0000018,17,representation,waste_quantity,33.352,33352.0,representation,standardize,True,42
+SYN-0000027,26,representation,waste_quantity,95.702,95702.0,representation,standardize,True,42
+SYN-0000324,323,representation,waste_quantity,13.321,13321.0,representation,standardize,True,42
+SYN-0000293,292,representation,waste_quantity,57.396,57396.0,representation,standardize,True,42
+SYN-0000317,316,representation,waste_quantity,52.1,52100.0,representation,standardize,True,42
+SYN-0000029,28,representation,waste_quantity,33.591,33591.0,representation,standardize,True,42
+SYN-0000222,221,representation,waste_quantity,50.348,50348.0,representation,standardize,True,42
+SYN-0000104,103,representation,waste_quantity,15.314,15314.0,representation,standardize,True,42
+SYN-0000062,61,representation,waste_quantity,44.398,44398.0,representation,standardize,True,42
+SYN-0000080,79,representation,waste_quantity,41.239,41239.0,representation,standardize,True,42
+SYN-0000198,197,representation,waste_quantity,60.643,60643.0,representation,standardize,True,42
+SYN-0000264,263,representation,waste_quantity,18.44,18440.0,representation,standardize,True,42
+SYN-0000081,80,representation,waste_quantity,77.047,77047.0,representation,standardize,True,42
+SYN-0000448,447,representation,waste_quantity,41.851,41851.0,representation,standardize,True,42
+SYN-0000249,248,representation,waste_quantity,8.036,8036.0,representation,standardize,True,42
+SYN-0000446,445,representation,waste_quantity,73.265,73265.0,representation,standardize,True,42
+SYN-0000350,349,representation,waste_quantity,42.983,42983.0,representation,standardize,True,42
+SYN-0000288,287,representation,waste_quantity,28.632,28632.0,representation,standardize,True,42
+SYN-0000068,67,representation,waste_quantity,25.09,25090.0,representation,standardize,True,42
+SYN-0000228,227,representation,waste_quantity,55.74,55740.0,representation,standardize,True,42
+SYN-0000337,336,representation,waste_quantity,39.631,39631.0,representation,standardize,True,42
+SYN-0000087,86,representation,waste_quantity,92.299,92299.0,representation,standardize,True,42
+SYN-0000307,306,representation,waste_quantity,33.734,33734.0,representation,standardize,True,42
+SYN-0000485,484,representation,waste_quantity,6.422,6422.0,representation,standardize,True,42
+SYN-0000178,177,representation,waste_quantity,29.302,29302.0,representation,standardize,True,42
+SYN-0000346,345,representation,waste_quantity,88.943,88943.0,representation,standardize,True,42
+SYN-0000474,473,representation,waste_quantity,14.729,14729.0,representation,standardize,True,42
+SYN-0000031,30,representation,waste_quantity,63.216,63216.0,representation,standardize,True,42
+SYN-0000457,456,representation,waste_quantity,60.363,60363.0,representation,standardize,True,42
+SYN-0000376,375,representation,waste_quantity,107.383,107383.0,representation,standardize,True,42
+SYN-0000149,148,representation,waste_quantity,13.329,13329.0,representation,standardize,True,42
+SYN-0000053,52,representation,waste_quantity,35.221,35221.0,representation,standardize,True,42
+SYN-0000380,379,representation,waste_quantity,7.787,7787.0,representation,standardize,True,42
+SYN-0000295,294,representation,waste_quantity,27.433,27433.0,representation,standardize,True,42
+SYN-0000500,499,representation,waste_quantity,32.445,32445.0,representation,standardize,True,42
+SYN-0000314,313,representation,waste_quantity,36.408,36408.0,representation,standardize,True,42
+SYN-0000047,46,representation,waste_quantity,132.128,132128.0,representation,standardize,True,42
+SYN-0000460,459,representation,waste_quantity,13.007,13007.0,representation,standardize,True,42
+SYN-0000296,295,representation,waste_quantity,29.753,29753.0,representation,standardize,True,42
+SYN-0000384,383,representation,waste_quantity,4.992,4992.0,representation,standardize,True,42
+SYN-0000332,331,representation,waste_quantity,53.683,53683.0,representation,standardize,True,42
+SYN-0000051,50,representation,waste_quantity,136.531,136531.0,representation,standardize,True,42
+SYN-0000064,63,representation,waste_quantity,27.097,27097.0,representation,standardize,True,42
+SYN-0000052,51,representation,waste_quantity,117.021,117021.0,representation,standardize,True,42
+SYN-0000137,136,representation,waste_quantity,133.801,133801.0,representation,standardize,True,42
+SYN-0000276,275,representation,waste_quantity,111.809,111809.0,representation,standardize,True,42
+SYN-0000008,7,representation,waste_quantity,43.964,43964.0,representation,standardize,True,42
+SYN-0000241,240,representation,waste_quantity,40.525,40525.0,representation,standardize,True,42
+SYN-0000101,100,representation,waste_quantity,116.892,116892.0,representation,standardize,True,42
+SYN-0000032,31,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000018,17,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000027,26,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000324,323,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000293,292,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000317,316,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000029,28,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000222,221,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000104,103,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000062,61,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000080,79,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000198,197,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000264,263,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000081,80,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000448,447,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000249,248,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000446,445,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000350,349,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000288,287,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000068,67,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000228,227,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000337,336,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000087,86,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000307,306,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000485,484,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000178,177,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000346,345,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000474,473,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000031,30,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000457,456,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000376,375,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000149,148,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000053,52,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000380,379,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000295,294,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000500,499,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000314,313,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000047,46,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000460,459,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000296,295,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000384,383,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000332,331,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000051,50,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000064,63,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000052,51,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000137,136,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000276,275,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000008,7,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000241,240,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000101,100,representation,quantity_unit,kg,g,representation,standardize,True,42
+SYN-0000335,334,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000296,295,wrong_unit,quantity_unit,g,kg,wrong_unit,review,False,42
+SYN-0000238,237,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000427,426,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000176,175,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000389,388,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000083,82,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000433,432,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000053,52,wrong_unit,quantity_unit,g,kg,wrong_unit,review,False,42
+SYN-0000271,270,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000230,229,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000014,13,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000079,78,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000198,197,wrong_unit,quantity_unit,g,kg,wrong_unit,review,False,42
+SYN-0000261,260,wrong_unit,quantity_unit,kg,g,wrong_unit,review,False,42
+SYN-0000306,305,anomaly,waste_quantity,51.639,2267.2227091441887,anomaly,review,False,42
+SYN-0000339,338,anomaly,waste_quantity,29.171,1183.8254722890983,anomaly,review,False,42
+SYN-0000497,496,anomaly,waste_quantity,72.032,1679.7317852801914,anomaly,review,False,42
+SYN-0000224,223,anomaly,waste_quantity,9.991,350.2223517458118,anomaly,review,False,42
+SYN-0000468,467,anomaly,waste_quantity,64.723,1685.1816506011298,anomaly,review,False,42
+SYN-0000107,106,anomaly,waste_quantity,41.128,495.18009004361846,anomaly,review,False,42
+SYN-0000429,428,anomaly,waste_quantity,30.238,1468.0246067615426,anomaly,review,False,42
+SYN-0000124,123,anomaly,waste_quantity,28.249,928.9939272592994,anomaly,review,False,42
+SYN-0000220,219,anomaly,waste_quantity,12.992,451.3477817119905,anomaly,review,False,42
+SYN-0000231,230,anomaly,waste_quantity,82.299,2863.665648788997,anomaly,review,False,42
+SYN-0000027,26,anomaly,waste_quantity,95702.0,3150928.5851668627,anomaly,review,False,42
+SYN-0000460,459,anomaly,waste_quantity,13007.0,299444.78804486495,anomaly,review,False,42
+SYN-0000315,314,anomaly,waste_quantity,13.291,650.1942944938131,anomaly,review,False,42
+SYN-0000283,282,anomaly,waste_quantity,77.722,2768.721869585493,anomaly,review,False,42
+SYN-0000145,144,anomaly,waste_quantity,33.825,1268.2687707880345,anomaly,review,False,42
+SYN-0000175,174,coordinates,latitude,28.05243017021959,125.0,coordinates,review,False,42
+SYN-0000171,170,coordinates,latitude,28.066974250373896,125.0,coordinates,review,False,42
+SYN-0000440,439,coordinates,latitude,28.018259280621017,125.0,coordinates,review,False,42
+SYN-0000032,31,coordinates,latitude,28.075373485688843,125.0,coordinates,review,False,42
+SYN-0000143,142,coordinates,latitude,28.073941367542698,125.0,coordinates,review,False,42
+SYN-0000165,164,coordinates,latitude,28.079345546955835,125.0,coordinates,review,False,42
+SYN-0000309,308,coordinates,latitude,28.019934265374985,125.0,coordinates,review,False,42
+SYN-0000483,482,coordinates,latitude,28.019911206963965,125.0,coordinates,review,False,42
+SYN-0000225,224,coordinates,latitude,28.026587205108154,125.0,coordinates,review,False,42
+SYN-0000067,66,coordinates,latitude,28.08079878155935,125.0,coordinates,review,False,42
+SYN-0000327,326,logical,households_served,163,194,logical,review,False,42
+SYN-0000125,124,logical,households_served,145,178,logical,review,False,42
+SYN-0000457,456,logical,households_served,172,200,logical,review,False,42
+SYN-0000439,438,logical,households_served,159,194,logical,review,False,42
+SYN-0000032,31,logical,households_served,172,200,logical,review,False,42
+SYN-0000050,49,logical,households_served,145,178,logical,review,False,42
+SYN-0000305,304,logical,households_served,167,194,logical,review,False,42
+SYN-0000430,429,logical,households_served,166,194,logical,review,False,42
+SYN-0000366,365,logical,households_served,134,165,logical,review,False,42
+SYN-0000141,140,logical,households_served,143,165,logical,review,False,42
+SYN-0000086,85,logical,households_served,167,194,logical,review,False,42
+SYN-0000176,175,logical,households_served,161,194,logical,review,False,42
+SYN-0000452,451,logical,households_served,167,194,logical,review,False,42
+SYN-0000371,370,logical,households_served,148,178,logical,review,False,42
+SYN-0000320,319,logical,households_served,145,165,logical,review,False,42
+SYN-0000284,283,logical,households_served,161,200,logical,review,False,42
+SYN-0000448,447,logical,households_served,155,178,logical,review,False,42
+SYN-0000097,96,logical,households_served,147,178,logical,review,False,42
+SYN-0000304,303,logical,households_served,167,194,logical,review,False,42
+SYN-0000482,481,logical,households_served,166,200,logical,review,False,42
+SYN-0000131,130,logical,households_served,161,200,logical,review,False,42
+SYN-0000122,121,logical,households_served,145,178,logical,review,False,42
+SYN-0000165,164,logical,households_served,162,194,logical,review,False,42
+SYN-0000078,77,logical,households_served,147,194,logical,review,False,42
+SYN-0000072,71,logical,households_served,150,178,logical,review,False,42
+SYN-0000160,159,date,collection_date,2025-01-07,2025-02-31,date,review,False,42
+SYN-0000355,354,date,collection_date,2025-01-15,2025-02-31,date,review,False,42
+SYN-0000284,283,date,collection_date,2025-01-12,2025-02-31,date,review,False,42
+SYN-0000469,468,date,collection_date,2025-01-19,2025-02-31,date,review,False,42
+SYN-0000035,34,date,collection_date,2025-01-02,2025-02-31,date,review,False,42
+SYN-0000104,103,date,collection_date,2025-01-05,2025-02-31,date,review,False,42
+SYN-0000473,472,date,collection_date,2025-01-19,2025-02-31,date,review,False,42
+SYN-0000366,365,date,collection_date,2025-01-15,2025-02-31,date,review,False,42
+SYN-0000223,222,date,collection_date,2025-01-09,2025-02-31,date,review,False,42
+SYN-0000354,353,date,collection_date,2025-01-15,2025-02-31,date,review,False,42
+SYN-0000144,500,duplicate,*,SYN-0000144,SYN-0000144,copy corrupted row,review,False,42
+SYN-0000204,501,duplicate,*,SYN-0000204,SYN-0000204,copy corrupted row,review,False,42
+SYN-0000225,502,duplicate,*,SYN-0000225,SYN-0000225,copy corrupted row,review,False,42
+SYN-0000117,503,duplicate,*,SYN-0000117,SYN-0000117,copy corrupted row,review,False,42
+SYN-0000005,504,duplicate,*,SYN-0000005,SYN-0000005,copy corrupted row,review,False,42
+SYN-0000267,505,duplicate,*,SYN-0000267,SYN-0000267,copy corrupted row,review,False,42
+SYN-0000234,506,duplicate,*,SYN-0000234,SYN-0000234,copy corrupted row,review,False,42
+SYN-0000263,507,duplicate,*,SYN-0000263,SYN-0000263,copy corrupted row,review,False,42
+SYN-0000275,508,duplicate,*,SYN-0000275,SYN-0000275,copy corrupted row,review,False,42
+SYN-0000246,509,duplicate,*,SYN-0000246,SYN-0000246,copy corrupted row,review,False,42
+SYN-0000484,510,duplicate,*,SYN-0000484,SYN-0000484,copy corrupted row,review,False,42
+SYN-0000481,511,duplicate,*,SYN-0000481,SYN-0000481,copy corrupted row,review,False,42
+SYN-0000132,512,duplicate,*,SYN-0000132,SYN-0000132,copy corrupted row,review,False,42
+SYN-0000329,513,duplicate,*,SYN-0000329,SYN-0000329,copy corrupted row,review,False,42
+SYN-0000455,514,duplicate,*,SYN-0000455,SYN-0000455,copy corrupted row,review,False,42
+SYN-0000439,515,duplicate,*,SYN-0000439,SYN-0000439,copy corrupted row,review,False,42
+SYN-0000307,516,duplicate,*,SYN-0000307,SYN-0000307,copy corrupted row,review,False,42
+SYN-0000034,517,duplicate,*,SYN-0000034,SYN-0000034,copy corrupted row,review,False,42
+SYN-0000202,518,duplicate,*,SYN-0000202,SYN-0000202,copy corrupted row,review,False,42
+SYN-0000444,519,duplicate,*,SYN-0000444,SYN-0000444,copy corrupted row,review,False,42
+SYN-0000446,520,duplicate,*,SYN-0000446,SYN-0000446,copy corrupted row,review,False,42
+SYN-0000279,521,duplicate,*,SYN-0000279,SYN-0000279,copy corrupted row,review,False,42
+SYN-0000088,522,duplicate,*,SYN-0000088,SYN-0000088,copy corrupted row,review,False,42
+SYN-0000017,523,duplicate,*,SYN-0000017,SYN-0000017,copy corrupted row,review,False,42
+SYN-0000281,524,duplicate,*,SYN-0000281,SYN-0000281,copy corrupted row,review,False,42

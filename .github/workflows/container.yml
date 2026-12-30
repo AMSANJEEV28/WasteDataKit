@@ -1,0 +1,36 @@
+name: Container verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Resolve local-only configuration
+        run: docker compose config --quiet
+      - name: Build and start the service
+        run: docker compose up --build --detach --wait --wait-timeout 150
+      - name: Check Streamlit readiness, non-root runtime and export
+        run: |
+          curl -fsS http://127.0.0.1:8501/_stcore/health
+          docker compose exec -T workspace wdk --version
+          docker compose exec -T workspace python - <<'PY'
+          import os, tempfile, zipfile
+          from pathlib import Path
+          import wastedatakit as w
+          assert os.getuid() != 0
+          r = w.clean(w.generate_synthetic(n_records=100, seed=42).corrupted)
+          assert len(r.cleaned_data) == 105
+          with tempfile.TemporaryDirectory() as temp:
+              z = r.export_bundle(Path(temp) / "verified.zip")
+              with zipfile.ZipFile(z) as archive:
+                  assert archive.testzip() is None
+                  assert archive.read("WasteDataKit_Output/quality_report.pdf").startswith(b"%PDF")
+          PY
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down --remove-orphans

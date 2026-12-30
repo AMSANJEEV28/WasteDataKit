@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wastedatakit"
+version = "0.1.1rc1"
+description = "Reproducible standardisation and validation of heterogeneous solid waste data"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name="A. M. Sanjeev"}]
+dependencies = ["numpy>=1.26,<3","pandas>=2.2,<3","pydantic>=2.7,<3","PyYAML>=6","rapidfuzz>=3.6","openpyxl>=3.1","defusedxml>=0.7","typer>=0.16","rich>=13","jinja2>=3.1","tzdata"]
+[project.optional-dependencies]
+geo = ["geopandas>=1.0","shapely>=2.1","pyproj>=3.6","pyogrio>=0.9"]
+ml = ["scikit-learn>=1.5,<2","scipy>=1.12"]
+report = ["matplotlib>=3.10","weasyprint>=66"]
+parquet = ["pyarrow>=17"]
+app = ["streamlit>=1.51,<2","plotly>=6","wastedatakit[geo,ml,report,parquet]"]
+all = ["wastedatakit[app]"]
+dev = ["pytest>=8","pytest-cov","hypothesis","ruff","mypy","mkdocs-material>=9.5,<10","mkdocs>=1.6,<2","build","hatchling","nbformat","nbclient","ipykernel","pypdf"]
+[project.urls]
+Repository = "https://github.com/AMSANJEEV28/WasteDataKit"
+Issues = "https://github.com/AMSANJEEV28/WasteDataKit/issues"
+Documentation = "https://github.com/AMSANJEEV28/WasteDataKit/tree/main/docs"
+
+[project.scripts]
+wdk = "wastedatakit.cli:app"
+[tool.hatch.build.targets.wheel]
+packages = ["src/wastedatakit"]
+[tool.hatch.build.targets.sdist]
+exclude = ["/site","/outputs","/dist","/.git","/.venv","/.hypothesis","/.coverage*","/.mypy_cache","/.pytest_cache","/.ruff_cache","**/__pycache__"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+[tool.mypy]
+ignore_missing_imports = true
+python_version = "3.11"
+warn_unused_ignores = true
+check_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]

@@ -1,0 +1,886 @@
+rules:
+- rule_id: WDK-001
+  name: Negative collected waste
+  required: waste_collected_kg
+  scope: Measurement
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: Negative collection total in kg. A reversal may require a separate accounting
+    record.
+  grain: any row with comparable fields
+  units: kg
+- rule_id: WDK-002
+  name: Negative generated waste
+  required: waste_generated_kg
+  scope: Measurement
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: Negative generation total in kg. Verify the sign and reference period.
+  grain: any row with comparable fields
+  units: kg
+- rule_id: WDK-003
+  name: Negative recycled waste
+  required: waste_recycled_kg
+  scope: Measurement
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: Recycled output below zero kg. Verify returns and adjustments.
+  grain: any row with comparable fields
+  units: kg
+- rule_id: WDK-004
+  name: Negative disposed waste
+  required: waste_disposed_kg
+  scope: Measurement
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: Disposal quantity below zero kg. Check the receiving facility log.
+  grain: any row with comparable fields
+  units: kg
+- rule_id: WDK-005
+  name: Missing unit for a quantity
+  required: unit_status
+  scope: Measurement
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: A parseable quantity has no inline, header, field or explicitly declared
+    default unit.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-006
+  name: Unsupported unit
+  required: unit_status
+  scope: Measurement
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: The stated unit is outside the table of known or declared regional units.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-007
+  name: Incompatible or conflicting units
+  required: unit_status
+  scope: Measurement
+  dimension: validity
+  severity: error
+  version: 0.1.1
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: A known dimension is incompatible or stated units disagree with each other or with the allowed source units.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-008
+  name: Non-finite measurement
+  required: numeric fields
+  scope: Measurement
+  dimension: validity
+  severity: critical
+  version: 0.1.0
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: A recognised numerical column contains infinity or a value beyond floating-point
+    range.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-009
+  name: Invalid number or waste quantity
+  required: numeric fields
+  scope: Measurement
+  dimension: validity
+  severity: error
+  version: 0.1.1
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: Invalid notation, compound reading, unresolved approximation or interval, fractional demographic
+    counts or negative generic/component waste. A declared daily limit also applies
+    when duration is available.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-010
+  name: Zero requires contextual review
+  required: numeric fields
+  scope: Measurement
+  dimension: validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Check source notation, dimensional unit and sign before editing.
+  logic: A zero quantity is flagged only if validation.zero_review is enabled. Real
+    zeroes can be correct.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-011
+  name: Unknown waste category
+  required: category_match_method
+  scope: Classification
+  dimension: validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Check the raw description against the taxonomy and confirm the material
+    or stream.
+  logic: The material dictionary has no resolution or the proposed mapping was rejected.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-012
+  name: Unresolved category suggestion
+  required: category_match_method
+  scope: Classification
+  dimension: validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Check the raw description against the taxonomy and confirm the material
+    or stream.
+  logic: A fuzzy, phrase or multi-material match needs a decision. No proposed label
+    is applied.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-013
+  name: Category and subcategory disagree
+  required: waste_category_standardized waste_subcategory
+  scope: Classification
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Check the raw description against the taxonomy and confirm the material
+    or stream.
+  logic: The supplied subcategory is absent from the identified parent's child list.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-014
+  name: Unrecognised material description
+  required: material_type
+  scope: Classification
+  dimension: validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Check the raw description against the taxonomy and confirm the material
+    or stream.
+  logic: The material description itself requires review under the active taxonomy.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-015
+  name: Stream and classification disagree
+  required: waste_stream waste_category_standardized
+  scope: Classification
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Check the raw description against the taxonomy and confirm the material
+    or stream.
+  logic: A material falls outside the locally declared validation.stream_materials
+    list for its stream.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-016
+  name: Negative population
+  required: population
+  scope: Households
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Population below zero persons.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-017
+  name: Negative household count
+  required: household fields
+  scope: Households
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Any household count below zero households.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-018
+  name: Fractional household count
+  required: household fields
+  scope: Households
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Nonintegral household counts. Survey-weighted estimates may be fractional.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-019
+  name: Served exceeds registered
+  required: households_served households_registered
+  scope: Households
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Served households exceed registered households. Service may include unregistered
+    users.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-020
+  name: Segregating exceeds eligible
+  required: households_segregating eligible_households
+  scope: Households
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Segregating households exceed eligible_households or the declared household_count
+    fallback.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-021
+  name: Missed exceeds household count
+  required: households_missed household_count
+  scope: Households
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Missed households exceed the household count.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-022
+  name: Coverage outside 0–100 percent
+  required: coverage_percent
+  scope: Households
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Coverage is outside 0–100 percent or the served count lies outside the total
+    if coverage is absent.
+  grain: any row with comparable fields
+  units: percentage points
+- rule_id: WDK-023
+  name: Served and missed do not sum to total
+  required: households_served households_missed household_count
+  scope: Households
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Served plus missed differs from household_count only when validation.exclusive_households
+    is true.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-024
+  name: Invalid or missing per-capita denominator
+  required: waste_generated_kg population
+  scope: Households
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Generated mass is observed and the supplied population field is missing or
+    nonpositive.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-025
+  name: Unusual persons per household
+  required: population household_count
+  scope: Households
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Confirm eligible households, registration and period boundaries.
+  logic: Population exceeds household_count times validation.max_people_per_household.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-026
+  name: Invalid date or time
+  required: date fields
+  scope: Time
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check the source calendar, shift, timezone and reporting schedule.
+  logic: An observed date, timestamp or clock time cannot be parsed under the declared
+    convention.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-027
+  name: Ambiguous date
+  required: date fields
+  scope: Time
+  dimension: validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Check the source calendar, shift, timezone and reporting schedule.
+  logic: Both calendar orders are viable or the declared local timezone has a clock
+    transition.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-028
+  name: Future observation
+  required: date fields
+  scope: Time
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Check the source calendar, shift, timezone and reporting schedule.
+  logic: An observation follows dates.reference_date, compared by the local ISO calendar
+    date.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-029
+  name: Negative collection duration
+  required: collection_duration_min
+  scope: Time
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check the source calendar, shift, timezone and reporting schedule.
+  logic: Recorded collection duration is negative in minutes.
+  grain: any row with comparable fields
+  units: minutes
+- rule_id: WDK-030
+  name: Invalid reporting period
+  required: reporting_period_start and reporting_period_end or a declared period label
+  scope: Time
+  dimension: consistency
+  severity: error
+  version: 0.1.1
+  recommendation: Check the source calendar, shift, timezone and reporting schedule.
+  logic: The period label is invalid, the end precedes the start or time awareness differs.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-031
+  name: Irregular or missing reporting interval
+  required: collection_date or a declared period label
+  scope: Time
+  dimension: consistency
+  severity: warning
+  version: 0.1.1
+  recommendation: Check the source calendar, shift, timezone and reporting schedule.
+  logic: A gap differs from dates.interval_days after sorting within dates.group_by.
+    Repeated times give zero gap. A configured calendar can instead compare successive month, quarter or year labels.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-032
+  name: Repeated reporting key and period
+  required: declared reporting key
+  scope: Time
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Check the source calendar, shift, timezone and reporting schedule.
+  logic: A complete validation.reporting_key tuple occurs more than once. Include
+    period fields in the key.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-033
+  name: Collection end before start or timezone mismatch
+  required: collection_start collection_end
+  scope: Time
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Check the source calendar, shift, timezone and reporting schedule.
+  logic: The collection end precedes its start or timezone awareness differs. Confirm
+    possible overnight shifts.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-034
+  name: Negative travel distance
+  required: distance_travelled_km
+  scope: Operations
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: Negative reported travel distance in km.
+  grain: any row with comparable fields
+  units: km
+- rule_id: WDK-035
+  name: Load exceeds applicable capacity
+  required: vehicle_load_kg vehicle_capacity_kg
+  scope: Operations
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: For a vehicle trip use one capacity. Otherwise compare load with capacity
+    times the positive integral trip count.
+  grain: trip or capacity-adjusted total
+  units: kg
+- rule_id: WDK-036
+  name: Non-positive vehicle capacity
+  required: vehicle_capacity_kg
+  scope: Operations
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: Vehicle capacity is zero or negative in kg.
+  grain: any row with comparable fields
+  units: kg
+- rule_id: WDK-037
+  name: Negative fuel use
+  required: fuel_consumption_l
+  scope: Operations
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: Fuel consumption is negative in litres.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-038
+  name: Invalid trip count
+  required: number_of_trips
+  scope: Operations
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: Trip count is negative or nonintegral. Zero can represent an idle day.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-039
+  name: Negative worker count
+  required: number_of_workers
+  scope: Operations
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: The declared worker count is negative.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-040
+  name: Positive collection despite failure status
+  required: waste_collected_kg collection_status
+  scope: Operations
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: Positive kg collection paired with a declared failure, cancellation or explicit
+    noncollection.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-041
+  name: Zero duration with positive collection
+  required: collection_duration_min waste_collected_kg
+  scope: Operations
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: Duration equals zero minutes despite positive collected mass.
+  grain: any row with comparable fields
+  units: minutes
+- rule_id: WDK-042
+  name: Travel speed above configured limit
+  required: distance_travelled_km collection_duration_min
+  scope: Operations
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: Distance times 60 exceeds validation.max_speed times positive duration in
+    minutes.
+  grain: any row with comparable fields
+  units: km/h
+- rule_id: WDK-043
+  name: Aggregated vehicle load and trip sum disagree
+  required: vehicle_load_kg trip_load_sum_kg
+  scope: Operations
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Verify trip grain, logs and declared vehicle limits.
+  logic: Absolute difference between vehicle_load_kg and trip_load_sum_kg exceeds
+    the mass tolerance.
+  grain: any row with comparable fields
+  units: kg
+- rule_id: WDK-044
+  name: Composition fraction outside 0–100 percent
+  required: composition columns
+  scope: Material balance
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Reconcile matched batches, stock movements and losses in kg.
+  logic: An applicable composition percentage is outside 0–100 percentage points.
+  grain: any row with comparable fields
+  units: percentage points
+- rule_id: WDK-045
+  name: Complete composition does not total 100 percent
+  required: declared composition
+  scope: Material balance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Reconcile matched batches, stock movements and losses in kg.
+  logic: The complete validation.composition list differs from 100 by more than the
+    percentage tolerance.
+  grain: any row with comparable fields
+  units: percentage points
+- rule_id: WDK-046
+  name: Component mass sum differs from total
+  required: total_mass_kg declared masses
+  scope: Material balance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Reconcile matched batches, stock movements and losses in kg.
+  logic: The complete validation.masses list differs from total_mass_kg beyond the
+    mass tolerance.
+  grain: any row with comparable fields
+  units: kg
+- rule_id: WDK-047
+  name: Recycled mass exceeds available stock
+  required: waste_recycled_kg input_kg opening_stock_kg
+  scope: Material balance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Reconcile matched batches, stock movements and losses in kg.
+  logic: Recycled mass exceeds input plus opening inventory with tolerance. Enable
+    validation.matched_balance.
+  grain: matched material flow
+  units: kg
+- rule_id: WDK-048
+  name: Output exceeds net available input
+  required: output_kg input_kg opening_stock_kg closing_stock_kg
+  scope: Material balance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Reconcile matched batches, stock movements and losses in kg.
+  logic: Output exceeds input plus opening stock less closing stock with tolerance.
+    Require matched boundaries.
+  grain: matched material flow
+  units: kg
+- rule_id: WDK-049
+  name: Batch inputs and outputs do not balance
+  required: batch_id input_kg opening_stock_kg output_kg closing_stock_kg losses_kg
+  scope: Material balance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Reconcile matched batches, stock movements and losses in kg.
+  logic: A named batch has a residual above tolerance in absolute kg after output,
+    closing stock and losses.
+  grain: matched material flow
+  units: kg
+- rule_id: WDK-050
+  name: Unexplained mass balance residual
+  required: input_kg opening_stock_kg output_kg closing_stock_kg losses_kg
+  scope: Material balance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Reconcile matched batches, stock movements and losses in kg.
+  logic: The absolute residual input + opening stock − output − closing stock − losses
+    exceeds the mass tolerance.
+  grain: matched material flow
+  units: kg
+- rule_id: WDK-051
+  name: Negative cost
+  required: cost columns
+  scope: Finance
+  dimension: validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Check period, currency and component coverage against source accounts.
+  logic: A reported cost is negative. Refunds or corrections may be valid.
+  grain: any row with comparable fields
+  units: currency of record
+- rule_id: WDK-052
+  name: Currency missing
+  required: monetary fields
+  scope: Finance
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Check period, currency and component coverage against source accounts.
+  logic: At least one cost, revenue, fee or price is present without a currency code.
+  grain: any row with comparable fields
+  units: currency of record
+- rule_id: WDK-053
+  name: Mismatched currency codes
+  required: currency revenue_currency
+  scope: Finance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Check period, currency and component coverage against source accounts.
+  logic: Declared operating and revenue currency codes differ.
+  grain: any row with comparable fields
+  units: currency of record
+- rule_id: WDK-054
+  name: Component costs differ from total
+  required: total_cost declared costs
+  scope: Finance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Check period, currency and component coverage against source accounts.
+  logic: The sum of the complete, declared cost components differs from total cost
+    beyond cost_tolerance.
+  grain: any row with comparable fields
+  units: currency of record
+- rule_id: WDK-055
+  name: Revenue differs from matched sales
+  required: waste_recycled_kg price_per_kg recycling_revenue currency
+  scope: Finance
+  dimension: consistency
+  severity: error
+  version: 0.1.0
+  recommendation: Check period, currency and component coverage against source accounts.
+  logic: Matched revenue differs from recycled quantity times sale price. Enable matched_revenue
+    and use consistent currencies.
+  grain: any row with comparable fields
+  units: currency of record
+- rule_id: WDK-056
+  name: Invalid latitude
+  required: latitude
+  scope: Geography
+  dimension: geospatial_validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: A named geographic latitude is nonnumeric or outside the closed interval
+    from −90 to 90 degrees.
+  grain: any row with comparable fields
+  units: degrees
+- rule_id: WDK-057
+  name: Invalid longitude
+  required: longitude
+  scope: Geography
+  dimension: geospatial_validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: A named geographic longitude is nonnumeric or outside the closed interval
+    from −180 to 180 degrees.
+  grain: any row with comparable fields
+  units: degrees
+- rule_id: WDK-058
+  name: Incomplete coordinate pair
+  required: latitude longitude
+  scope: Geography
+  dimension: geospatial_validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: Either coordinate is missing or cannot be parsed. A missing pair is retained.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-059
+  name: Suspected swapped coordinates
+  required: latitude longitude
+  scope: Geography
+  dimension: geospatial_validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: Absolute latitude exceeds 90 but is at most 180 and longitude fits latitude
+    bounds. Inspect only.
+  grain: any row with comparable fields
+  units: degrees
+- rule_id: WDK-060
+  name: Point outside study area
+  required: boundary_status
+  scope: Geography
+  dimension: geospatial_validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: Point lies outside the supplied valid study polygon and configured tolerance.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-061
+  name: Unknown CRS
+  required: spatial fields
+  scope: Geography
+  dimension: geospatial_validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: No single source CRS is known. Range screening of named angular columns does
+    not imply assignment of a CRS.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-062
+  name: Invalid or unsupported geometry
+  required: geometry
+  scope: Geography
+  dimension: geospatial_validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: Invalid geometry or type outside Point, LineString, Polygon and their multipart
+    equivalents.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-063
+  name: Empty geometry
+  required: geometry
+  scope: Geography
+  dimension: geospatial_validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: Null or empty geometry. Retain the source for correction.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-064
+  name: Inconsistent or ambiguous OPZ
+  required: zone_status
+  scope: Geography
+  dimension: geospatial_validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: A point has no matching zone, more than one match or a conflicting declared
+    OPZ.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-065
+  name: Repeated spatial point
+  required: latitude longitude
+  scope: Geography
+  dimension: geospatial_validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: A complete coordinate pair occurs more than once. Multi-visit sites can be
+    valid.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-066
+  name: Zero-zero location
+  required: latitude longitude
+  scope: Geography
+  dimension: geospatial_validity
+  severity: warning
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: Both coordinates equal zero. Confirm the study extent.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-067
+  name: Negative facility distance
+  required: distance_to_mrf_km
+  scope: Geography
+  dimension: geospatial_validity
+  severity: error
+  version: 0.1.0
+  recommendation: Verify CRS, boundaries and source geometry. Retain the original
+    location.
+  logic: Reported distance to the material recovery facility is below zero km.
+  grain: any row with comparable fields
+  units: km
+- rule_id: WDK-068
+  name: Duplicate declared identifier
+  required: declared unique key
+  scope: Integrity
+  dimension: duplicates
+  severity: error
+  version: 0.1.0
+  recommendation: Review source keys, mapping and observation grain before resolving.
+  logic: A complete duplicates.keys tuple declared unique occurs more than once.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-069
+  name: Exact duplicate
+  required: source fields
+  scope: Integrity
+  dimension: duplicates
+  severity: warning
+  version: 0.1.0
+  recommendation: Review source keys, mapping and observation grain before resolving.
+  logic: An exact comparison group repeats across selected columns. No default deletion.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-070
+  name: Potential semantic duplicate
+  required: standardised fields
+  scope: Integrity
+  dimension: duplicates
+  severity: warning
+  version: 0.1.0
+  recommendation: Review source keys, mapping and observation grain before resolving.
+  logic: Comparable records share a normalised contextual key and equivalent mass,
+    or meet blocked near-match criteria.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-071
+  name: Missing required field
+  required: declared fields
+  scope: Integrity
+  dimension: validity
+  severity: error
+  version: 0.1.0
+  recommendation: Review source keys, mapping and observation grain before resolving.
+  logic: A validation.required field is absent or its value is empty on a row.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-072
+  name: Column mapping conflict
+  required: source headers
+  scope: Integrity
+  dimension: validity
+  severity: critical
+  version: 0.1.0
+  recommendation: Review source keys, mapping and observation grain before resolving.
+  logic: Competing source mappings remain unresolved or explicit coalescing found
+    disagreeing non-null values.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-073
+  name: Conflicting administrative hierarchy
+  required: village_name gram_panchayat
+  scope: Integrity
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Review source keys, mapping and observation grain before resolving.
+  logic: A village conflicts with the current validation.admin_parents lookup. Check
+    similarly named settlements.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-074
+  name: Unresolved measurement basis
+  required: waste_quantity measurement_basis
+  scope: Integrity
+  dimension: consistency
+  severity: warning
+  version: 0.1.0
+  recommendation: Review source keys, mapping and observation grain before resolving.
+  logic: A generic quantity lacks a measurement basis and validation.require_basis
+    is enabled.
+  grain: any row with comparable fields
+  units: field-specific
+- rule_id: WDK-075
+  name: Incompatible observation grain
+  required: observation_grain
+  scope: Integrity
+  dimension: consistency
+  severity: critical
+  version: 0.1.0
+  recommendation: Review source keys, mapping and observation grain before resolving.
+  logic: A declared row grain differs from general.observation_grain, or multiple
+    row grains occur without a declared common grain.
+  grain: any row with comparable fields
+  units: field-specific

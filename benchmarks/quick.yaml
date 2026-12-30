@@ -1,0 +1,4 @@
+sizes: [100]
+seeds: [42]
+experiments: ABCDEFGH
+rates: [0.03]

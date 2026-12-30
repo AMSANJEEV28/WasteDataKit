@@ -1,0 +1,10 @@
+﻿waste_category_original,waste_category_standardized,waste_subcategory_standardized,category_match_method,category_similarity_score,category_review_required,category_suggestion,waste_stream_standardized,category_taxonomy_version
+Plastic,Plastic,,dictionary,100.0,False,,,0.1.0
+plastic waste,Plastic,,dictionary,100.0,False,,,0.1.0
+Organic,Organic,,dictionary,100.0,False,,,0.1.0
+Wet Waste,,,stream,100.0,False,,Wet,0.1.0
+Biodegradable,,,stream,100.0,False,,Biodegradable,0.1.0
+Plstic,,,fuzzy,92.31,True,Plastic,,0.1.0
+Glass,Glass,,dictionary,100.0,False,,,0.1.0
+Paper,Paper and cardboard,,dictionary,100.0,False,,,0.1.0
+Metal,Metal,,dictionary,100.0,False,,,0.1.0

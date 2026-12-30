@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "name": "Synthetic_boundary",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "name": "Fictional study area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76,
+              28
+            ],
+            [
+              77.1,
+              28
+            ],
+            [
+              77.1,
+              28.1
+            ],
+            [
+              76,
+              28.1
+            ],
+            [
+              76,
+              28
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+﻿original,suggested,method,similarity,unit,status,alternatives,reason
+record_id,record_id,canonical,100.0,,apply,,
+village,village_name,alias,100.0,,apply,,
+collection_date,collection_date,canonical,100.0,,apply,,
+waste_type,waste_category,alias,100.0,,apply,,
+quantity,waste_quantity,alias,100.0,,apply,,
+unit,quantity_unit,alias,100.0,,apply,,
+trip_id,trip_id,canonical,100.0,,apply,,

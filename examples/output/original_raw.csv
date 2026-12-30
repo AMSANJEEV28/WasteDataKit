@@ -1,0 +1,11 @@
+﻿record_id,village,collection_date,waste_type,quantity,unit,trip_id
+001,Ajitpur,12/01/2026,Plastic,12,kg,T001
+002,ajitpur,12/01/2026,plastic waste,12000,g,T001
+003,AJITPUR,13/01/2026,Organic,25,KG,T002
+004,Shyampur,14/01/2026,Wet Waste,-15,kg,T003
+005,Shyampur,15/01/2026,Biodegradable,,kg,T004
+006,Haripur,16/01/2026,Plstic,18,kg,T005
+007,Haripur,17/01/2026,Glass,98000,kg,T006
+008,Ajitpur,18/01/2026,Plastic,12,kg,T007
+009,Ajitpur,31/02/2026,Paper,15,kg,T008
+010,Haripur,20/01/2026,Metal,2,quintal,T009

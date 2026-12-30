@@ -1,0 +1,11 @@
+﻿record_id,village_name,collection_date,waste_category,waste_quantity,quantity_unit,trip_id,wdk_row_id,waste_quantity_status_raw,waste_category_original,waste_category_standardized,waste_subcategory_standardized,category_match_method,category_similarity_score,category_review_required,category_suggestion,waste_stream_standardized,category_taxonomy_version,quantity_original,unit_original,quantity_kg,quantity_l,unit_status,unit_conflict,density_used_kg_per_l
+001,Ajitpur,2026-01-12,Plastic,12.0,kg,T001,WDK-000001,observed,Plastic,Plastic,,dictionary,100.0,False,,,0.1.0,12,kg,12.0,,converted,False,
+002,Ajitpur,2026-01-12,plastic waste,12.0,kg,T001,WDK-000002,observed,plastic waste,Plastic,,dictionary,100.0,False,,,0.1.0,12000,g,12.0,,converted,False,
+003,Ajitpur,2026-01-13,Organic,25.0,kg,T002,WDK-000003,observed,Organic,Organic,,dictionary,100.0,False,,,0.1.0,25,KG,25.0,,converted,False,
+004,Shyampur,2026-01-14,Wet Waste,-15.0,kg,T003,WDK-000004,observed,Wet Waste,,,stream,100.0,False,,Wet,0.1.0,'-15,kg,-15.0,,converted,False,
+005,Shyampur,2026-01-15,Biodegradable,,kg,T004,WDK-000005,missing,Biodegradable,,,stream,100.0,False,,Biodegradable,0.1.0,,kg,,,missing,False,
+006,Haripur,2026-01-16,Plstic,18.0,kg,T005,WDK-000006,observed,Plstic,,,fuzzy,92.31,True,Plastic,,0.1.0,18,kg,18.0,,converted,False,
+007,Haripur,2026-01-17,Glass,98000.0,kg,T006,WDK-000007,observed,Glass,Glass,,dictionary,100.0,False,,,0.1.0,98000,kg,98000.0,,converted,False,
+008,Ajitpur,2026-01-18,Plastic,12.0,kg,T007,WDK-000008,observed,Plastic,Plastic,,dictionary,100.0,False,,,0.1.0,12,kg,12.0,,converted,False,
+009,Ajitpur,31/02/2026,Paper,15.0,kg,T008,WDK-000009,observed,Paper,Paper and cardboard,,dictionary,100.0,False,,,0.1.0,15,kg,15.0,,converted,False,
+010,Haripur,2026-01-20,Metal,200.0,kg,T009,WDK-000010,observed,Metal,Metal,,dictionary,100.0,False,,,0.1.0,2,quintal,200.0,,converted,False,

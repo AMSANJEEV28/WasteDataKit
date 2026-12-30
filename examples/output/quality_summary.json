@@ -1,0 +1,132 @@
+{
+  "before": {
+    "score": 87.61496861800813,
+    "band": "Generally good",
+    "dimensions": {
+      "completeness": 98.57142857142857,
+      "validity": 96.80851063829788,
+      "consistency": null,
+      "geospatial_validity": null,
+      "uniqueness": null,
+      "standardisation": 41.83673469387755
+    },
+    "counts": {
+      "completeness": [
+        69,
+        70
+      ],
+      "validity": [
+        91,
+        94
+      ],
+      "consistency": [
+        0,
+        0
+      ],
+      "geospatial_validity": [
+        0,
+        0
+      ],
+      "uniqueness": [
+        0,
+        0
+      ],
+      "standardisation": [
+        41,
+        98
+      ]
+    },
+    "effective_weights": {
+      "completeness": 0.45454545454545453,
+      "validity": 0.36363636363636365,
+      "standardisation": 0.18181818181818182
+    },
+    "applicable": [
+      "completeness",
+      "validity",
+      "standardisation"
+    ],
+    "unavailable": [
+      "consistency",
+      "geospatial_validity",
+      "uniqueness"
+    ],
+    "weight_coverage_pct": 55.00000000000001,
+    "observed_completeness": 98.57142857142857,
+    "analytical_completeness": 98.57142857142857,
+    "imputed_pct": 0.0,
+    "records": 10,
+    "checks": 114,
+    "skipped": 64,
+    "unassessed_checks": 644,
+    "critical": 0
+  },
+  "after": {
+    "score": 97.81905025066119,
+    "band": "High measured quality",
+    "dimensions": {
+      "completeness": 98.57142857142857,
+      "validity": 96.80851063829788,
+      "consistency": null,
+      "geospatial_validity": null,
+      "uniqueness": null,
+      "standardisation": 97.95918367346938
+    },
+    "counts": {
+      "completeness": [
+        69,
+        70
+      ],
+      "validity": [
+        91,
+        94
+      ],
+      "consistency": [
+        0,
+        0
+      ],
+      "geospatial_validity": [
+        0,
+        0
+      ],
+      "uniqueness": [
+        0,
+        0
+      ],
+      "standardisation": [
+        96,
+        98
+      ]
+    },
+    "effective_weights": {
+      "completeness": 0.45454545454545453,
+      "validity": 0.36363636363636365,
+      "standardisation": 0.18181818181818182
+    },
+    "applicable": [
+      "completeness",
+      "validity",
+      "standardisation"
+    ],
+    "unavailable": [
+      "consistency",
+      "geospatial_validity",
+      "uniqueness"
+    ],
+    "weight_coverage_pct": 55.00000000000001,
+    "observed_completeness": 98.57142857142857,
+    "analytical_completeness": 98.57142857142857,
+    "imputed_pct": 0.0,
+    "records": 10,
+    "checks": 114,
+    "skipped": 64,
+    "unassessed_checks": 644,
+    "critical": 0,
+    "original_observed_completeness": 98.57142857142857,
+    "excluded": 0,
+    "retained_pct": 100.0,
+    "critical_unresolved": 0
+  },
+  "excluded": 0,
+  "comparable": true
+}

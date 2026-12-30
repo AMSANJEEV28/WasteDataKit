@@ -1,0 +1,160 @@
+{
+  "type": "FeatureCollection",
+  "name": "Synthetic_collection_points",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z01"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.05,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z02"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.14999999999999,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z03"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.25,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z04"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.35,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z05"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.45,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z06"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.55,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z07"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.64999999999999,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z08"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.75,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z09"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.85,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z10"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.95,
+          28.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "opz_id": "Z11"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.05,
+          28.05
+        ]
+      }
+    }
+  ]
+}

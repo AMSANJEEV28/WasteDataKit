@@ -1,0 +1,10 @@
+services:
+  workspace:
+    build: .
+    ports:
+      - "127.0.0.1:${WDK_PORT:-8501}:8501"
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=768m
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"

@@ -1,0 +1,3 @@
+﻿wdk_row_id,group_id,duplicate_type,matching_fields,conflicting_fields,similarity,suggested_retained,review_status
+WDK-000001,D00001,semantic,"trip_id, village_name, collection_date, waste_category, quantity_kg","record_id, waste_category",100,WDK-000001,review
+WDK-000002,D00001,semantic,"trip_id, village_name, collection_date, waste_category, quantity_kg","record_id, waste_category",100,WDK-000001,review

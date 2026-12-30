@@ -1,0 +1,14 @@
+.git
+.venv
+**/__pycache__
+**/*.pyc
+.*
+outputs
+benchmarks/results
+datasets
+site
+dist
+tests
+paper
+examples
+docs

@@ -1,0 +1,13 @@
+name: Suggest a feature
+description: Describe a research or operational need
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Use case, current behaviour and desired outcome
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Illustrative input, applicable grain, units and legitimate exceptions

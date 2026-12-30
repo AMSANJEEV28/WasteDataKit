@@ -1,0 +1,31 @@
+{
+  "files": {
+    "README.txt": "975c7596ff0ee6c541d6e5f5e92fa511a4b9b32ae98bbdfe576a78668b6f4085",
+    "anomaly_results.csv": "ddbed589781680c57a95aefebad1aa988fd2e20392bdb09bb097d97dd36721f2",
+    "category_mapping.csv": "cf0e5eb44b9875268fb20f6200d89bf41149828d799feec401c7b11524aa6d5f",
+    "cleaned_data.csv": "8db4c81b6d44ae8188f29d9641b77ffcd909eb6367f2e075c5f7238c9f5b13c5",
+    "cleaned_data.json": "78aa4e76bcba8feaa13d387e492a7c7927ef8d16a8da8e5632203e529e880b33",
+    "column_mapping.csv": "b15b842506344c8cc56c1b2667096dfb582336b64639c624884329851b9b31e0",
+    "data_dictionary.xlsx": "88297084fedac987cd188376dc2c4672a77b15cf1f4d9a102d346f1a32e8b93b",
+    "duplicate_groups.csv": "204275f724e41ac741e995f2c5b0ba5c0d1a6bb12c2cc0b7b0a12bbddbc229b2",
+    "flagged_records.csv": "7d8294458c99c36a1fad15eb95fb20b30466c725c667e36d272396fb2a9f98a3",
+    "original_raw.csv": "c104de84638dbf2fe33efeab497ebe70ab10e47aebb4bad51648b774a3562cdc",
+    "pipeline_config.yaml": "8b6df5cbd978d63af2e68b020062992162cb8e2a48de5e1afd21bb3af822ca85",
+    "quality_dimensions.csv": "39059446a4cf1cf08e915e180d0dee0489f66bd50c273fc98dbddff45d44305d",
+    "quality_report.html": "3d5f932dd72354a296f0424e7d7ff12fb3405d7729fb8425c8997e0f693be42b",
+    "quality_report.pdf": "99d8101368160ced31729bb3ae172554d30feb5dd8bdc8a5aff33b348329b471",
+    "quality_summary.json": "1a387a36a686f63b45400caae397bdb71a64583a649a251b08fed96e2ae90ce4",
+    "rule_results.csv": "a51aa9d14548bf062b20a2e0f6becd1f5836baf79a41870437687e285c3047da",
+    "run_metadata.json": "cc5ae17de489493ed8160f0d58908d05dd65c4a53c4a9ad811da358c8d581f56",
+    "transformation_log.csv": "0c714bcbdc2c55bbd24ec8f2e0d969a0ec4dd99e6e06ba7575bbad147db206c6",
+    "transformation_log.json": "4a5f604b659e869b27327f062d60cadae9ce3291100d792109e97435c3022996",
+    "unresolved_issues.csv": "9a7b93e4986fa8ade8e0b048171ce20910618985ef9af603d7df1aecf8a5d36c"
+  },
+  "omitted": {
+    "excluded_records": "No applicable rows",
+    "imputed_values": "No applicable rows",
+    "feature_dictionary": "No applicable rows",
+    "malformed_lines": "No applicable rows"
+  },
+  "raw": true
+}

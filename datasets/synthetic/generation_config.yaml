@@ -1,0 +1,32 @@
+n_records: 500
+n_villages: 5
+seed: 42
+rates:
+  missing: 0.1
+  duplicate: 0.05
+  spelling: 0.08
+  representation: 0.1
+  wrong_unit: 0.03
+  anomaly: 0.03
+  coordinates: 0.02
+  logical: 0.05
+  date: 0.02
+  column: 0.0
+  case: 0.15
+  whitespace: 0.1
+start: '2025-01-01'
+end: null
+categories:
+- Organic
+- Plastic
+- Paper and cardboard
+- Glass
+- Metal
+households: 180
+coverage: 0.85
+kg_per_capita: 0.36
+capacity: 250.0
+grain: village_day_category
+spatial: true
+operational: true
+exception_rate: 0.01

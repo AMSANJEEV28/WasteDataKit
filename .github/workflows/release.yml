@@ -1,0 +1,21 @@
+name: Manual release candidate
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-core
+      - run: python -m pip install -e ".[all,dev]"
+      - run: python -m pytest
+      - run: mkdocs build --strict
+      - run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-only
+          path: dist/

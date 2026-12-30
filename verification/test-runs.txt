@@ -1,0 +1,71 @@
+CPython 3.11.18 on Linux x86-64
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+...............                                                          [100%]
+231 passed in 141.80s (0:02:21)
+
+CPython 3.12.16 on Linux x86-64
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+...............                                                          [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                           Stmts   Miss  Cover
+------------------------------------------------------------------
+src/wastedatakit/__init__.py                      19      0   100%
+src/wastedatakit/__main__.py                       2      2     0%
+src/wastedatakit/_version.py                       1      0   100%
+src/wastedatakit/anomaly.py                      125      9    93%
+src/wastedatakit/app/__init__.py                   0      0   100%
+src/wastedatakit/app/analysis.py                 147     37    75%
+src/wastedatakit/app/common.py                   166     19    89%
+src/wastedatakit/app/main.py                      40      5    88%
+src/wastedatakit/app/processing.py               215     48    78%
+src/wastedatakit/app/results.py                  179     41    77%
+src/wastedatakit/app/tools.py                    118     18    85%
+src/wastedatakit/app/workspace.py                177     75    58%
+src/wastedatakit/batch.py                         34      1    97%
+src/wastedatakit/benchmarks.py                   237      1    99%
+src/wastedatakit/cli.py                          127      5    96%
+src/wastedatakit/config.py                       273      4    99%
+src/wastedatakit/exceptions.py                    12      0   100%
+src/wastedatakit/features.py                      99     11    89%
+src/wastedatakit/geo.py                          158     25    84%
+src/wastedatakit/io.py                           247      8    97%
+src/wastedatakit/missing.py                      168     25    85%
+src/wastedatakit/pipeline.py                     197      6    97%
+src/wastedatakit/preprocessing/__init__.py         0      0   100%
+src/wastedatakit/preprocessing/categories.py      74      4    95%
+src/wastedatakit/preprocessing/columns.py         79      5    94%
+src/wastedatakit/preprocessing/dates.py           42      2    95%
+src/wastedatakit/preprocessing/duplicates.py     123      8    93%
+src/wastedatakit/preprocessing/periods.py         53      0   100%
+src/wastedatakit/preprocessing/prepare.py        103      6    94%
+src/wastedatakit/preprocessing/scale.py           60      0   100%
+src/wastedatakit/preprocessing/text.py            22      0   100%
+src/wastedatakit/preprocessing/units.py          144     10    93%
+src/wastedatakit/privacy.py                       17      0   100%
+src/wastedatakit/provenance.py                    25      0   100%
+src/wastedatakit/quality.py                       89      5    94%
+src/wastedatakit/reporting/__init__.py           126      8    94%
+src/wastedatakit/reporting/charts.py              70      4    94%
+src/wastedatakit/result.py                        73      0   100%
+src/wastedatakit/synthetic.py                    139      7    95%
+src/wastedatakit/utils.py                         77      6    92%
+src/wastedatakit/validation/__init__.py            3      0   100%
+src/wastedatakit/validation/base.py               27      0   100%
+src/wastedatakit/validation/engine.py            254      4    98%
+------------------------------------------------------------------
+TOTAL                                           4341    409    91%
+Coverage JSON written to file ../release/coverage.json
+231 passed in 288.71s (0:04:48)
+
+CPython 3.13.5 on Linux x86-64
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+...............                                                          [100%]
+231 passed in 134.43s (0:02:14)

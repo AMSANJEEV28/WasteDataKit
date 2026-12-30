@@ -1,0 +1,20 @@
+name: Report a defect
+description: Share a minimal redacted reproducer
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps and expected behaviour
+      description: Include synthetic data only, plus the exact command or API call.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: WasteDataKit, Python and operating system versions
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Observed result with sensitive information removed

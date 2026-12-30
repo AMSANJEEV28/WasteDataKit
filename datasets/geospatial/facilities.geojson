@@ -1,0 +1,20 @@
+{
+  "type": "FeatureCollection",
+  "name": "Synthetic_facilities",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "synthetic": true,
+        "facility_id": "SYN-MRF"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.55,
+          28.04
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Architecture and extension guide
+
+The wheel contains the Python package, versioned resources, report templates and Streamlit implementation. Repository-level examples, notebooks, tests, research protocols and documentation are available in the source distribution and project archive.
+
+| Component | Contract |
+| --- | --- |
+| `io.py` | Read local tables, preserve source metadata in DataFrame attributes and profile without permanent type inference. Export protected spreadsheets. |
+| `config.py` | Merge typed section defaults, YAML and overrides. Validate before executing. |
+| `preprocessing/` | Resolve column labels, status markers, taxonomy, dimensions, numbers, dates and candidate links. |
+| `validation/` | Build an eligibility mask per condition. Reduce failures and retain skipped outcomes beside row issues. |
+| `geo.py`, `features.py` | Perform declared spatial joins and row-level ratios or lagged series. |
+| `missing.py`, `anomaly.py` | Fit group statistics, optional scikit-learn estimators and contextual screens. |
+| `quality.py` | Count eligible checks and compute weighted dimensions with sensitivity scenarios. |
+| `pipeline.py`, `result.py`, `provenance.py` | Coordinate execution, source restoration, decisions and event history. |
+| `reporting/`, `privacy.py` | Render local evidence, ZIP manifests and controlled separate table reductions. |
+| `synthetic.py`, `benchmarks.py` | Generate fictional observations and keep truth isolated from preprocessing. |
+| `app/`, `cli.py` | Collect settings, display results and call the same Python functions. |
+
+## Execution model
+
+A pipeline builder updates its validated policy. Calls enable or tune stages. Order is fixed by the engine. A run reloads or copies the table, assigns positional IDs after resolving source headers, applies reviewed source decisions, prepares deterministic readings and obtains spatial and duplicate evidence. Initial rules and quality use this interpreted population. Decisions trigger a pre-decision baseline. Exclusions and imputation are explicit, followed by revalidation. Optional anomaly flags and features are attached before the final review list and score are produced.
+
+The Result keeps the original separately from the processed frame. Cell updates record before and after values. Derived columns and schema changes also have stage or column events. Run metadata stores hashes, timing, environment and skips. A Python extension must be shipped independently of the serialised policy.
+
+## Extension points
+
+Add material aliases in project YAML. Add a new material in a versioned taxonomy and test ambiguous names across languages. For a domain rule, subclass `Rule`, return an aligned `RuleResult` and register the instance. For a built-in rule keep catalogue order and number aligned with the engine, test both eligible and ineligible data and regenerate the reference. Add ratios to `features.RATIOS` only with an explicit unit and defensible denominator. Use a separate GIS package for zone generation.
+
+The Streamlit entry point bootstraps a per-session temporary directory and uses the session state proxy. Preview results remain separate until confirmed. Confirmation replaces dependent outputs, invalidates prepared downloads and appends a run summary. Reset clears the session. No shared cache holds uploaded frames.
+
+Optional imports are resolved at use time. Pure table workflows avoid GIS, ML, Streamlit and PDF imports. Error messages direct the caller to the appropriate extra. The interface remains local by default.

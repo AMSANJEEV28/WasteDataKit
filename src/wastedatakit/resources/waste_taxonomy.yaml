@@ -1,0 +1,46 @@
+version: "0.1.0"
+materials:
+  Organic: [Food scraps, Fruit peels, Vegetable peels, Garden waste, Leaves, Agricultural plant residue, Cooked food waste, Other biodegradable organic material]
+  Plastic: [PET, HDPE, PVC, LDPE, PP, PS, Multilayer packaging, Plastic bottles, Plastic containers, Plastic films, Plastic bags, Other plastic, Unidentified plastic]
+  Paper and cardboard: [Newspaper, Office paper, Books, Magazines, Cardboard, Paper packaging, Mixed paper, Other paper products]
+  Glass: [Clear glass, Coloured glass, Glass bottles, Glass containers, Broken glass, Other glass]
+  Metal: [Aluminium, Steel, Ferrous metal, Non-ferrous metal, Metal cans, Other metal]
+  Textile: [Clothing, Cotton, Synthetic textile, Fabric scraps, Textile footwear, Other textile]
+  Electronic waste: [Mobile devices, Chargers, Cables, Small electronic appliances, Computer accessories, Other electronic equipment]
+  Sanitary waste: [Diapers, Sanitary products, Other sanitary waste]
+  Domestic hazardous waste: [Paint containers, Chemical containers, Household batteries, Cleaning chemical residues, Other potentially hazardous household material]
+  Construction and demolition waste: [Bricks, Concrete, Tiles, Sand, Rubble, Other construction materials]
+  Rubber: []
+  Wood: []
+  Ceramic: []
+  Inert waste: []
+  Mixed waste: []
+  Residual waste: []
+  Special waste: []
+  Batteries: []
+  Unknown: []
+  Other: []
+streams:
+  Wet: [wet, wet waste, गीला कचरा, ஈரக் கழிவு]
+  Dry: [dry, dry waste, सूखा कचरा, உலர் கழிவு]
+  Biodegradable: [biodegradable, biodegradable waste]
+aliases:
+  plastic bottle: Plastic bottles
+  PET bottle: PET
+  plastic bag: Plastic bags
+  plastic film: Plastic films
+  paper: Paper and cardboard
+  paper waste: Paper and cardboard
+  news paper: Newspaper
+  veg peel: Vegetable peels
+  banana peel: Fruit peels
+  aluminium can: Aluminium
+  aluminum: Aluminium
+  cardboard carton: Cardboard
+  broken bottle glass: Broken glass
+  glass bottle: Glass bottles
+  mobile charger: Chargers
+  e-waste: Electronic waste
+  food waste: Food scraps
+  organic waste: Organic
+  battery: Batteries

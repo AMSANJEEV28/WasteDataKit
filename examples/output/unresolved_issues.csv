@@ -1,0 +1,8 @@
+﻿wdk_row_id,rule_id,severity,column,message,recommendation,method,review_status
+WDK-000004,WDK-009,error,waste_quantity,Invalid number or waste quantity,"Check source notation, dimensional unit and sign before editing.",rule,open
+WDK-000006,WDK-012,warning,waste_category,Unresolved category suggestion,Check the raw description against the taxonomy and confirm the material or stream.,rule,open
+WDK-000009,WDK-026,error,collection_date,Invalid date or time,"Check the source calendar, shift, timezone and reporting schedule.",rule,open
+WDK-000001,WDK-070,warning,wdk_row_id,Potential semantic duplicate,"Review source keys, mapping and observation grain before resolving.",rule,open
+WDK-000002,WDK-070,warning,wdk_row_id,Potential semantic duplicate,"Review source keys, mapping and observation grain before resolving.",rule,open
+WDK-000005,MISSING,information,waste_quantity,Unobserved value. Check source status.,Keep unknown unless verified.,missingness,open
+WDK-000007,ANOMALY,warning,waste_quantity,"quantity_kg 98000 in ('Glass',), median 98000 across 1. 1/1 methods flagged. Review context.",Check for legitimate exceptional observations.,ensemble,open

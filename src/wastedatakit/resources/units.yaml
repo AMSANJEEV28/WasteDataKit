@@ -1,0 +1,28 @@
+kg:
+  kg: [1, kg, kgs, kilogram, kilograms, kilo, kilos]
+  g: [0.001, g, gm, gms, gram, grams]
+  mg: [0.000001, mg, milligram, milligrams]
+  quintal: [100, q, quintal, quintals]
+  tonne: [1000, tonne, tonnes, metric ton, metric tons, metric tonne, mt]
+  lb: [0.45359237, lb, lbs, pound, pounds]
+  oz: [0.028349523125, oz, ounce, ounces]
+liter:
+  liter: [1, l, litre, liter, litres, liters]
+  ml: [0.001, ml, millilitre, milliliter, millilitres, milliliters, cc, cm3, cm³, cubic centimetre]
+  kl: [1000, kl, kilolitre, kiloliter, m3, m³, cubic metre, cubic meter]
+km:
+  km: [1, km, kilometre, kilometer, kilometres, kilometers]
+  m: [0.001, m, metre, meter, metres, meters]
+km2:
+  km2: [1, km2, km², square kilometre, sq km]
+  m2: [0.000001, m2, m², square metre, sq m]
+  ha: [0.01, hectare, hectares, ha]
+  acre: [0.0040468564224, acres, acre]
+min:
+  min: [1, min, minute, minutes]
+  s: [0.016666666666666666, s, second, seconds]
+  h: [60, h, hr, hour, hours]
+  day: [1440, day, days]
+kwh:
+  kwh: [1, kwh]
+  wh: [0.001, wh]

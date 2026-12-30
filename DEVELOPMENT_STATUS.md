@@ -1,0 +1,30 @@
+# Development log · 0.1.1rc1
+
+## Previous build · 0.1.0
+
+1. Initialised a new src-layout project and copied the ten-row acceptance fixture verbatim.
+2. Foundation test passed on Python 3.12, including restoration and protected CSV export.
+3. Deterministic pipeline and acceptance test passed. The 75-rule catalogue loads, WDQS and sensitivity are implemented. Empty frames have no score. Full rule verification follows.
+4. Implemented grouped statistical and ML screening and 13 optional estimation methods. Forward-fill testing exposed an incorrect fixture assumption about minimum past observations. Added a regression check for abstention.
+5. GIS, topology, distance and feature tests passed, including 11 fictional zones. 21 tests passed in total.
+6. All eight synthetic smoke experiments executed. The benchmark tracks abstention and incorrect changes. Optimised duplicate comparisons ahead of larger runs.
+7. Rendered and inspected the offline HTML and A4 PDF. Exported evidence tables and a redaction-aware audit.
+8. The Streamlit navigation test passed on the complete sidebar. A local headless Chromium run loaded the synthetic example and uploaded the acceptance CSV. A missing-data grouped header collision was corrected. Real screenshots are included with the guide.
+9. The 41-page manual, notebooks, verified examples, release workflows, deployment files, citation metadata and paper draft are in place. The browser retained all 20 rows from two compatible delimited extracts. The download passed digest verification.
+10. All 201 distinct tests passed on Linux Python 3.11, 3.12 and 3.13. Python 3.11 used two batches. On 3.12 the concurrent run had one report timeout. The unchanged full rerun passed with 90.48% (3,752/4,147) statement coverage across the package. Static analysis, strict documentation and out-of-tree wheel checks passed. See [the prior evidence](verification/baseline-0.1.0.md) for versions, warning details, benchmark measurements and commands.
+
+## Current stage
+
+Phase 10 local verification has run on the private 0.1.1rc1 candidate. The source ZIP includes the offline manual at `site/index.html`, local build artifacts and a separate Git bundle. The [verification record](VERIFICATION.md) records 231 passes on each of three Linux Python versions and 90.58% whole-package statement coverage on 3.12.16.
+
+1. Ran the extended nine-combination protocol on the earlier baseline and found that all 585 plausible wrong unit names escaped label validation.
+2. Added explicit source-unit policies, month and fiscal period handling and gap detection. Kept compound measurements unresolved. Corrected the density uncertainty output and handled scikit-learn version differences.
+3. Added opt-in leave-one-out group medians for scale review in the library, policy and app. On two extra synthetic seeds, 291 of 390 injected wrong labels were flagged. There were two false flags. No automatic changes were made by the screen.
+4. Added tests on two public registers and a time-ordered, held-out borough study. Replayed both public and unit experiments. The seven notebooks and five examples ran. The 42-page guide covers interpretation and reproduction.
+5. Verified the wheel outside the repository in three full environments and one core-only environment. Docker configuration parsed. A live daemon, native macOS and Windows tests, independent field labels, and the [open extensions](KNOWN_LIMITATIONS.md) remain outstanding.
+
+## Public development
+
+The [source repository](https://github.com/AMSANJEEV28/WasteDataKit) starts from the verified 0.1.1rc1 candidate. The earlier ZIP contained prebuilt artifacts. From a checkout, use `python -m build` for packages and `mkdocs build --strict` for the offline manual.
+
+Check [hosted workflows](https://github.com/AMSANJEEV28/WasteDataKit/actions) for current test results. Follow up on platform-specific failures and the [known limitations](KNOWN_LIMITATIONS.md). Priorities include documenting independently verified research use and measuring missed unit errors in representative data. Keep confidential registers and annotations outside Git. PyPI publication, archiving and journal submission are separate decisions.

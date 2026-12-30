@@ -1,0 +1,11 @@
+# Preserve measured evidence and file fingerprints across checkouts.
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.xlsx binary
+*.zip binary
+*.parquet binary
+*.gpkg binary
+datasets/public/*.csv -text
+examples/output/** -text
+benchmarks/results/** -text

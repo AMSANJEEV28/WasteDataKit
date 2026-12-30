@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>WasteDataKit • Data quality review</title>
+<style>
+@page {size:A4;margin:17mm 17mm 19mm; @bottom-left{content:"WASTEDATAKIT     /     RESEARCH SOFTWARE     •     " "{{ meta.version }}";font:8pt sans-serif;color:#586A64} @bottom-right{content:counter(page) "  /  " counter(pages);font:9pt sans-serif;color:#145A45}}
+*{box-sizing:border-box}body{font:10.5pt/1.46 "DejaVu Sans","Noto Sans Devanagari","Noto Sans Tamil",sans-serif;color:#162B25;margin:0 auto;max-width:920px;background:white}
+@media screen{body{padding:5vw}section{border-top:1px solid #dee6e2;margin:35px 0;padding-top:20px}}
+header{background:#0b3d32;color:white;padding:28px;border-radius:10px}header b{letter-spacing:2px;font-size:10pt;color:#a4e3ca}
+h1{font-size:27pt;line-height:1.1;margin:23px 0 12px;letter-spacing:-1px}h2{font-size:16pt;line-height:1.15;color:#145a45;margin:20px 0 10px}h3{font-size:11pt;color:#145a45;margin:10px 0}h2,h3{break-after:avoid}small,figcaption{font-size:8.5pt;color:#586a64}
+header small{color:#d7ebe3}section{break-before:page}table{width:100%;border-collapse:collapse;margin:10px 0 15px;font-size:9pt}td,th{padding:6px 5px;border-bottom:1px solid #dee6e2;text-align:left;overflow-wrap:anywhere}thead{background:#e6f2ee;color:#145a45;display:table-header-group}tr,figure,aside{break-inside:avoid}
+.grid td{width:25%;color:#586a64;padding:13px 4px}.grid strong{display:block;color:#145a45;font-size:20pt}aside{border-left:4px solid #a86406;background:#fff6e5;padding:12px 15px;font-size:9.5pt}p{margin:8px 0}
+code{font:8pt monospace;overflow-wrap:anywhere}figure{margin:0 0 13px;padding:7px 0;border-top:1px solid #dee6e2}figure img{width:100%;max-height:54mm;object-fit:contain}.scale{height:6px;background:#e8efec;min-width:60px}.fill{height:6px;background:#087f8c}
+</style></head><body>
+<header><b>WASTEDATAKIT &nbsp; / &nbsp; 01</b><h1>Data quality review</h1><p>{{ title }}</p><small>{{ meta.started[:10] }} &nbsp; · &nbsp; {{ meta.observation_grain }} &nbsp; · &nbsp; v{{ meta.version }}</small></header>
+<table class="grid"><tr><td>Source rows<strong>{{ meta.original_rows }}</strong></td><td>Retained<strong>{{ meta.output_rows }}</strong></td><td>Review rows<strong>{{ summary.flagged }}</strong></td><td>Open issues<strong>{{ summary.issues }}</strong></td></tr></table>
+<aside><b>{{ critical }} critical findings remain open.</b> {{ summary.flagged }} retained records need review. A score measures only the configured checks. A plausible but incorrect unit label can still produce an incorrect mass.</aside>
+<h2>Waste Data Quality Score</h2>
+<p>Source <b>{{ fmt(before.get('score')) }}</b> &nbsp; → &nbsp; Processed <b>{{ fmt(after.get('score')) }}</b> &nbsp; / 100 &nbsp; · &nbsp; {{ after.get('band','Scoring disabled') }}</p>
+{% if not comparable %}<aside>Coverage or population changed. Interpret scores separately. Exclusions are listed in the export.</aside>{% endif %}
+<table><thead><tr><th>Dimension</th><th>Source</th><th>Processed</th><th>Passed / eligible</th><th>Weight</th><th>Score</th></tr></thead>
+{% for k,v in after.get('dimensions',{}).items() %}<tr><td>{{ k.replace('_',' ').title() }}</td><td>{{ fmt(before.dimensions[k]) }}</td><td>{{ fmt(v) }}</td><td>{{ after.counts[k][0] }} / {{ after.counts[k][1] }}</td><td>{{ fmt(after.effective_weights.get(k,0)*100) }}%</td><td>{% if v is not none %}<div class="scale"><div class="fill" style="width:{{ v }}%"></div></div>{% else %}—{% endif %}</td></tr>{% endfor %}
+</table>
+<p>{{ fmt(after.get('weight_coverage_pct')) }}% of configured weight evaluated. Observed completeness {{ fmt(after.get('observed_completeness')) }}%. Analytical completeness {{ fmt(after.get('analytical_completeness')) }}%. Estimated cells from imputation {{ fmt(after.get('imputed_pct')) }}%.</p>
+<small>Project-defined bands are illustrative. A dash means no measurable denominator. Validation and consistency use the same safe interpretation of the source when possible.</small>
+<section><h2>02 &nbsp; Findings and decisions</h2>
+<p>{{ meta.profile.columns }} source columns &nbsp; · &nbsp; {{ meta.profile.empty_rows }} empty rows &nbsp; · &nbsp; {{ missing }} missing source cells &nbsp; · &nbsp; {{ meta.profile.duplicate_rows }} excess exact input copies</p>
+<table><thead><tr><th>Review area</th><th>Measured result</th></tr></thead>{% for key,val in details %}<tr><td>{{ key }}</td><td>{{ val }}</td></tr>{% endfor %}</table>
+<h3>Open findings by severity</h3><p>{{ severity }}</p>
+<table><thead><tr><th>Reference</th><th>Scope</th><th>Issue or check</th><th>Open</th></tr></thead>{% for row in findings %}<tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td><td>{{ row[2] }}</td><td>{{ row[3] }}</td></tr>{% else %}<tr><td colspan="4">No open findings. Check rule coverage before using these results.</td></tr>{% endfor %}</table>
+<p>Open the issue table and rule catalogue to inspect affected rows, skipped conditions and suggested actions. Verify corrections with the original collector where practical.</p></section>
+{% if plots %}<section><h2>03 &nbsp; Diagnostic figures</h2>{% for title,caption,img in plots %}<figure><h3>{{ title }}</h3><img src="data:image/png;base64,{{ img }}" alt="{{ title }}"><figcaption>{{ caption }} · WasteDataKit processing run</figcaption></figure>{% endfor %}</section>{% endif %}
+<section><h2>Method and reproducibility</h2>
+<h3>Measurement basis</h3><p>Each dimension is 100 times its passing share. WDQS is the weighted mean over measurable dimensions. Completeness excludes structural non-applicability. Missing fields and rule skips do not count as passes. Uniqueness requires a declared key. Linked candidates are retained unless explicitly excluded.</p>
+<h3>Interpretation limits</h3><p>Input quality, inventory boundaries, reference groups and reporting periods constrain the interpretation. Screening flags are review suggestions. Fuzzy similarity and model scores are not error probabilities. Converted mass is conditional on accurate units. Neither the taxonomy nor WDQS certifies regulatory compliance.</p>
+<h3>Run details</h3>
+<table><thead><tr><th style="width:29%">Parameter</th><th>Resolved value</th></tr></thead>{% for k,v in reproducibility %}<tr><td>{{ k }}</td><td><code>{{ v }}</code></td></tr>{% endfor %}</table>
+<p>Keep the source file, resolved YAML, rule results and audit trail together. For repeat runs use the same toolkit and dependency versions, CRS inputs and seed. Report values are rounded for display. The JSON summary retains calculation precision.</p>
+<small>WasteDataKit · A. M. Sanjeev · MIT · Local analysis</small></section></body></html>

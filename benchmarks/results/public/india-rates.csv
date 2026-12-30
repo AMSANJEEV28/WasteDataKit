@@ -1,0 +1,109 @@
+source_row,state,financial_year,measurement_basis,unit_status,source_text,kg_per_day
+1,Andhra Pradesh,2021-22,generated_tpd,converted,"6,890",6890000.0
+2,Andaman and Nicobar,2021-22,generated_tpd,converted,79,79000.0
+3,Arunachal Pradesh,2021-22,generated_tpd,converted,228,228000.0
+4,Assam,2021-22,generated_tpd,converted,"1,589",1589000.0
+5,Bihar,2021-22,generated_tpd,converted,"4,975",4975000.0
+6,Chandigarh,2021-22,generated_tpd,converted,540,540000.0
+7,Chhattisgarh,2021-22,generated_tpd,converted,"1,820",1820000.0
+8,DNH&DD,2021-22,generated_tpd,converted,267,267000.0
+9,Delhi,2021-22,generated_tpd,converted,"11,108",11108000.0
+10,Goa,2021-22,generated_tpd,converted,211,211000.0
+11,Gujarat,2021-22,generated_tpd,converted,"10,095",10095000.0
+12,Haryana,2021-22,generated_tpd,converted,"8,766",8766000.0
+13,Himachal Pradesh,2021-22,generated_tpd,converted,383,383000.0
+14,Jammu & Kashmir,2021-22,generated_tpd,converted,"1,550",1550000.0
+15,Jharkhand,2021-22,generated_tpd,converted,"2,404",2404000.0
+16,Karnataka,2021-22,generated_tpd,converted,"13,034",13034000.0
+17,Kerala,2021-22,generated_tpd,converted,"3,472",3472000.0
+18,Ladakh,2021-22,generated_tpd,converted,52,52000.0
+19,Lakshadweep,2021-22,generated_tpd,converted,18,18000.0
+20,Madhya Pradesh,2021-22,generated_tpd,converted,"7,115",7115000.0
+21,Maharashtra,2021-22,generated_tpd,converted,"23,531",23531000.0
+22,Manipur,2021-22,generated_tpd,converted,282,282000.0
+23,Meghalaya,2021-22,generated_tpd,converted,165,165000.0
+24,Mizoram,2021-22,generated_tpd,converted,374,374000.0
+25,Nagaland,2021-22,generated_tpd,converted,664,664000.0
+26,Odisha,2021-22,generated_tpd,converted,"2,103",2103000.0
+27,Puducherry,2021-22,generated_tpd,converted,383,383000.0
+28,Punjab,2021-22,generated_tpd,converted,"4,222",4222000.0
+29,Rajasthan,2021-22,generated_tpd,converted,"7,973",7973000.0
+30,Sikkim,2021-22,generated_tpd,converted,66,66000.0
+31,Tamil Nadu,2021-22,generated_tpd,converted,"14,586",14586000.0
+32,Telangana,2021-22,generated_tpd,converted,"11,057",11057000.0
+33,Tripura,2021-22,generated_tpd,converted,333,333000.0
+34,Uttar Pradesh,2021-22,generated_tpd,converted,"14,710",14710000.0
+35,Uttarakhand,2021-22,generated_tpd,converted,"1,585",1585000.0
+36,West Bengal,2021-22,generated_tpd,converted,"13,709",13709000.0
+1,Andhra Pradesh,2021-22,collected_tpd,converted,"6,890",6890000.0
+2,Andaman and Nicobar,2021-22,collected_tpd,converted,78,78000.0
+3,Arunachal Pradesh,2021-22,collected_tpd,converted,199,199000.0
+4,Assam,2021-22,collected_tpd,converted,"1,333",1333000.0
+5,Bihar,2021-22,collected_tpd,missing,Not provided,
+6,Chandigarh,2021-22,collected_tpd,converted,540,540000.0
+7,Chhattisgarh,2021-22,collected_tpd,converted,"1,820",1820000.0
+8,DNH&DD,2021-22,collected_tpd,converted,267,267000.0
+9,Delhi,2021-22,collected_tpd,converted,"11,108",11108000.0
+10,Goa,2021-22,collected_tpd,converted,207,207000.0
+11,Gujarat,2021-22,collected_tpd,converted,"10,095",10095000.0
+12,Haryana,2021-22,collected_tpd,converted,"6,691",6691000.0
+13,Himachal Pradesh,2021-22,collected_tpd,converted,349,349000.0
+14,Jammu & Kashmir,2021-22,collected_tpd,converted,"1,540",1540000.0
+15,Jharkhand,2021-22,collected_tpd,converted,"1,969",1969000.0
+16,Karnataka,2021-22,collected_tpd,converted,"11,655",11655000.0
+17,Kerala,2021-22,collected_tpd,compound,"1,283 and 1,048 decentralized processing",
+18,Ladakh,2021-22,collected_tpd,converted,42,42000.0
+19,Lakshadweep,2021-22,collected_tpd,converted,18,18000.0
+20,Madhya Pradesh,2021-22,collected_tpd,converted,"6,132",6132000.0
+21,Maharashtra,2021-22,collected_tpd,converted,"23,044",23044000.0
+22,Manipur,2021-22,collected_tpd,converted,199,199000.0
+23,Meghalaya,2021-22,collected_tpd,converted,137,137000.0
+24,Mizoram,2021-22,collected_tpd,converted,313,313000.0
+25,Nagaland,2021-22,collected_tpd,converted,306,306000.0
+26,Odisha,2021-22,collected_tpd,converted,"2,020",2020000.0
+27,Puducherry,2021-22,collected_tpd,converted,383,383000.0
+28,Punjab,2021-22,collected_tpd,converted,"4,207",4207000.0
+29,Rajasthan,2021-22,collected_tpd,converted,"7,859",7859000.0
+30,Sikkim,2021-22,collected_tpd,converted,66,66000.0
+31,Tamil Nadu,2021-22,collected_tpd,converted,"14,471",14471000.0
+32,Telangana,2021-22,collected_tpd,converted,"11,057",11057000.0
+33,Tripura,2021-22,collected_tpd,converted,322,322000.0
+34,Uttar Pradesh,2021-22,collected_tpd,converted,"14,710",14710000.0
+35,Uttarakhand,2021-22,collected_tpd,converted,"1,452",1452000.0
+36,West Bengal,2021-22,collected_tpd,converted,"13,687",13687000.0
+1,Andhra Pradesh,2021-22,processed_tpd,converted,"1,558",1558000.0
+2,Andaman and Nicobar,2021-22,processed_tpd,converted,74,74000.0
+3,Arunachal Pradesh,2021-22,processed_tpd,converted,9,9000.0
+4,Assam,2021-22,processed_tpd,converted,575,575000.0
+5,Bihar,2021-22,processed_tpd,missing,Not provided,
+6,Chandigarh,2021-22,processed_tpd,converted,83,83000.0
+7,Chhattisgarh,2021-22,processed_tpd,converted,"1,790",1790000.0
+8,DNH&DD,2021-22,processed_tpd,converted,246,246000.0
+9,Delhi,2021-22,processed_tpd,converted,"5,280",5280000.0
+10,Goa,2021-22,processed_tpd,converted,197,197000.0
+11,Gujarat,2021-22,processed_tpd,converted,"8,682",8682000.0
+12,Haryana,2021-22,processed_tpd,converted,"4,297",4297000.0
+13,Himachal Pradesh,2021-22,processed_tpd,converted,269,269000.0
+14,Jammu & Kashmir,2021-22,processed_tpd,converted,606,606000.0
+15,Jharkhand,2021-22,processed_tpd,converted,843,843000.0
+16,Karnataka,2021-22,processed_tpd,converted,"5,440",5440000.0
+17,Kerala,2021-22,processed_tpd,converted,"2,691",2691000.0
+18,Ladakh,2021-22,processed_tpd,converted,20,20000.0
+19,Lakshadweep,2021-22,processed_tpd,converted,18,18000.0
+20,Madhya Pradesh,2021-22,processed_tpd,converted,"6,059",6059000.0
+21,Maharashtra,2021-22,processed_tpd,converted,"19,980",19980000.0
+22,Manipur,2021-22,processed_tpd,converted,133,133000.0
+23,Meghalaya,2021-22,processed_tpd,converted,27,27000.0
+24,Mizoram,2021-22,processed_tpd,converted,234,234000.0
+25,Nagaland,2021-22,processed_tpd,converted,116,116000.0
+26,Odisha,2021-22,processed_tpd,converted,"1,356",1356000.0
+27,Puducherry,2021-22,processed_tpd,converted,58,58000.0
+28,Punjab,2021-22,processed_tpd,converted,"1,471",1471000.0
+29,Rajasthan,2021-22,processed_tpd,converted,"1,926",1926000.0
+30,Sikkim,2021-22,processed_tpd,converted,18,18000.0
+31,Tamil Nadu,2021-22,processed_tpd,converted,"7,206",7206000.0
+32,Telangana,2021-22,processed_tpd,converted,"8,611",8611000.0
+33,Tripura,2021-22,processed_tpd,converted,220,220000.0
+34,Uttar Pradesh,2021-22,processed_tpd,converted,"7,321",7321000.0
+35,Uttarakhand,2021-22,processed_tpd,converted,"1,050",1050000.0
+36,West Bengal,2021-22,processed_tpd,converted,"3,047",3047000.0

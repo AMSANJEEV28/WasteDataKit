@@ -3,7 +3,7 @@
 **The public source is at the start of its development history and remains ineligible for submission.** Review the [JOSS submission gates](https://joss.readthedocs.io/en/latest/submitting.html), [paper requirements](https://joss.readthedocs.io/en/latest/paper.html) and [review criteria](https://joss.readthedocs.io/en/latest/review_criteria.html) again before a future submission. Guidance below reflects the pages consulted on 28 December 2026.
 
 - [x] MIT licence, proposed authorship, citation file, installable local package, tests and synthetic workflows exist.
-- [x] Research questions, protocols, development assistance disclosure and synthetic evidence are included. The manuscript and literature notes remain with the author.
+- [x] Draft, related-software notes, explicit AI disclosure and links to measured synthetic evidence are included.
 - [ ] Human author must review, edit and validate the implementation, test assumptions, experimental outputs, references and manuscript. Confirm actual design responsibility and disclose all AI tools and versions accurately. Do not make a declaration until true.
 - [ ] Confirm identity, affiliation, contributor status, support, conflicts and funding. Supply only verified metadata. Agree on authorship using the journal's criteria.
 - [ ] Check package naming and review privacy and licence obligations before publishing a package.

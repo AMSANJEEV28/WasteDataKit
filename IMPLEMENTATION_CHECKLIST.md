@@ -43,7 +43,7 @@ Checked items have working code and a corresponding local test, build, example, 
 
 - [x] README, 42-page MkDocs manual, catalogue generation, configuration reference, Python and CLI usage, developer guidance and tested Python examples.
 - [x] Seven executed notebooks in IPython and five standalone scripts.
-- [x] Licence, CFF metadata, governance files, protocols, AI disclosure and publication checklist.
+- [x] Licence, CFF metadata, governance files, comparison notes, protocols, draft paper, AI disclosure and publication checklist.
 - [x] Built local wheel and source distribution, installed outside the source tree, checked optional assets and reviewed example outputs.
 - [x] Local testing, coverage, static analysis, strict documentation build and verification report.
 - [x] Private Git handoff, container configuration validation and workflows without automatic publishing.

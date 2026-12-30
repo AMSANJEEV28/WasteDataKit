@@ -4,4 +4,4 @@ Use the repository's `CITATION.cff` for software citation metadata. State the ex
 
 A. M. Sanjeev. *WasteDataKit: An Open-Source Python Toolkit for Standardisation, Validation and Preprocessing of Heterogeneous Solid Waste Management Data.* Version 0.1.1rc1. Research software. MIT licence.
 
-There is no assigned DOI, public package release or journal acceptance associated with this development snapshot. Credit and cite the underlying software and any data sources used in your own research.
+There is no assigned DOI, public package release or journal acceptance associated with this development snapshot. The manuscript under `paper/` is a working draft. Credit and cite the underlying software and any data sources used in your own research.

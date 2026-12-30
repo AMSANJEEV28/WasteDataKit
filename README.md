@@ -146,4 +146,4 @@ Review [reproducibility](REPRODUCIBILITY.md), [known limitations](KNOWN_LIMITATI
 **WasteDataKit: An Open-Source Python Toolkit for Standardisation, Validation and Preprocessing of Heterogeneous Solid Waste Management Data**  
 A. M. Sanjeev · MIT [licence](LICENSE) · [Citation metadata](CITATION.cff) · [Authorship and development assistance](AUTHORS.md)
 
-See the [research questions](paper/research_questions.md) and [experimental protocol](paper/experimental_protocol.md). The project has no assigned DOI or journal acceptance.
+The [software paper](paper/paper.md) is a draft for author review. See the [literature review notes](paper/literature_review_notes.md), [research questions](paper/research_questions.md) and [experimental protocol](paper/experimental_protocol.md). The project has no assigned DOI or journal acceptance.

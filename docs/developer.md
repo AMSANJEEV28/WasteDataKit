@@ -1,6 +1,6 @@
 # Architecture and extension guide
 
-The wheel contains the Python package, versioned resources, report templates and Streamlit implementation. Repository-level examples, notebooks, tests, research protocols and documentation are available in the source distribution and project archive.
+The wheel contains the Python package, versioned resources, report templates and Streamlit implementation. Repository-level examples, notebooks, tests, manuscript and documentation are available in the source distribution and project archive.
 
 | Component | Contract |
 | --- | --- |

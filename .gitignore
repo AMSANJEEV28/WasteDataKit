@@ -13,9 +13,3 @@ outputs/
 .env
 *.log
 .streamlit/secrets.toml
-
-# Keep unpublished manuscript files out of public development.
-/paper/paper.md
-/paper/paper.bib
-/paper/literature_review_notes.md
-/paper/figures/

@@ -52,16 +52,19 @@ def test_offline_outputs(tmp_path):
         assert z.testzip() is None
         z.extractall(tmp_path)
     p = tmp_path / "WasteDataKit_Output"
-    m = json.loads((p / "manifest.json").read_text())
+    m = json.loads((p / "manifest.json").read_text(encoding="utf-8"))
     assert "excluded_records" in m["omitted"]
     for name, val in m["files"].items():
         assert val == digest((p / name).read_bytes())
-    assert "<script>" not in (p / "quality_report.html").read_text()
+    report = (p / "quality_report.html").read_text(encoding="utf-8")
+    assert "Review कागज காகிதம்" in report
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in report
+    assert "<script>" not in report
     assert len(PdfReader(p / "quality_report.pdf").pages) >= 3
-    events = json.loads((p / "transformation_log.json").read_text())
+    events = json.loads((p / "transformation_log.json").read_text(encoding="utf-8"))
     assert events[0]["original_value"] == "[redacted]"
     unredacted = r.export_audit(tmp_path / "events.json", redact=False)
-    assert json.loads(unredacted.read_text())[0]["original_value"] != "[redacted]"
+    assert json.loads(unredacted.read_text(encoding="utf-8"))[0]["original_value"] != "[redacted]"
     with pytest.raises(ExportError):
         r.export_bundle(target)
     with pytest.raises(ExportError):

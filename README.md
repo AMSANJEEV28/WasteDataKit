@@ -4,6 +4,10 @@
 
 **Transforming inconsistent waste management records into analysis-ready datasets.**
 
+**[Try WasteDataKit on your phone](https://wastedatakit.novelauk512.chatgpt.site)** · Open the fictional trip register and choose **Try a correction**. You can compare the original and cleaned readings and download a PDF or ZIP. No login, installation or uploads are required.
+
+The public demo on ChatGPT Sites displays saved results from WasteDataKit. Use the [local application](docs/web.md) to process your own records.
+
 WasteDataKit is an offline-first Python library, command-line tool and Streamlit application for researchers and practitioners working with solid waste records. Its development version is **0.1.1rc1**. Install `wastedatakit` from this repository. The package is under evaluation and has no PyPI release.
 
 [Quickstart](docs/quickstart.md) · [Local app](docs/web.md) · [Python API](docs/api.md) · [75 checks](docs/rules.md) · [Verification](VERIFICATION.md) · [Limitations](KNOWN_LIMITATIONS.md)

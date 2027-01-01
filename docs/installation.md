@@ -51,7 +51,25 @@ The repository includes a non-root container with a health check and ephemeral t
 
 Build static documentation using `mkdocs build --strict`. Preview it with `mkdocs serve`. If authorised later, publish only `site/` to a documentation host such as GitHub Pages. Pages cannot execute the Python application.
 
-A separately operated Streamlit server requires the Python dependencies, system libraries and a data handling policy. Use `app/main.py` as entry point and install `.[app]` from this repository. On [Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies) configure the dependency and Debian package files before deployment. Hosted uploads leave the local computer. Use fictional inputs until access control, storage and deletion have been reviewed.
+### Sample workspace
+
+The [public phone demo](https://wastedatakit.novelauk512.chatgpt.site) uses results prepared by WasteDataKit. To run the same interface with Python processing, install the PDF system libraries above, then run these commands from the repository root in a fresh Python 3.12 environment.
+
+```bash
+python -m pip install -r demo/requirements.txt
+python -m streamlit run demo/streamlit_app.py --server.address 127.0.0.1
+```
+
+For [Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), choose repository `AMSANJEEV28/WasteDataKit`, branch `main` and entry point `demo/streamlit_app.py`. Select Python 3.12 under **Advanced settings**. The examples need no secrets. [Python dependencies](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies) are in `demo/requirements.txt`. Debian packages are in the root `packages.txt`. The example has a separate configuration in `demo/.streamlit/config.toml`. Keep `app/main.py` local for private records.
+
+To rebuild the portable version, run the commands below from the same environment. Choose a new or empty output directory. Open `http://127.0.0.1:8080` and stop the preview with Ctrl+C.
+
+```bash
+python demo/build.py outputs/sample-site
+python -m http.server 8080 --bind 127.0.0.1 --directory outputs/sample-site
+```
+
+The build processes the ten-row fixture, a copy with one simulated review decision, and a seeded synthetic village register. Each view and its files share a run ID. New builds have new run IDs and timestamps. Only the contents of the generated directory belong on a static host. The [sample guide](web.md#public-sample-workspace) explains what to check.
 
 ## Automated checks
 

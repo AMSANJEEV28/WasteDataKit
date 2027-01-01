@@ -25,6 +25,10 @@ Phase 10 local verification has run on the private 0.1.1rc1 candidate. The sourc
 
 ## Public development
 
+The [public sample workspace](https://wastedatakit.novelauk512.chatgpt.site) displays saved WasteDataKit runs. The [demo source](demo/) also supports Streamlit. The public link was checked in a browser, including the review decision and ZIP download. The layout was previewed at phone widths. The Streamlit entry point ran locally in a separate environment. These tests do not establish independent user validation or a successful Community Cloud deployment.
+
+With the three sample tests included, the local Linux Python 3.12.16 run passed 234 tests. Coverage measured 3,932 of 4,341 statements in `src/wastedatakit` (91% rounded). This excludes demo JavaScript and the entry point outside the package. The earlier candidate verification below covers its own snapshot.
+
 The [source repository](https://github.com/AMSANJEEV28/WasteDataKit) starts from the verified 0.1.1rc1 candidate. The earlier ZIP contained prebuilt artifacts. From a checkout, use `python -m build` for packages and `mkdocs build --strict` for the offline manual.
 
 Check [hosted workflows](https://github.com/AMSANJEEV28/WasteDataKit/actions) for current test results. Follow up on platform-specific failures and the [known limitations](KNOWN_LIMITATIONS.md). Priorities include documenting independently verified research use and measuring missed unit errors in representative data. Keep confidential registers and annotations outside Git. PyPI publication, archiving and journal submission are separate decisions.

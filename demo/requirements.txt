@@ -1,0 +1,4 @@
+# Community Cloud starts at the repository root. Install this checkout, including reports.
+.[report]
+streamlit>=1.57,<2
+pyproj>=3.6

@@ -1,5 +1,9 @@
 # Change log
 
+## Unreleased
+
+- Added a phone-friendly workspace for fictional trip and village records. The Streamlit app and portable viewer share the same review interface, worked correction and export formats. The full local application retains file importing.
+
 ## 0.1.1rc1 · public development candidate
 
 - Added explicit month, fiscal quarter and fiscal year labels, calendar-gap detection and configurable source-unit restrictions in Python, YAML and Cleaning Studio.

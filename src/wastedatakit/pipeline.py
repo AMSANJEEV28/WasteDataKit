@@ -255,6 +255,10 @@ class Pipeline:
                             recommendation="Keep unknown unless verified.",
                         )
                     )
+        if c.units.instrument_register and c.units.quantity in df:
+            from .preprocessing.instruments import record_instruments
+
+            record_instruments(df, c, issues, meta)
         if c.units.enabled and c.units.scale_group_by:
             from .preprocessing.scale import append_scale_findings, review_unit_scale
 

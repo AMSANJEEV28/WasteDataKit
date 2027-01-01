@@ -1,5 +1,7 @@
 # Configuration
 
+See [dated weighing records](instruments.md) for the optional source register and [short histories](short-history.md) for comparison groups.
+
 Use `wdk config init` to create a template. Package defaults are merged with a local YAML file, then explicit Python section arguments, then run or interface overrides. Dictionaries merge recursively and lists replace earlier lists. Use only the relevant sections in a project policy.
 
 Paths in local YAML are interpreted relative to the working directory. Inline dictionaries and uploaded geometry are used in the web workspace. Unknown keys, incompatible thresholds and nonpositive weight totals are rejected. Loader settings affect a file at import time. Re-import after changing them. Avoid row decisions in templates for new sources.
@@ -72,6 +74,7 @@ units:
   target_volume_unit: liter
   default_unit: null
   allowed_source_units: []
+  instrument_register: null
   scale_group_by: []
   scale_minimum_peers: 8
   scale_event_keys: []

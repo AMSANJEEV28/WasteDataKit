@@ -37,7 +37,7 @@ On Debian-based machines install `libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-co
 | `python -m pip install ".[ml]"` | Scikit-learn and SciPy |
 | `python -m pip install ".[report,parquet]"` | Static charts, PDF and Parquet |
 | `python -m pip install ".[app]"` | Streamlit, Plotly and analysis extras |
-| `python -m pip install "dist/wastedatakit-0.2.0.dev1-py3-none-any.whl[all]"` | Optional local wheel after running `python -m build` with development dependencies |
+| `python -m pip install "dist/wastedatakit-0.2.0.dev2-py3-none-any.whl[all]"` | Optional local wheel after running `python -m build` with development dependencies |
 
 The package name is proposed. These commands reference local code. With a wheel alone, use `wdk app`. With the source tree, `python -m streamlit run app/main.py` also works.
 
@@ -45,7 +45,7 @@ The package name is proposed. These commands reference local code. With a wheel 
 
 Open `http://127.0.0.1:8501` and stop the terminal process with Ctrl+C. Use `wdk app --port 8502` when the default is busy. For a shared NGO computer, isolate operating system accounts and working directories, prepare a virtual environment per installation and export each run before closing the session.
 
-The repository includes a non-root container with a health check and ephemeral temporary storage. Use `docker compose up --build` from the repository root. The host binding is loopback. Use `docker compose down` to stop. This recipe awaits a Docker runtime test.
+The repository includes a non-root container with a health check and ephemeral temporary storage. Use `docker compose up --build` from the repository root. The host binding is loopback. Use `docker compose down` to stop. Check the Container verification run for your revision before deployment.
 
 ## Optional hosting
 
@@ -73,4 +73,4 @@ The build processes the ten-row fixture, a copy with one simulated review decisi
 
 ## Automated checks
 
-The source ships with GitHub Actions workflows for supported Python versions on Linux, Windows and macOS. The manual **Container verification** workflow validates Compose, builds the image, waits for health, checks the process identity and exports a PDF from synthetic data. It has no publishing step. Check the [Actions history](https://github.com/AMSANJEEV28/WasteDataKit/actions) for hosted results. Use synthetic fixtures in public workflows.
+The source ships with GitHub Actions workflows for supported Python versions on Linux, Windows and macOS. The **Container verification** workflow runs on changes to the Dockerfile, Compose file or workflow, and can also be started manually. It validates Compose, builds the image, waits for health, checks the process identity and exports a PDF from synthetic data. It has no publishing step. Check the [Actions history](https://github.com/AMSANJEEV28/WasteDataKit/actions) for hosted results. Use synthetic fixtures in public workflows.

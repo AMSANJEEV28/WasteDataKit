@@ -70,6 +70,16 @@ def render(result) -> str:
             f"{m['applied_changes']} cell events, {len(r.imputed_values)} imputations",
         ),
     ]
+    if "instrument_status" in m:
+        summary = ", ".join(
+            f"{key} ({count})" for key, count in sorted(m["instrument_status"].items())
+        )
+        details.append(
+            (
+                "Dated instrument checks",
+                (summary or "No readings") + ". Verify the source convention before acting.",
+            )
+        )
     if "unit_scale_review" in m:
         review = m["unit_scale_review"]
         reasons = ", ".join(

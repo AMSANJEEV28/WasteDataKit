@@ -79,3 +79,16 @@ All four methods see the same village, material, quantity and unit. Only keyed p
 - **Public patterns.** Retain August 2025 through November 2026 from the hashed New York district-month extract. Form two non-overlapping eight-month blocks per district. Divide each block by its first value and multiply the dimensionless shape by a simulated 12 kg. Use a control and flip 28 labels with seed 4101. No recorded agency mass is interpreted as kg. The [source notes](../datasets/public/README.md) identify the publisher.
 
 Count a prediction once per original position. Appended copies enter the detector and the separate flagged-row count. They add no trials. Unassessed errors are missed detections. Precision is undefined without alerts and recall is undefined without injected errors. Coverage is assessed events divided by all events. A zero false-flag count at zero coverage provides no evidence about specificity. Related scenarios share data. Do not sum counts across scenarios as independent evidence or infer real error prevalence.
+
+## Evidence for the manuscript
+
+From the checkout, use `python scripts/check_paper.py --replay` to check the paper and all ten saved tables from the four workflows. Install the ML extra. To retain a new run, choose four fresh destinations.
+
+```bash
+python benchmarks/reporting_coverage.py --output outputs/coverage
+python benchmarks/instrument_study.py --output outputs/instruments
+python benchmarks/short_history.py --output outputs/short
+python benchmarks/public_records.py --output outputs/public
+```
+
+[Reporting coverage](../docs/reporting-coverage.md) changes only the denominator in an Indian public table. [The dated instrument study](../docs/instruments.md) asks how a recording convention fails when the declaration itself becomes unreliable. These complement the [short histories](../docs/short-history.md) and [forecast example](../docs/public-data.md). The synthetic interventions are paired across policies. Summing all scenario rows would count the same events repeatedly.

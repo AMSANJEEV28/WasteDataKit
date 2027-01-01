@@ -1,0 +1,13 @@
+case,policy,records,wrong_labels,true_flags,false_flags,unflagged_errors,unassessed,incorrect_mass_outputs
+clean,both_units,7000,0,0,0,0,0,0
+clean,kg_only,7000,0,0,3500,0,0,0
+clean,by_scale,7000,0,0,0,0,0,0
+wrong_labels,both_units,7000,210,0,0,210,0,210
+wrong_labels,kg_only,7000,210,70,3360,140,0,140
+wrong_labels,by_scale,7000,210,210,0,0,0,0
+missing_registration,both_units,7000,210,0,0,210,0,210
+missing_registration,kg_only,7000,210,70,3360,140,0,140
+missing_registration,by_scale,7000,210,140,0,70,70,0
+outdated_registration,both_units,7000,210,0,0,210,0,210
+outdated_registration,kg_only,7000,210,70,3360,140,0,140
+outdated_registration,by_scale,7000,210,70,3360,140,0,140

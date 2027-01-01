@@ -128,7 +128,28 @@ def prepare(raw, c, audit, decisions=True):
                 )
     if c.units.enabled and c.units.quantity in df:
         old = df
-        df = convert_units(df, config=c.units, general=c.general)
+        df = convert_units(df, config=c.units, general=c.general, dates=c.dates)
+        if c.units.instrument_register:
+            audit.stages.append("instrument_check")
+            for rid, label, state, ref in zip(
+                df[ID], df.unit_original, df.instrument_status, df.instrument_declaration
+            ):
+                reason = (
+                    "No applicable declaration"
+                    if pd.isna(ref)
+                    else f"Declaration {ref} in the run policy"
+                )
+                audit.event(
+                    rid,
+                    c.units.unit,
+                    "instrument_status",
+                    "instrument_check",
+                    label,
+                    state,
+                    reason,
+                    status="checked" if state == "matched" else "withheld",
+                    rule="WDK-007" if state == "unit mismatch" else "INSTRUMENT",
+                )
         diag["numeric"][c.units.quantity] = df.unit_status
         audit.diff(old, df, "unit_conversion", "Declared dimension and unit factor")
     if c.general.numerical:

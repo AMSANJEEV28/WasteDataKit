@@ -179,8 +179,29 @@ def studio():
             )
         else:
             cfg["units"].update(scale_event_keys=[], scale_sparse_minimum_peers=None)
+    with st.expander("Dated weighing records"):
+        saved = cfg["units"]["instrument_register"]
+        active = st.checkbox("Check recorded units by instrument", value=saved is not None)
+        if active:
+            st.caption(
+                "Use a verified rule for the recorded unit. A dial reading can differ from the register. Blank IDs and dates outside a rule will withhold mass. Use anonymous source references."
+            )
+            example = "id_column: instrument_id\ndate_column: collection_date\ndeclarations:\n  - instrument_id: '001'\n    valid_from: 2026-01-01\n    valid_to: 2026-12-31\n    units: [kg]\n    source: register-revision-1"
+            content = st.text_area(
+                "Instrument register in YAML",
+                value=yaml.safe_dump(saved, sort_keys=False) if saved else "",
+                placeholder=example,
+                height=205,
+            )
+            st.caption(
+                "Use separate date ranges for a change of unit. Clear the project default unit first. Preview the findings before confirmation."
+            )
+        else:
+            cfg["units"]["instrument_register"] = None
     a, b = st.columns(2)
     if a.button("Preview selected operations", type="primary"):
+        if active:
+            cfg["units"]["instrument_register"] = parse_yaml(content)
         process(w.Config.model_validate(cfg), True)
     if b.button("Re-run confirmed pipeline"):
         process(S.cfg)

@@ -12,6 +12,12 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -e ".[all,dev]"
       - run: mkdocs build --strict
+      - name: Check the Python examples in the manual
+        run: python scripts/check_docs.py
+      - name: Execute all seven notebooks in fresh Python kernels
+        run: |
+          python -m ipykernel install --user --name python3
+          python scripts/run_notebooks.py
       - uses: actions/upload-artifact@v4
         with:
           name: documentation

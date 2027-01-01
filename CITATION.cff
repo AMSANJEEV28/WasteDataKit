@@ -6,7 +6,8 @@ title: "WasteDataKit: An Open-Source Python Toolkit for Standardisation, Validat
 authors:
   - family-names: Sanjeev
     given-names: A. M.
-version: "0.2.0.dev1"
+    affiliation: Independent Researcher, India
+version: "0.2.0.dev2"
 license: MIT
 keywords:
   - solid waste management

@@ -1,4 +1,14 @@
-# Development log · 0.2.0.dev1
+# Development log · 0.2.0.dev2
+
+## Dated recording rules and research evidence · 2 January 2027
+
+The optional register now checks the entered measurement against the declared instrument and date. An old unit change or missing policy can invalidate an assessment. The [instrument study](docs/instruments.md) includes those failure cases. The [reporting population study](docs/reporting-coverage.md) retains the unresolved entries in an Indian public table.
+
+- Linux Python 3.12.16 passed 296 tests, zero failed and zero skipped, in 259.88 seconds with coverage enabled. The run executed 4,216 of 4,619 package statements (91.28%). The 29 focused cases also passed separately on Linux Python 3.11.18 and 3.13.5.
+- All 40 Python documentation examples ran locally and the seven notebooks ran in isolated IPython namespaces. The local environment prevented TCP kernel startup. The Documentation workflow runs separate kernels on GitHub.
+- Recomputed ten tables across four studies. See [reproduction details](REPRODUCIBILITY.md) and the [journal review record](paper/publication_checklist.md). The paper compiled with Pandoc and XeLaTeX locally. The Open Journals build runs on GitHub.
+- Consult [hosted runs](https://github.com/AMSANJEEV28/WasteDataKit/actions) for the specific revision before relying on any matrix, PDF or container result. This is a development snapshot.
+- Next, review source attribution, assumptions and unassessed observations with the author. Test whether changing reporting definitions affect comparisons across years. Record genuine research-driven maintenance publicly. Human validation, a sufficient public history and a journal decision remain outstanding.
 
 ## Short collection histories · 1 January 2027
 

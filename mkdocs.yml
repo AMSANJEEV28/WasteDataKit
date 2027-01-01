@@ -36,6 +36,7 @@ nav:
     - Column mapping: mapping.md
     - Waste taxonomy: taxonomy.md
     - Unit conversion: units.md
+    - Dated weighing records: instruments.md
     - Short collection histories: short-history.md
     - Numerical cleaning: numbers.md
     - Date handling: dates.md
@@ -58,6 +59,7 @@ nav:
     - CLI: cli.md
     - Synthetic data: synthetic.md
     - Benchmarking: benchmarking.md
+    - Reporting coverage in India: reporting-coverage.md
     - Public records and forecast validation: public-data.md
     - Reproducibility: reproducibility.md
     - Performance: performance.md

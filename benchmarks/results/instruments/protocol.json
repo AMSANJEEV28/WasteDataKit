@@ -1,0 +1,32 @@
+{
+  "policy": "Dated declarations apply to the recorded unit on 2026-05-01.",
+  "generator_sha256": "d788cc43a33ce8f04972fcc2cf32c92bf1b81a1760a2b9666456b6f552daf883",
+  "pilot_sha256": "c06e222a12c1e4087bf9f56e31d5534a84369029dcf7e4a6c1f8b086e9bc4f55",
+  "seeds": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106,
+    3107,
+    3108,
+    3109,
+    3110
+  ],
+  "python": "3.12.16",
+  "pandas": "2.3.3",
+  "numpy": "2.5.5",
+  "wastedatakit": "0.2.0.dev2",
+  "registry": {
+    "platform": [
+      "kg"
+    ],
+    "bench": [
+      "g"
+    ]
+  },
+  "injection": "Reverse g and kg labels on zero-based rows 7 through 27 in three entire groups.",
+  "unknown": "Use an unlisted scale key on rows 7 through 13.",
+  "stale": "Incorrectly register bench as kg instead of g."
+}

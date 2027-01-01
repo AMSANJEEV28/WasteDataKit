@@ -9,3 +9,7 @@
 | RQ5. Does preprocessing improve downstream utility? | G. Common temporal holdout and model, measured MAE, bias and RMSE. Compare spatial assignments on the fictional grid. | Site-held-out forecasting and a separately verified spatial outcome. |
 
 Predefine the analysis population and metrics before testing real records. A null or negative finding should remain in the report. Protect household data and obtain applicable permissions before field evaluation.
+
+## What the public studies address
+
+The [coverage analysis](../docs/reporting-coverage.md) isolates the denominator choice behind a reported ratio (RQ3 and RQ4). It does not validate the composite quality score. The [dated declarations](../docs/instruments.md) and [short histories](../docs/short-history.md) identify counterexamples to rules based only on unit compatibility or only on relative magnitudes (RQ1 and RQ2). The [New York holdouts](../docs/public-data.md) show which dates and districts are compared, while the effect of cleaning alone remains open (RQ5).

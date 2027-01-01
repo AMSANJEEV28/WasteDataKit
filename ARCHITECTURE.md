@@ -33,3 +33,9 @@ Optional imports are resolved at use time. Pure table workflows avoid GIS, ML, S
 ## Optional unit scale review
 
 After conversion and any explicitly configured exclusions and imputation, the pipeline passes the canonical table to `preprocessing.scale`. The review excludes imputed mass, uses source keys only within declared groups, computes leave-one-event-out references and broadcasts the evidence back to the original positions. The additional interval is only computed for short histories. A full ordering gives O(n log n) work per group with linear workspace. The review adds evidence columns and advisory findings. It leaves the 75 validation rules and the WDQS denominator intact. The preview, metadata and offline reports distinguish flagged, assessed and unassessed rows.
+
+## Dated measurements and research checks
+
+The configuration validates an optional register of non-overlapping inclusive intervals per instrument. The unit stage indexes declarations by ID and start date. It resolves the entered unit against the applicable interval before publishing any mass, using the same date convention as the date stage. The original, the ordinal in the saved declaration list and the status stay linked. The local app, CLI and Python API share that path. The comparison of peer readings is a separate step that can only use eligible converted masses.
+
+Scripts under `benchmarks` read the frozen inputs and write results to a selected directory. The paper check uses new temporary directories and compares the reconstructed tables with tracked evidence. Model fitting and conversion run without access to the answer ledger. A separate build compiles the manuscript. Neither process sends data to the journal.

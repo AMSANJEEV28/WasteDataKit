@@ -1,4 +1,4 @@
-# Implementation checklist · 0.2.0.dev1
+# Implementation checklist · 0.2.0.dev2
 
 Checked items have working code and a corresponding local test, build, example, review or measured run. The pending items distinguish partial implementations, operations requiring another environment and work that needs external evidence.
 
@@ -26,6 +26,7 @@ Checked items have working code and a corresponding local test, build, example, 
 - [x] Declared angular and projected CRSs, bounds, missing pairs, point overlays, tolerance, topology, reviewable geometry repairs, distance helpers and existing OPZ assignments.
 - [x] Ratios, calendar variables, prior-period features, single-grain zone totals and feature dictionaries.
 - [x] Optional unit scale review with group medians, abstention, exclusions and traceable source IDs. The review changes no measurements.
+- [x] Dated recording conventions, invalid intervals, source conflicts, withheld results, direct conversion, audit and local app preview.
 - [x] Short-history scale review with declared events, conflict handling, bounds, preview, evidence export and paired simulations.
 - [ ] External measurement uncertainty calibration, broad local geographic evaluation and validation of score bands require independent evidence.
 
@@ -42,12 +43,15 @@ Checked items have working code and a corresponding local test, build, example, 
 
 ## Phases 9–10 · Delivery
 
-- [x] README, 42-page MkDocs manual, catalogue generation, configuration reference, Python and CLI usage, developer guidance and tested Python examples.
+- [x] README, 45-page MkDocs manual, catalogue generation, configuration reference, Python and CLI usage, developer guidance and tested Python examples.
 - [x] Seven executed notebooks in IPython and five standalone scripts.
 - [x] Licence, CFF metadata, governance files, comparison notes, protocols, draft paper, AI disclosure and publication checklist.
 - [x] Built local wheel and source distribution, installed outside the source tree, checked optional assets and reviewed example outputs.
 - [x] Local testing, coverage, static analysis, strict documentation build and verification report.
 - [x] Private Git handoff, container configuration validation and workflows without automatic publishing.
 - [x] A prior public revision passed all nine Windows, macOS and Linux jobs and hosted sample download checks. Review each later commit independently.
-- [ ] Live Docker and a separately launched notebook kernel still require verification.
+- [x] Matched reporting populations, qualified cell preservation, dated instrument scenarios and a four-study replay against ten result tables.
+- [x] Local manuscript compilation with resolved citations, figure, author affiliation and funding and conflict statement.
+- [ ] Check the Open Journals PDF, live Docker service and separate notebook kernels for the candidate revision in GitHub Actions.
+- [ ] Verify continuing public development beyond six months, actual research use, human authorship and the complete AI disclosure before submission.
 - [ ] Confirm namespace and human author approval. Public source hosting is separate from a PyPI release, permanent archive and journal submission. Those steps are outstanding.

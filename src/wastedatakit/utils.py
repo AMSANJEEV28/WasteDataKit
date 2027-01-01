@@ -61,6 +61,10 @@ def environment() -> dict:
             packages[k] = version(k)
         except PackageNotFoundError:
             continue
+    # Source checkouts can shadow a different installed distribution.
+    from ._version import __version__
+
+    packages["wastedatakit"] = __version__
     return dict(
         python=sys.version,
         platform=platform.platform(),

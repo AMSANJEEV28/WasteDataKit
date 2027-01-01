@@ -103,7 +103,7 @@ result = wdk.clean(raw, "examples/acceptance.yaml")
 ### convert_units
 
 ```text
-wdk.convert_units(data: DataFrame, quantity: str = 'waste_quantity', unit: str = 'quantity_unit', target: str = 'kg', config: Units | None = None, general: General | None = None, **opts) -> DataFrame
+wdk.convert_units(data: DataFrame, quantity: str = 'waste_quantity', unit: str = 'quantity_unit', target: str = 'kg', config: Units | None = None, general: General | None = None, dates: Dates | None = None, **opts) -> DataFrame
 ```
 
 Convert supported mass values, normalise volume separately and retain raw pairs.

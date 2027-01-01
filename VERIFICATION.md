@@ -1,3 +1,19 @@
+# Verification record
+
+## 0.2.0.dev2 · 2 January 2027
+
+| Local check | Observed result |
+| --- | --- |
+| Python 3.12.16 on Linux, package and app | 296 passed, 0 failed, 0 skipped. 4,216 of 4,619 statements (91.28%). |
+| New instrument and research tests on Linux | 29 passed on 3.11.18 and 29 on 3.13.5, also included in the full 3.12 run |
+| Documentation and notebooks | 40 Python examples passed. Seven notebooks ran in IPython. Local kernel sockets were unavailable. |
+| Manuscript and experiments | 10 citations resolved in the local rendering. Four studies matched ten saved result tables. |
+| Citation metadata | CFF 1.2.0 schema validation passed. |
+
+See the [development log](DEVELOPMENT_STATUS.md) and [hosted checks](https://github.com/AMSANJEEV28/WasteDataKit/actions). These test results do not measure field accuracy, confirm authorship or establish editorial eligibility.
+
+---
+
 # WasteDataKit 0.1.1rc1 · Verification record
 
 A. M. Sanjeev · Private evaluation · 29 December 2026

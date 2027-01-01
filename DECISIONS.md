@@ -20,3 +20,9 @@ The verified 0.1.0 snapshot remains intact. The candidate keeps the same name an
 The regular minimum remains eight. Reducing it indiscriminately gives an uncertain reference more influence. The additional policy requires an explicit source event identity and at least four other events so every omission leaves at least three. These are experimental design choices. Identical converted masses with one event key contribute one vote. Differing masses for that key give no vote. Output rows and review decisions retain their own WDK identifiers.
 
 The smallest and largest median after one further omission come from dropping an extreme peer. Order statistics yield these endpoints after one sort per group. The test checks the entire interval. Keeping the ratio within a single review band guards against a decision that depends on one reading. Systematic errors, unrecognised copies and legitimate extreme values remain risks.
+
+## 0.2.0.dev2 · Recorded units and reporting populations
+
+Relative comparisons missed a uniform unit error in an earlier simulated register. A separate dated rule can detect such a disagreement if its source is correct. It applies to the entered value, which can differ from a display. Unknown instruments and dates produce abstentions. A disagreement preserves the measurement for inspection and withholds the derivation. The feature stays off by default because stale rules produced false alarms. Evidence references belong in the exported policy. Preserve the original register separately.
+
+For public rates we retain compound text instead of selecting a convenient number. Each outcome has its own eligible generation denominator. To show the consequence of changing populations we also report the diagnostic using all generation. The published total is kept separate so neither analytical choice silently substitutes for the agency's own total.

@@ -1,5 +1,13 @@
 # Change log
 
+## 0.2.0.dev2 · unreleased
+
+- Added optional dated declarations for the recorded mass unit in Python, YAML, the CLI and the local app. Preserved the default treatment when the register is absent.
+- Added instrument decisions, source references, audit events, coverage counts and a paired simulation including missing and incorrect declarations.
+- Added an analysis of reporting coverage in the Indian annexure, a reproducible figure, revised software paper and an offline check against ten result tables.
+- Corrected the package version in run environment metadata when importing from a checkout alongside a different installed version.
+- Added continuous checks for the paper, research workflows, examples, notebooks and container.
+
 ## 0.2.0.dev1 · unreleased
 
 - Added optional event keys and a short-history unit check in Python, YAML, the CLI and local Cleaning Studio. The existing eight-reading minimum and all opt-in defaults remain unchanged.

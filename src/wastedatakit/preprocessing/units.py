@@ -6,7 +6,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from ..config import General, Units
+from ..config import Dates, General, Units
 from ..exceptions import InvalidUnitError
 from ..utils import RES, read_yaml
 from .text import normalize_text
@@ -102,6 +102,7 @@ def convert_units(
     target: str = "kg",
     config: Units | None = None,
     general: General | None = None,
+    dates: Dates | None = None,
     **opts,
 ) -> pd.DataFrame:
     """Convert supported mass values, normalise volume separately and retain raw pairs."""
@@ -111,6 +112,13 @@ def convert_units(
     df = data.copy()
     if q not in df:
         return df
+    instrument_rows = []
+    decisions = None
+    if c.instrument_register:
+        from .instruments import resolve_instruments
+
+        # Evaluate against the original columns, including the empty-table schema.
+        decisions = iter(list(resolve_instruments(df, c, dates or Dates())))
     dest = lookup(target, c)
     if not dest:
         raise InvalidUnitError("Choose a known target unit.")
@@ -147,6 +155,22 @@ def convert_units(
             elif status == "ok":
                 status = "conflict"
         src = lookup(choice, c)
+        if decisions is not None:
+            state, reference, permitted = next(decisions)
+            if status == "missing":
+                state = "no reading"
+            elif status not in ("ok", "conflict"):
+                state = "unparsed reading"
+            elif permitted is None:
+                if status == "ok" and src:
+                    status = "unassessed"
+            elif conflict or not src:
+                state = "unresolved unit"
+            elif src not in permitted:
+                state, status, conflict = "unit mismatch", "conflict", True
+            else:
+                state = "matched"
+            instrument_rows.append((state, reference))
         value, label, mass, vol, used = raw, field, None, None, None
         if status == "ok":
             if not choice:
@@ -190,6 +214,11 @@ def convert_units(
         "density_used_kg_per_l",
     ]
     df[cols] = pd.DataFrame(result, columns=cols, index=df.index)
+    if decisions is not None:
+        df["instrument_status"] = pd.Series(
+            [d[0] for d in instrument_rows], index=df.index, dtype=object
+        )
+        df["instrument_declaration"] = pd.array([d[1] for d in instrument_rows], dtype="Int64")
     if c.allow_density_conversion:
         df["density_source"] = df.density_used_kg_per_l.map(
             lambda v: c.density_source if pd.notna(v) else None

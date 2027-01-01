@@ -2,7 +2,7 @@
 
 ## Measurement and interpretation
 
-- This is development build 0.2.0.dev1. No field accuracy study, formal regulatory mapping, independent peer review or external adoption is claimed. WDQS and its display bands are exploratory. Coverage can be low even for a high score. Some evaluated checks repeat across fields.
+- This is development build 0.2.0.dev2. No field accuracy study, formal regulatory mapping, independent peer review or external adoption is claimed. WDQS and its display bands are exploratory. Coverage can be low even for a high score. Some evaluated checks repeat across fields.
 - The input quality baseline uses safely interpreted checks for a common frame. A mapping or exclusion can change the eligible population. Compare denominators and raw issues manually. Complete declared keys define uniqueness. Candidate links do not prove that excess records exist.
 - Syntactically plausible false unit labels remain a serious ambiguity. Three measurement conversions disagreed with truth in the quick experiment. The earlier eight-reading check missed 99 of 390 injected errors on additional seeds. The optional short-history extension requires reliable event keys, can flag legitimate tiny loads and can abstain on true mistakes. It cannot identify a uniformly mislabelled group. Multiple explicitly named mass columns and a single generic unit field need human disambiguation. No conversion of ranges to point estimates, no exchange-rate service and no semantic embedding model are provided.
 - Dates use a Gregorian calendar, fixed-day interval checks, explicit zones and optional month-to-season definitions. Local-language month parsing depends on the host locale. Month-aligned fiscal years and quarters are available. Non-Gregorian calendars, irregular fiscal schedules, exceptional shifts and daylight-saving policies require prior review.
@@ -19,7 +19,13 @@
 
 ## Verification still needed
 
-- The prior public demo commit passed nine GitHub Actions combinations on Linux, Windows and macOS. The hosted sample and downloads were checked in a browser. Consult Actions for each new revision. A live container remains unverified. Docker Compose v5.6.0 validated the configuration. The local Docker API was inaccessible. PDF rendering depends on installed Pango and local script coverage. Check complex-script shaping and printer output on each deployment machine.
+- The prior public demo commit passed nine GitHub Actions combinations on Linux, Windows and macOS. The hosted sample and downloads were checked in a browser. Consult Actions for each new revision. The local environment could validate the Compose configuration but could not start Docker. See the Container verification workflow for runtime checks on GitHub. PDF rendering depends on installed Pango and local script coverage. Check complex-script shaping and printer output on each deployment machine.
 - The local browser smoke check covered single and paired file uploads, a synthetic example and a ZIP download with digest verification. Streamlit tests visited the full navigation. Exhaustive interaction, screen reader and multi-user testing remain open. Notebook cells ran in-process via IPython. A separate Jupyter kernel could not bind sockets in the available environment.
 - The 0.1.0 baseline includes the quick A–H, C–E sweep and extended nine-combination protocol. The candidate adds two public register checks and a paired unit review study. Large F runs occurred before final hardening. No empirical claim about generalisation is supported.
 - The PyPI namespace is unconfirmed. The source is on GitHub. There is no permanent archive, DOI or journal submission. See the submission checklist before planning a release.
+
+## Interpretation of the new studies
+
+A declared instrument unit can be out of date. Check the unit entered on the source form and the date of the procedure. A declaration checks consistency only. A mismatch never identifies which source is wrong. The current experiment uses a single recording date and deliberately assigned simulated errors.
+
+The India calculation is descriptive and uses only unambiguous rates. Paired jurisdictions can differ systematically from those excluded. The analysis cannot explain the government's method for handling compound entries. Forecasting on a short, complete New York panel cannot show that the same errors or gains occur in other services. The manuscript awaits the author's review of AI assistance and research claims. Public history is too short for JOSS.

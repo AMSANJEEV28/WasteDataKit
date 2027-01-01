@@ -1,0 +1,25 @@
+name: Usage question
+description: Ask about a workflow, rule or interpretation using fictional examples
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: Questions are public. Omit personal data, real coordinates, operational records, credentials and private file paths.
+  - type: textarea
+    id: purpose
+    attributes:
+      label: What are you trying to measure?
+      description: Describe what one row represents, its units and the reporting period.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: Where did the result become unclear?
+      description: Include two or three invented records, the command or page and your expected interpretation.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Software version or commit and platform

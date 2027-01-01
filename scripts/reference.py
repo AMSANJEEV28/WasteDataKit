@@ -129,6 +129,7 @@ def catalogue():
             "Read the [worked example and paired evaluation](short-history.md) before opting in. Declare `units.scale_event_keys` to count each distinct source event once per group. Set `units.scale_sparse_minimum_peers` to a lower minimum of at least four for a stability check. Both options are off by default.",
             code(Path("examples/short-history.yaml").read_text(encoding="utf8"), "yaml"),
             "## Density and counts",
+            "If instruments have documented units and dates, see [dated weighing records](instruments.md). If the evidence comes from other trips, see [short collection histories](short-history.md).",
             "An explicit conversion can use `allow_density_conversion: true` with a positive `density` in kg/L or a `material_density_kg_per_l` column. Supply `density_source`. Estimated mass is volume in litres times density. The optional absolute density uncertainty propagates as absolute litres times uncertainty, assuming fixed volume. A configured `factors_kg` entry such as a measured kg per container is an estimate. The operator must verify the applicability and source of any factor.",
         ],
     )
@@ -155,6 +156,7 @@ def catalogue():
         "configuration",
         [
             "# Configuration",
+            "See [dated weighing records](instruments.md) for the optional source register and [short histories](short-history.md) for comparison groups.",
             "Use `wdk config init` to create a template. Package defaults are merged with a local YAML file, then explicit Python section arguments, then run or interface overrides. Dictionaries merge recursively and lists replace earlier lists. Use only the relevant sections in a project policy.",
             "Paths in local YAML are interpreted relative to the working directory. Inline dictionaries and uploaded geometry are used in the web workspace. Unknown keys, incompatible thresholds and nonpositive weight totals are rejected. Loader settings affect a file at import time. Re-import after changing them. Avoid row decisions in templates for new sources.",
             "## Complete defaults",

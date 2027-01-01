@@ -32,3 +32,16 @@ Run `python benchmarks/unit_review.py --output outputs/unit-review` from the pro
 The public study also reproduced the rate file exactly. On replay, individual forecast values differed by at most 2.1 × 10⁻¹¹ source tons. Compare numerical output with a declared tolerance. The verification run used absolute tolerance 10⁻⁹ and zero relative tolerance.
 
 To regenerate the two-page evidence note from the supplied results, install `python -m pip install "reportlab>=4"` and run `python scripts/evaluation_report.py evaluation-copy.pdf`. This supporting script uses ReportLab. Regular pipeline PDFs use WeasyPrint.
+
+## Reproduce the paper and research evidence
+
+Check out one exact commit, install the ML extra and run from the repository root. For the figure also install the report extra. No web access or credentials are needed for these studies once dependencies are available.
+
+```bash
+python scripts/check_paper.py --replay
+python scripts/coverage_figure.py --output outputs/coverage.png
+```
+
+The first command checks the manuscript and recomputes the Indian reporting population, dated instrument experiment, short collection histories and public-record comparison. It runs each study under the active Python interpreter in fresh temporary output directories. The ten CSV tables must match their saved counterparts in order and values. New York forecast and holdout values allow a relative tolerance of 1e-8 and an absolute tolerance of 1e-7 for floating-point variation. District identifiers remain strings. Timings and run identifiers are outside the comparison. An unexpected difference is a reason to inspect inputs and software versions before updating any reference values. Confirm the figure's labels against the summary table even if the renderer changes.
+
+The [paper workflow](https://github.com/AMSANJEEV28/WasteDataKit/actions/workflows/paper.yml) builds a preview with Open Journals. The pinned action uses the upstream Inara image, which can change. Retain the build log and image identifier for any submission candidate. A passing build checks the rendering and evidence, while authorship and eligibility require separate review.

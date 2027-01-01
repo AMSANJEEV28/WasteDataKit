@@ -63,6 +63,7 @@ units:
   target_volume_unit: liter
   default_unit: null
   allowed_source_units: []
+  instrument_register: null
   scale_group_by: []
   scale_minimum_peers: 8
   scale_event_keys: []

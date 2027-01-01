@@ -1,0 +1,57 @@
+name: Paper and research checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile the development draft with Open Journals
+        uses: openjournals/openjournals-draft-action@af22ceb4b8f9eff6b3a13c05747ccc2f573cf2e6
+        with:
+          journal: joss
+          paper-path: paper/paper.md
+      - name: Inspect PDF text and references
+        run: |
+          python -m pip install pypdf
+          python - <<'PY'
+          from pypdf import PdfReader
+          paper = PdfReader("paper/paper.pdf")
+          text = " ".join(" ".join(p.extract_text() or "" for p in paper.pages).split())
+          print(len(paper.pages), "pages")
+          for expected in ("WasteDataKit", "Sanjeev", "Independent Researcher", "95.85", "91.09", "References"):
+              assert expected in text, expected
+          assert "??" not in text, "Inspect cross-references"
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-draft
+          path: paper/paper.pdf
+          if-no-files-found: error
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the checkout and record the environment
+        run: |
+          python -m pip install ".[ml]"
+          python -m pip freeze
+      - name: Recompute four studies and check manuscript claims
+        run: python scripts/check_paper.py --replay

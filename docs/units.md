@@ -70,4 +70,6 @@ units:
 
 ## Density and counts
 
+If instruments have documented units and dates, see [dated weighing records](instruments.md). If the evidence comes from other trips, see [short collection histories](short-history.md).
+
 An explicit conversion can use `allow_density_conversion: true` with a positive `density` in kg/L or a `material_density_kg_per_l` column. Supply `density_source`. Estimated mass is volume in litres times density. The optional absolute density uncertainty propagates as absolute litres times uncertainty, assuming fixed volume. A configured `factors_kg` entry such as a measured kg per container is an estimate. The operator must verify the applicability and source of any factor.

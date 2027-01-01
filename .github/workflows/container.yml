@@ -1,6 +1,11 @@
 name: Container verification
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - Dockerfile
+      - docker-compose.yml
+      - .github/workflows/container.yml
 permissions:
   contents: read
 jobs:

@@ -27,3 +27,15 @@ The extended baseline missed plausible incorrect labels. Process the original po
 ## Exploratory extension for sparse comparisons
 
 Compare raw row counts with event counts and an interval obtained by omitting one other event at a time. Require the full ratio interval to support the same scale flag for four to seven other events. Use the [paired script and evaluation design](../benchmarks/README.md#short-collection-histories) and retain both ambiguous decisions and end-to-end false negatives. The [measured comparisons](../docs/short-history.md) include an error-free stress control and complete failure to identify group-wide shifts. These simulations and normalised public patterns do not validate labels in any field register.
+
+## Reporting populations
+
+The question is how a ratio of reported daily rates depends on the denominator population. The unit of analysis is a jurisdiction in the 2021–22 Indian table. Use generation once per jurisdiction for each separate outcome. Exclude composite or absent rates from the sum of that outcome and preserve their source text. Use the same sum for a matched denominator and an all-jurisdiction denominator. Compare with the printed total separately. A source-string calculation checks the mass conversion independently. The [walkthrough](../docs/reporting-coverage.md) includes all denominators, omissions and rounding rules. This is a descriptive sensitivity calculation without statistical inference.
+
+## Declared instrument units
+
+The [stress test](../benchmarks/instrument_study.py) uses the same synthetic events under a two-unit allowance, a kilogram-only rule and an instrument-specific declaration. Keep truth columns outside the policy input. Reuse each seed across clean, reversed, missing-registration and stale-registration scenarios. Compare true and false flags, unflagged errors, unassessed rows and incorrect mass outputs. A withheld value contributes no incorrect output, even when its label is wrong. The [per-seed observations](../benchmarks/results/instruments/by_seed.csv) are paired comparisons. Do not pool conditions as independent samples.
+
+## Reproduction
+
+Run `python scripts/check_paper.py --replay` in the checkout after installing the ML extra. This regenerates ten tables from four studies without overwriting the tracked files. The analysis protocols are retrospective documentation of executed experiments. No preregistration or independent outcome adjudication is claimed.

@@ -6,7 +6,7 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from .exceptions import ConfigurationError
 from .utils import merge, read_yaml
@@ -106,6 +106,53 @@ class Categories(Section):
     fuzzy_threshold: float = Field(78, ge=0, le=100)
 
 
+class InstrumentDeclaration(Section):
+    """A dated, sourced convention for the unit in a register, not a display default."""
+
+    instrument_id: str = Field(min_length=1, max_length=256)
+    valid_from: date
+    valid_to: date
+    units: list[str] = Field(min_length=1)
+    source: str = Field(min_length=1, max_length=256)
+
+    @field_validator("valid_from", "valid_to", mode="before")
+    @classmethod
+    def calendar_dates(cls, value):
+        if type(value) is date:
+            return value
+        if isinstance(value, str) and len(value) == 10 and value[4] == "-" and value[7] == "-":
+            return date.fromisoformat(value)
+        raise ValueError("Use calendar dates in YYYY-MM-DD form for declaration limits.")
+
+    @model_validator(mode="after")
+    def valid_window(self):
+        if (
+            not self.source.strip()
+            or not self.instrument_id.strip()
+            or self.instrument_id != self.instrument_id.strip()
+        ):
+            raise ValueError("Supply an exact instrument ID and a nonblank source reference.")
+        if self.valid_from > self.valid_to:
+            raise ValueError("Check the declaration dates. Both endpoints are inclusive.")
+        return self
+
+
+class InstrumentRegister(Section):
+    id_column: str = "instrument_id"
+    date_column: str = "collection_date"
+    declarations: list[InstrumentDeclaration] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def disjoint(self):
+        previous: dict[str, date] = {}
+        for item in sorted(self.declarations, key=lambda x: x.valid_from):
+            end = previous.get(item.instrument_id)
+            if end is not None and item.valid_from <= end:
+                raise ValueError("Resolve overlapping declarations for the same instrument.")
+            previous[item.instrument_id] = item.valid_to
+        return self
+
+
 class Units(Section):
     enabled: bool = True
     quantity: str = "waste_quantity"
@@ -114,6 +161,7 @@ class Units(Section):
     target_volume_unit: Literal["liter"] = "liter"
     default_unit: str | None = None
     allowed_source_units: list[str] = []
+    instrument_register: InstrumentRegister | None = None
     scale_group_by: list[str] = []
     scale_minimum_peers: int = Field(8, ge=2)
     scale_event_keys: list[str] = []
@@ -128,6 +176,36 @@ class Units(Section):
     factors_kg: dict[str, float] = {}
     ton: Literal["metric", "short", "long"] | None = None
     gallon: Literal["US", "imperial"] | None = None
+
+    @model_validator(mode="after")
+    def trusted_units(self):
+        reg = self.instrument_register
+        if reg is None:
+            return self
+        from .preprocessing.units import lookup
+
+        fields = {reg.id_column, reg.date_column, self.unit, self.quantity}
+        if len(fields) != 4 or any(not f.strip() or f == "wdk_row_id" for f in fields):
+            raise ValueError("Declare distinct source columns for ID, date, quantity and unit.")
+        if (
+            not self.enabled
+            or self.default_unit is not None
+            or self.factors_kg
+            or self.conflict_action != "flag"
+        ):
+            raise ValueError(
+                "Instrument checks need unit conversion, explicit labels, flag-only conflicts and no custom factors."
+            )
+        allowed = {lookup(v, self) for v in self.allowed_source_units}
+        for item in reg.declarations:
+            labels = [lookup(u, self) for u in item.units]
+            if any(not u or u[0] != "kg" or (allowed and u not in allowed) for u in labels):
+                raise ValueError(
+                    "Each declaration needs recognised mass units permitted by the project."
+                )
+            if len(set(labels)) != len(labels):
+                raise ValueError("List distinct recorded units for an instrument.")
+        return self
 
 
 class Dates(Section):
@@ -338,6 +416,34 @@ class Config(Section):
         ):
             raise ValueError("For calendar gaps declare a period column and omit interval_days.")
         u = self.units
+        if u.instrument_register:
+            reg = u.instrument_register
+            if not self.dates.enabled:
+                raise ValueError("Enable date processing for dated instrument declarations.")
+            protected = {
+                u.quantity,
+                u.unit,
+                reg.id_column,
+                reg.date_column,
+                "quantity_kg",
+                "quantity_l",
+                "unit_status",
+                "unit_original",
+                "quantity_original",
+                "instrument_status",
+                "instrument_declaration",
+            }
+            edits = {k for k, v in self.missing.fields.items() if v != "flag"}
+            if self.missing.strategy != "flag" and self.missing.column:
+                edits.add(self.missing.column)
+            if edits & protected or self.duplicates.action == "merge":
+                raise ValueError(
+                    "Keep instrument evidence unchanged. Avoid merging or imputing measurements and keys."
+                )
+            if self.anomaly.enabled and u.quantity in (
+                self.anomaly.features or [self.anomaly.column]
+            ):
+                raise ValueError("Use quantity_kg for anomaly checks on instrument records.")
         if u.scale_group_by or u.scale_event_keys or u.scale_sparse_minimum_peers is not None:
             from .preprocessing.scale import check_scale_settings
 

@@ -93,3 +93,29 @@ def test_short_history_preview_is_opt_in():
     press(a, "Preview selected operations")
     assert a.session_state["preview"].config.units.scale_event_keys == []
     assert "scale_status" not in a.session_state["preview"].cleaned_data
+
+
+def test_instrument_register_preview():
+    import yaml
+
+    import wastedatakit as w
+
+    a = run()
+    raw = w.load("datasets/examples/instruments.csv")
+    a.session_state["raw"] = raw
+    a.session_state["name"] = "Fictional dated slips"
+    a.session_state["r"] = w.clean(raw)
+    a.session_state["page"] = "Cleaning Studio"
+    a.run()
+    toggle = next(x for x in a.checkbox if x.label == "Check recorded units by instrument")
+    assert not toggle.value
+    toggle.check().run()
+    register = w.Config.resolve("examples/instruments.yaml").units.instrument_register
+    editor = next(t for t in a.text_area if t.label == "Instrument register in YAML")
+    editor.set_value(yaml.safe_dump(register.model_dump(mode="json"))).run()
+    press(a, "Preview selected operations")
+    assert "instrument_status" not in a.session_state["r"].cleaned_data
+    assert a.session_state["preview"].run_metadata["instrument_status"]["matched"] == 3
+    press(a, "Confirm this preview")
+    assert a.session_state["cfg"].units.instrument_register == register
+    assert a.session_state["r"].cleaned_data.instrument_status.iloc[2] == "unit mismatch"

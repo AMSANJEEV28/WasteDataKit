@@ -8,55 +8,64 @@ tags:
   - geographic information systems
 authors:
   - name: A. M. Sanjeev
+    given-names: A. M.
+    surname: Sanjeev
+    affiliation: "1"
+affiliations:
+  - name: Independent Researcher, India
+    index: 1
+date: 2 January 2027
 bibliography: paper.bib
 ---
 
-**Development manuscript for author review.** This draft describes local version 0.1.1rc1. Authorship details, research use, human validation and public development still require verification before submission.
-
 # Summary
 
-WasteDataKit is a Python package for examining heterogeneous solid waste records before analysis. The package retains the source table and records how field names, material descriptions, units and dates were interpreted. It links individual review findings to source rows and exposes the same operations through a Python API, a command line and a local Streamlit application. A synthetic generator and controlled evaluation scripts accompany the package.
+A collection register lists two loads of plastic. One weighs 12 kilograms and the other 12,000 grams. They have the same mass. Whether to count both depends on whether they came from separate trips. A researcher who loses the trip identifiers during cleaning may never be able to resolve the question.
+
+WasteDataKit is an open-source Python library for preparing solid waste records for research. It keeps the source observations, converts quantities where the evidence permits, and identifies records that need a decision. Researchers can inspect which observations contributed to a comparison and why other observations were left out. A command-line interface and a local web application use the same processing rules. The software can run offline after installation.
 
 # Statement of need
 
-Small collection programmes can record household participation, collection trips and material receipts in separate spreadsheets. These tables may describe different events even when place, date and quantity agree. A measurement may be recorded as a mass, a volume or an uncalibrated container count. Material names can span scripts and local vocabularies. A field team that standardises these records needs to distinguish a justified unit conversion from an assumption about density, a likely repeated entry from a second trip, and a reporting gap from a confirmed zero.
+A household survey, a collection log and a facility receipt can each describe the same material at a different stage. A household may report how much it discarded, a driver how much was collected and a facility how much it received from several vehicles. Adding those quantities would count material repeatedly. Similarly, an empty cell can mean that a programme did not report an observation. Treating it as zero changes both the estimate and its interpretation.
 
-The design was motivated by questions from *AI–GIS Based Decision Support System for Sustainable Urban Waste Management*, including the preparation of operational data for spatial decision support. The supplied eleven-zone geography is fictional. It serves as a reproducible test of spatial joins and ambiguous assignments.
+These distinctions matter to environmental researchers, local authorities and community organisations preparing indicators or maps from records collected for operational purposes. A spatial planning exercise, for example, needs to distinguish an area with no reported collections from an area where a survey established that nothing was collected. This problem motivated the design after work on the M.Tech dissertation *AI–GIS Based Decision Support System for Sustainable Urban Waste Management*. The immediate research need is to make the link between an indicator, its eligible population and the original evidence inspectable when local measurement conventions change.
 
 # State of the field
 
-Pandas provides tabular data operations [@pandas]. Pandera provides DataFrame schemas [@pandera], Great Expectations organises data validation around expectations [@gx], and OpenRefine supports interactive exploration and reconciliation [@openrefine]. Pint provides general physical unit handling [@pint]. Scikit-learn implements learning-based outlier and novelty detection [@sklearn]. GeoPandas provides geospatial joins [@geopandas]. In the waste domain, SwolfPy models environmental and economic questions in solid waste management networks [@swolfpy].
+UN-Habitat's Waste Wise Cities Tool guides municipalities through data collection and assessment [@wact]. SwolfPy represents waste management processes for life-cycle assessment and optimisation [@swolfpy]. An analyst working between these stages may already have several registers and need to decide which records can legitimately enter a model.
 
-WasteDataKit brings together a particular set of preprocessing decisions for waste research. These include a hierarchy of material names separated from broad streams, conditional checks on stock and reporting boundaries, and review of ambiguous spatial assignments. The toolkit uses existing numerical and geographic libraries. Its conversion vocabulary is a finite table of explicitly allowed units. The current literature review is selective. No priority, comparative superiority or comprehensive coverage is claimed.
+The building blocks for that task are well established. pandas provides labelled tables and grouped operations [@pandas]. Pandera expresses checks on table structure and values [@pandera]. OpenRefine clusters similar strings for inspection [@openrefine]. Pint supports physical quantities and conversion [@pint]. A project can implement its own waste conventions using these tools. The difficulty is keeping decisions consistent across tasks. For example, classifying a trip as a duplicate can also change the set of comparable readings used to investigate an unusual mass.
+
+WasteDataKit puts the waste-specific definitions and their consequences in one reusable library. A general unit converter cannot establish which unit a clerk recorded. A schema alone does not specify whether opening stock belongs in a material balance or what to do with two plausible zone assignments. Placing those policies in a separate package lets researchers change them together and replay them across interfaces, without imposing one reporting convention on a general-purpose library. The package uses pandas directly, with optional GeoPandas support for spatial operations [@geopandas] and scikit-learn for statistical learning [@sklearn].
 
 # Software design
 
-A validated policy describes the input, observation grain, enabled stages and decision parameters. The engine creates a source snapshot and an internal row key. Exact material aliases can produce a canonical classification, while approximate matches remain proposals. Explicit quantities such as 12,000 g can be expressed as 12 kg. A volume contributes an estimated mass only when a density and its source have been declared. The data model keeps generation, collection, processing and disposal separate.
+The researcher declares what one row represents and supplies a versioned processing configuration. The library assigns a row key while retaining the supplied identifiers. A snapshot supports comparisons with the original input. Retaining both versions increases memory use, a trade-off that allows an analyst to trace a decision back to a record even if its category or units change. The audit links decisions to the configuration and records the order of processing.
 
-A catalogue of 75 rules links each check to its prerequisites and review guidance. Eligibility masks keep insufficient information out of passing-check denominators. Review evidence includes candidate group members and conflicting fields. User decisions can be replayed against the same ordered input. Optional screening methods return individual decisions, contextual sample sizes and abstention reasons. Spatial functions validate coordinate systems and classify points relative to local boundaries and existing operational zones.
+The material dictionary separates waste streams from materials. A label meaning dry waste, for instance, is insufficient evidence for plastic. Dictionary matches can be applied directly, while approximate spelling matches remain suggestions. Measurement conversion uses a finite vocabulary of units. A volume yields a mass estimate only under an explicit density policy with a recorded source. A dated instrument register can restrict the units allowed for a particular source and period. A discrepancy withholds the derived mass for review. The register must describe the unit entered in the table, which may differ from the scale display.
 
-The exploratory Waste Data Quality Score combines observed completeness, validity, consistency, declared-key uniqueness, standardisation and spatial validity. It renormalises weights over measurements that have positive denominators. The output includes the available share of configured weight, separate imputation coverage and open critical findings. The reporting layer produces local tables, an audit, a policy and a file manifest. Weight perturbations and Dirichlet draws allow an analyst to inspect sensitivity to the scoring policy.
+An optional comparison looks for readings close to a specified multiple or fraction of the median of other readings in a comparable group. Declared trip keys allow several copies of one slip to contribute once. With a short history the analyst can require the same conclusion after omitting any one other trip. If the conclusion changes, the result remains unresolved. This sacrifices detections in exchange for less dependence on an individual reference reading. A unit mistake shared by every trip will cancel in the ratio. A separate declaration can expose that mistake, but a stale declaration can introduce false alarms.
+
+The 75 built-in checks distinguish failed tests from tests lacking prerequisites. For example, a stock balance needs a matched reporting boundary. The exploratory Waste Data Quality Score reports the share of configured weight that could be evaluated, alongside its weighted score. Observed completeness remains separate from completeness after imputation. These quantities describe the checks applied and cannot establish factual accuracy.
 
 # Research impact statement
 
-The present evidence consists of executed software tests, controlled synthetic examples and compatibility checks with two public registers. No external adoption, field validation or independent research impact has yet been established. Proposed applications include comparing how ambiguous entries affect operational planning zone totals and testing the effect of unit normalisation on downstream predictions.
+The [reproducible analysis](https://github.com/AMSANJEEV28/WasteDataKit/blob/main/docs/reporting-coverage.md) accompanying version 0.2.0.dev2 examines how reporting coverage changes a waste indicator. It uses the 2021–22 table for 36 Indian states and union territories published in a parliamentary annexure [@cpcb_annex]. Of 108 daily rates, 105 contained a single numeric value. Bihar had two unreported rates. Kerala's collection entry combined two numbers with a note about processing. The workflow preserves all three entries and shows their effects on the comparison.
 
-A small illustrative run highlights a failure mode. In the seeded 100-record example, 13 quantity changes were attempted across 26 altered source positions. Ten recovered the reference mass and three failed because a syntactically valid label implied a different mass. Thirteen positions were left unresolved. In a 20-observation forecasting holdout, deterministic preprocessing yielded a mean absolute error of 14.05 kg compared with 14.05 kg for the generic baseline when rounded to two decimals. The unrounded comparison slightly favoured the generic baseline. These outcomes do not establish general predictive benefit.
+For collection, 34 jurisdictions supplied both a numeric collection rate and a generation rate. Dividing their combined collection by their combined generation gives 95.85%. Retaining the same numerator but using generation from all 36 gives 91.09% (\autoref{fig:coverage}). The difference illustrates the effect of changing the denominator. The published aggregate uses a different numerator. Neither calculation replaces that aggregate or estimates collection in the omitted jurisdictions.
 
-The Indian parliamentary annexure [@cpcb_annex] contains three daily waste rates for each of 36 jurisdictions. We checked that 105 single numeric rates agreed with a separate integer conversion, retained two unreported values and left one compound entry unresolved. An independent municipal dataset [@dsny_monthly] provided 16 complete months across 59 districts. For three forecast dates, we trained on earlier outcomes outside each held-out borough. Ridge with lagged history recorded a mean absolute error of 138.41 source tons over 177 predictions, compared with 145.78 for repeating the current value. It had a lower error on only seven of the fifteen borough-by-date splits. This comparison varies feature sets and models. It cannot establish a causal cleaning benefit or the accuracy of the original measurements.
+![Reporting coverage in the Indian annexure. Each pair holds the sum of usable collection or processing rates fixed. Circles use generation for the same reporting jurisdictions. Squares include generation from all 36.](figures/coverage.png){#fig:coverage width="100%"}
 
-A post hoc analysis investigated plausible incorrect labels missed by deterministic conversion. The optional screen compares a positive converted mass to the median of other eligible measurements within a village and standardised material. It flags ratios compatible with a specified factor or its inverse. In two additional synthetic seeds across three sizes it flagged 291 of 390 wrong labels, with two false flags. About 80% of original positions were assessable. The experiment uses deliberately simulated kilogram and gram exchanges, and has no independent labels from field operations. The screen does not correct the reading.
+A second workflow uses monthly refuse records from New York City [@dsny_monthly]. It preserves two-part district identifiers and selects 16 complete months for a forecasting comparison. A partial month remains in the source and is excluded only from the balanced panel. The analysis pairs predictions for 177 district-months across three forecast dates. The comparison changes predictors and models, so it cannot isolate a benefit from cleaning.
 
-# Limitations and availability
-
-Local conventions, data capture and reporting boundaries require analyst input. Uncertainty about labels survives dimension checking. Scores can remain high when few dimensions are assessed. The implementation holds the source and processed data in memory. The [MIT-licensed source, test fixtures and evaluation protocols](https://github.com/AMSANJEEV28/WasteDataKit) are available on GitHub. A permanent archival release identifier has yet to be established.
+These are project-led analyses using public observations. Separate synthetic experiments provide known unit errors for testing. Neither source supplies independently verified error labels, and external adoption has yet to be established.
 
 # AI usage disclosure
 
-OpenAI Codex, based on GPT-6, generated substantial portions of the implementation, tests, example data, documentation, analysis scripts and this draft from the supplied project specification. A more precise model snapshot was unavailable. Automated tests, executed notebooks, build tests, browser checks, output inspection and synthetic experiments informed revisions. Human review of all generated material, the final scientific decisions and the author's approval remain outstanding. This disclosure must be updated by the human author before submission.
+OpenAI Codex, based on GPT-6, generated substantial portions of the code, tests, synthetic examples, documentation, analysis scripts and manuscript from the project specification. A more specific model snapshot was unavailable. Automated checks included regression tests, comparisons with separate source-level arithmetic, repeated execution of the studies and installation of the built package. Human review, editing and validation of all assisted outputs, confirmation of the core design decisions and verification of the complete tool history remain pending.
 
 # Acknowledgements
 
-Funding, relevant contributions and acknowledgements have yet to be confirmed by the author.
+The author received no financial support for WasteDataKit and declares no competing interests.
 
 # References

@@ -1,0 +1,49 @@
+{
+  "source": "https://sansad.in/getFile/annex/267/AU358_HZOAc7.pdf?source=pqars",
+  "pages": [
+    3,
+    4
+  ],
+  "financial_year": "2021-22",
+  "source_sha256": "9a540b979de2e3d43b846715dce96ba5ba2f8d64f3545a88d0db5e21b25976a8",
+  "package": "0.2.0.dev2",
+  "policy": {
+    "dates": {
+      "period_column": "financial_year",
+      "period_kind": "year",
+      "year_start_month": 4
+    },
+    "general": {
+      "observation_grain": "state_fiscal_year_measure_daily_rate",
+      "markers": {
+        "missing": [
+          "",
+          "Not provided"
+        ]
+      }
+    },
+    "units": {
+      "allowed_source_units": [
+        "tonne"
+      ]
+    },
+    "duplicates": {
+      "mode": "key",
+      "keys": [
+        "source_row",
+        "measurement_basis"
+      ]
+    }
+  },
+  "printed_totals_tpd": {
+    "generated_tpd": 170339,
+    "collected_tpd": 156449,
+    "processed_tpd": 91511
+  },
+  "population": "A jurisdiction must supply a single numeric rate for both variables.",
+  "missing": "No substitution. The mixed-population ratio is a diagnostic only.",
+  "code_sha256": {
+    "reporting_coverage.py": "ac9c75ea4324014e63a7014726003d0a977742e5111a1a854099118fbe149ca9",
+    "public_records.py": "46fcc2146ebd0b3150e61a58b9cb29f01e116213899a535adeea1adb2eab49f2"
+  }
+}

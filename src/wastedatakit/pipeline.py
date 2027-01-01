@@ -266,6 +266,8 @@ class Pipeline:
                     c.units.scale_minimum_peers,
                     c.units.scale_factor,
                     c.units.scale_tolerance,
+                    event_keys=c.units.scale_event_keys,
+                    sparse_minimum_peers=c.units.scale_sparse_minimum_peers,
                 )
                 audit.diff(
                     old,
@@ -273,10 +275,25 @@ class Pipeline:
                     "unit_scale_review",
                     "Retrospective comparison with other positive readings",
                 )
-                append_scale_findings(df, issues)
-                meta["unit_scale_status"] = df.scale_status.value_counts().to_dict()
-                if not set(c.units.scale_group_by) <= set(df):
+                append_scale_findings(
+                    df,
+                    issues,
+                    keyed=bool(c.units.scale_event_keys),
+                    sparse=c.units.scale_sparse_minimum_peers is not None,
+                )
+                counts = df.scale_status.value_counts().to_dict()
+                meta["unit_scale_status"] = counts
+                flagged = counts.get("review low", 0) + counts.get("review high", 0)
+                compared = flagged + counts.get("checked", 0)
+                meta["unit_scale_review"] = {
+                    "flagged_rows": flagged,
+                    "assessed_rows": compared,
+                    "unassessed_rows": len(df) - compared,
+                }
+                if not set(c.units.scale_group_by) <= set(old):
                     meta["skips"].append("Unit scale review missing a declared comparison group")
+                if not set(c.units.scale_event_keys) <= set(old):
+                    meta["skips"].append("Unit scale review missing a declared event key")
             else:
                 meta["skips"].append("Unit scale review requires a convertible quantity")
         if c.anomaly.enabled:

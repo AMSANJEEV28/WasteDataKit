@@ -67,3 +67,7 @@ For the separate analysis of two public registers use `python benchmarks/public_
 ## Unit labels after the baseline
 
 Reproduce the follow-up with `python benchmarks/unit_review.py --output outputs/unit-review`. The comparison fixes the factor at 1,000 and tolerance at two, with eight other peers per village and standardised material. It includes all original positions in the detection denominator, omits injected copies and never passes the ledger to conversion or review. Only the four columns needed by the detector enter it. The label ledger is joined afterwards. Review signals include unknown outcomes as non-flags in recall. Precision is undefined if no flags exist. The declared-kg experiment deliberately tests an overly restrictive data contract in a mixed-unit dataset. Do not copy that policy into a project without evidence.
+
+## Short collection histories
+
+Use `python benchmarks/short_history.py --output outputs/short-history` for a paired comparison of row counts, event counts and median stability. It includes clean controls, small legitimate loads, copied slips, group-wide changes and ratios from a frozen public series. Labels are synthetic throughout. The [worked example](short-history.md) explains the measurements and the cases where the method fails. The repository's `benchmarks/README.md` specifies every scenario.

@@ -1,0 +1,12 @@
+record_id,village,waste_type,trip_id,quantity,unit
+001,Fictional North,Plastic,T01,10,kg
+002,Fictional North,Plastic,T02,11,kg
+003,Fictional North,Plastic,T03,12000,g
+004,Fictional North,Plastic,T04,12,kg
+005,Fictional North,Plastic,T02,11000,g
+006,Fictional North,Plastic,T05,12000,kg
+007,Fictional South,Plastic,T01,8,kg
+008,Fictional South,Plastic,T02,9,kg
+009,Fictional South,Plastic,T03,11,kg
+010,Fictional South,Plastic,T04,13,kg
+011,Fictional South,Plastic,T05,5000,kg

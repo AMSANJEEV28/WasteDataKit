@@ -278,6 +278,22 @@ def preview_panel():
                 ("Excluded", len(r.excluded_records)),
             ]
         )
+        if "unit_scale_status" in r.run_metadata:
+            counts = r.run_metadata["unit_scale_status"]
+            review = r.run_metadata["unit_scale_review"]
+            alerts = review["flagged_rows"]
+            unknown = review["unassessed_rows"]
+            st.write(f"**Unit review** · {alerts} flagged rows · {unknown} unassessed rows")
+            with st.expander("Why could some readings be unassessed?"):
+                st.caption(
+                    "Unstable references cross a review limit when the reference changes. "
+                    "Missing keys, conflicting event masses and too few other events also prevent comparison."
+                )
+                display(pd.DataFrame(counts.items(), columns=["Comparison status", "Rows"]))
+                columns = [ID, "quantity_kg", "scale_reference_n", "scale_status"]
+                if r.config.units.scale_sparse_minimum_peers is not None:
+                    columns += ["scale_median_low_kg", "scale_median_high_kg"]
+                display(r.cleaned_data.loc[r.cleaned_data.scale_status != "checked", columns], 60)
         display(
             r.audit_log[r.audit_log.source_row_id.notna()][
                 [

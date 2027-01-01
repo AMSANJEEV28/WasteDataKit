@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "wastedatakit"
-version = "0.1.1rc1"
+version = "0.2.0.dev1"
 description = "Reproducible standardisation and validation of heterogeneous solid waste data"
 readme = "README.md"
 requires-python = ">=3.11"

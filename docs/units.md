@@ -51,6 +51,23 @@ units:
   scale_tolerance: 2
 ```
 
+## Short histories and repeated events
+
+Read the [worked example and paired evaluation](short-history.md) before opting in. Declare `units.scale_event_keys` to count each distinct source event once per group. Set `units.scale_sparse_minimum_peers` to a lower minimum of at least four for a stability check. Both options are off by default.
+
+```yaml
+general:
+  name: Fictional collection slips
+  observation_grain: trip_category
+units:
+  scale_group_by: [village_name, waste_category_standardized]
+  scale_event_keys: [trip_id]
+  scale_minimum_peers: 8
+  scale_sparse_minimum_peers: 4
+  scale_factor: 1000
+  scale_tolerance: 2
+```
+
 ## Density and counts
 
 An explicit conversion can use `allow_density_conversion: true` with a positive `density` in kg/L or a `material_density_kg_per_l` column. Supply `density_source`. Estimated mass is volume in litres times density. The optional absolute density uncertainty propagates as absolute litres times uncertainty, assuming fixed volume. A configured `factors_kg` entry such as a measured kg per container is an estimate. The operator must verify the applicability and source of any factor.

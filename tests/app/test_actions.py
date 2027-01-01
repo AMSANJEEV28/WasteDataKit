@@ -61,3 +61,35 @@ def test_generate_and_load():
     press(a, "Benchmarking")
     press(a, "Run synthetic benchmark")
     assert set(a.session_state["bench"].experiment) == set("ABC")
+
+
+def test_short_history_preview_is_opt_in():
+    import wastedatakit as w
+
+    a = run()
+    raw = w.load("datasets/examples/short-history.csv")
+    a.session_state["raw"] = raw
+    a.session_state["name"] = "Fictional slips"
+    a.session_state["r"] = w.clean(raw)
+    a.session_state["page"] = "Cleaning Studio"
+    a.run()
+    assert not a.exception and not a.error
+    groups = next(x for x in a.multiselect if x.label == "Compare unit scales within")
+    groups.set_value(["village_name", "waste_category_standardized"]).run()
+    keys = next(x for x in a.multiselect if x.label.startswith("Fields identifying"))
+    assert "wdk_row_id" not in keys.options
+    keys.set_value(["trip_id"]).run()
+    toggle = next(x for x in a.checkbox if x.label == "Check short histories")
+    assert not toggle.value
+    toggle.check().run()
+    press(a, "Preview selected operations")
+    assert "scale_status" not in a.session_state["r"].cleaned_data
+    preview = a.session_state["preview"]
+    assert preview.run_metadata["unit_scale_status"]["unstable reference"] == 1
+    assert preview.cleaned_data.scale_status.iloc[5] == "review high"
+    press(a, "Confirm this preview")
+    assert a.session_state["cfg"].units.scale_sparse_minimum_peers == 4
+    next(x for x in a.multiselect if x.label == "Compare unit scales within").set_value([]).run()
+    press(a, "Preview selected operations")
+    assert a.session_state["preview"].config.units.scale_event_keys == []
+    assert "scale_status" not in a.session_state["preview"].cleaned_data

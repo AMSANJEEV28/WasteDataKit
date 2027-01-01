@@ -63,3 +63,9 @@ The 0.1.1rc1 script compares matching input positions across three policies. The
 Ordinary conversion accepts valid unit names. A kg-only policy creates substantial false review work in a source accepting grams. Retrospective peer review abstains on sparse or unresolved groups. Never assume an exceptional reading has the wrong unit.
 
 The separate `public/` evaluation uses observed agency figures. See the [external data study](../../docs/public-data.md).
+
+## Short histories · 0.2.0.dev1
+
+[Study design](../README.md#short-collection-histories) · [Results](short-history/summary.csv) · [Per seed](short-history/by_seed.csv) · [Protocol](short-history/protocol.json)
+
+The [short-history analysis](../../docs/short-history.md) reports improved coverage over the eight-row rule on small tables and the sensitivity cost of more conservative flags. In the group-wide stress case no injected group-wide unit mismatch was detected. These examples have synthetic labels, including the scenario based on dimensionless patterns from agency records.

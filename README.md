@@ -8,9 +8,9 @@
 
 The live Streamlit demo runs WasteDataKit on fixed examples. The [backup on ChatGPT Sites](https://wastedatakit.novelauk512.chatgpt.site) shows saved results. Use the [local application](docs/web.md#local-application) to process your own records.
 
-WasteDataKit is an offline-first Python library, command-line tool and Streamlit application for researchers and practitioners working with solid waste records. Its development version is **0.1.1rc1**. Install `wastedatakit` from this repository. The package is under evaluation and has no PyPI release.
+WasteDataKit is an offline-first Python library, command-line tool and Streamlit application for researchers and practitioners working with solid waste records. Its development version is **0.2.0.dev1**. Install `wastedatakit` from this repository. The package is under evaluation and has no PyPI release.
 
-[Quickstart](docs/quickstart.md) · [Local app](docs/web.md) · [Python API](docs/api.md) · [75 checks](docs/rules.md) · [Verification](VERIFICATION.md) · [Limitations](KNOWN_LIMITATIONS.md)
+[Quickstart](docs/quickstart.md) · [Local app](docs/web.md) · [Python API](docs/api.md) · [75 checks](docs/rules.md) · [Verification](DEVELOPMENT_STATUS.md) · [Limitations](KNOWN_LIMITATIONS.md)
 
 ![The local WasteDataKit workspace using fictional records](docs/assets/overview.png)
 
@@ -125,6 +125,15 @@ units:
 ```
 
 The [paired synthetic diagnostic](benchmarks/results/README.md) records false flags and missed errors. This option is off by default. Keep both the group and the reporting basis comparable. A genuine exceptional load can also produce a flag.
+
+### Small registers and copied slips
+
+The [eleven-row walkthrough and experimental results](docs/short-history.md) show when a flag survives removal of any one comparison event. The new option requires a declared event key. Copies remain visible but count only once. A borderline result is shown as unassessed. Both the original and short-history checks are optional.
+
+```bash
+wdk clean datasets/examples/short-history.csv --config examples/short-history.yaml --output outputs/slips
+python benchmarks/short_history.py --output outputs/short-history
+```
 
 ## Research use and verification
 

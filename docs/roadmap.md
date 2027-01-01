@@ -2,7 +2,7 @@
 
 ## Next candidate
 
-Collect feedback from a small number of independent users with redacted examples. Test representative XLSX workbooks with multi-row headers, non-Gregorian calendars and state-specific labels. Build explicit replayable decision files bound to immutable source keys, a streaming reader and disk-backed audit storage. Add configurable likelihood-free interval handling and test multiple forecast horizons and new independent service areas.
+Expand the offline comparisons against generic preprocessing on held-out public series. Test register-wide mistakes with externally supplied measurement rules. Test representative XLSX workbooks with multi-row headers, non-Gregorian calendars and state-specific labels. Build explicit replayable decision files bound to immutable source keys, a streaming reader and disk-backed audit storage. Add configurable likelihood-free interval handling and test multiple forecast horizons and new independent service areas.
 
 ## Before 1.0
 

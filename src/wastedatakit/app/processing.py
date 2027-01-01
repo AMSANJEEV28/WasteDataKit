@@ -156,7 +156,7 @@ def studio():
         st.caption(
             "Optional retrospective check for scale changes. Select comparable groups. Empty disables this review."
         )
-        options = [k for k in S.r.cleaned_data if not k.startswith("scale_")]
+        options = [k for k in S.r.cleaned_data if k != ID and not k.startswith("scale_")]
         cfg["units"]["scale_group_by"] = st.multiselect(
             "Compare unit scales within",
             options,
@@ -173,9 +173,12 @@ def studio():
             cfg["units"]["scale_tolerance"] = right.number_input(
                 "Tolerance multiplier", min_value=1.0, value=cfg["units"]["scale_tolerance"]
             )
+            _event_controls(cfg["units"], fields)
             st.caption(
                 "A flag asks for inspection. The original and converted measurements are retained."
             )
+        else:
+            cfg["units"].update(scale_event_keys=[], scale_sparse_minimum_peers=None)
     a, b = st.columns(2)
     if a.button("Preview selected operations", type="primary"):
         process(w.Config.model_validate(cfg), True)
@@ -185,6 +188,40 @@ def studio():
     if st.button("Preview defaults from source"):
         process(w.Config(), True)
     st.download_button("Save confirmed configuration", yaml_config(), "pipeline_config.yaml")
+
+
+def _event_controls(units, fields):
+    choices = [k for k in fields if k not in units["scale_group_by"] and k != ID]
+    saved = units["scale_event_keys"]
+    # Keep absent keys visible so a changed mapping cannot silently weaken the policy.
+    choices.extend(k for k in saved if k not in choices)
+    keys = st.multiselect(
+        "Fields identifying one event within each group",
+        choices,
+        default=saved,
+        help="Choose a slip ID or a combination that identifies an event. A repeated event "
+        "with the same mass counts once. Leave empty for ordinary row comparisons.",
+    )
+    units["scale_event_keys"] = keys
+    minimum = units["scale_minimum_peers"]
+    if not keys or minimum <= 4:
+        units["scale_sparse_minimum_peers"] = None
+        st.caption("Short histories require an event key and a regular minimum above four.")
+        return
+    saved_minimum = units["scale_sparse_minimum_peers"]
+    if st.checkbox("Check short histories", value=saved_minimum is not None):
+        units["scale_sparse_minimum_peers"] = st.number_input(
+            "Minimum other events for short histories",
+            min_value=4,
+            max_value=minimum - 1,
+            value=min(saved_minimum or 4, minimum - 1),
+        )
+        st.caption(
+            "A short history must support the same flag after omitting any one other "
+            "event. A borderline comparison stays unassessed."
+        )
+    else:
+        units["scale_sparse_minimum_peers"] = None
 
 
 def categories():

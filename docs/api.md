@@ -317,17 +317,22 @@ baseline = wdk.quality_score(raw)
 ### review_unit_scale
 
 ```text
-wdk.review_unit_scale(data: DataFrame, group_by: list[str], minimum_peers: int = 8, factor: float = 1000.0, tolerance: float = 2.0) -> DataFrame
+wdk.review_unit_scale(data: DataFrame, group_by: list[str], minimum_peers: int = 8, factor: float = 1000.0, tolerance: float = 2.0, *, event_keys: list[str] | None = None, sparse_minimum_peers: int | None = None) -> DataFrame
 ```
 
-Append leave-one-out mass comparisons to a new table.
+Append retrospective mass comparisons to a copy of convert_units output.
 
-Pass output from convert_units and explicit comparable grouping fields.
-Results include peer count, peer median kg, ratio and status. A ratio within
-a multiplicative tolerance of the factor or its inverse raises a suggestion.
-This retrospective check is unsuitable for forecasting features. It never
-replaces measurements. Invalid settings or output collisions raise
-ConfigurationError. Missing groups or unusable rows remain unassessed.
+Declare comparable groups in group_by. The reference excludes the target.
+With event_keys, identical measurements of one event count once per group.
+A missing key or conflicting masses with one key prevent comparison.
+With sparse_minimum_peers (at least four, below minimum_peers), also test
+smaller groups of distinct events. Their median bounds reflect omission of
+any one other event. A ratio interval wholly within factor or its inverse
+up to the tolerance multiplier prompts review. Crossing a limit abstains.
+
+Returns peer count, median kg, ratio, status and optional median bounds.
+Raises ConfigurationError for unsafe settings or output collisions. This
+never replaces readings. Keep retrospective evidence out of forecasting.
 
 ```python
 scale = wdk.review_unit_scale(processed, ["village_name"], minimum_peers=3)

@@ -29,3 +29,7 @@ Add material aliases in project YAML. Add a new material in a versioned taxonomy
 The Streamlit entry point bootstraps a per-session temporary directory and uses the session state proxy. Preview results remain separate until confirmed. Confirmation replaces dependent outputs, invalidates prepared downloads and appends a run summary. Reset clears the session. No shared cache holds uploaded frames.
 
 Optional imports are resolved at use time. Pure table workflows avoid GIS, ML, Streamlit and PDF imports. Error messages direct the caller to the appropriate extra. The interface remains local by default.
+
+## Optional unit scale review
+
+After conversion and any explicitly configured exclusions and imputation, the pipeline passes the canonical table to `preprocessing.scale`. The review excludes imputed mass, uses source keys only within declared groups, computes leave-one-event-out references and broadcasts the evidence back to the original positions. The additional interval is only computed for short histories. A full ordering gives O(n log n) work per group with linear workspace. The review adds evidence columns and advisory findings. It leaves the 75 validation rules and the WDQS denominator intact. The preview, metadata and offline reports distinguish flagged, assessed and unassessed rows.

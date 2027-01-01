@@ -1,4 +1,4 @@
-# Implementation checklist · 0.1.1rc1
+# Implementation checklist · 0.2.0.dev1
 
 Checked items have working code and a corresponding local test, build, example, review or measured run. The pending items distinguish partial implementations, operations requiring another environment and work that needs external evidence.
 
@@ -26,6 +26,7 @@ Checked items have working code and a corresponding local test, build, example, 
 - [x] Declared angular and projected CRSs, bounds, missing pairs, point overlays, tolerance, topology, reviewable geometry repairs, distance helpers and existing OPZ assignments.
 - [x] Ratios, calendar variables, prior-period features, single-grain zone totals and feature dictionaries.
 - [x] Optional unit scale review with group medians, abstention, exclusions and traceable source IDs. The review changes no measurements.
+- [x] Short-history scale review with declared events, conflict handling, bounds, preview, evidence export and paired simulations.
 - [ ] External measurement uncertainty calibration, broad local geographic evaluation and validation of score bands require independent evidence.
 
 ## Phases 6–8 · Experiments and product
@@ -47,5 +48,6 @@ Checked items have working code and a corresponding local test, build, example, 
 - [x] Built local wheel and source distribution, installed outside the source tree, checked optional assets and reviewed example outputs.
 - [x] Local testing, coverage, static analysis, strict documentation build and verification report.
 - [x] Private Git handoff, container configuration validation and workflows without automatic publishing.
-- [ ] Live Docker and GitHub Actions execution, Windows and macOS testing and a separately launched notebook kernel still require an appropriate environment.
+- [x] A prior public revision passed all nine Windows, macOS and Linux jobs and hosted sample download checks. Review each later commit independently.
+- [ ] Live Docker and a separately launched notebook kernel still require verification.
 - [ ] Confirm namespace and human author approval. Public source hosting is separate from a PyPI release, permanent archive and journal submission. Those steps are outstanding.

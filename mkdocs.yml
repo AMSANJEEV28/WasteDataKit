@@ -36,6 +36,7 @@ nav:
     - Column mapping: mapping.md
     - Waste taxonomy: taxonomy.md
     - Unit conversion: units.md
+    - Short collection histories: short-history.md
     - Numerical cleaning: numbers.md
     - Date handling: dates.md
     - Missing data: missing.md

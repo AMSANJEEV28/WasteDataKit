@@ -37,7 +37,7 @@ On Debian-based machines install `libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-co
 | `python -m pip install ".[ml]"` | Scikit-learn and SciPy |
 | `python -m pip install ".[report,parquet]"` | Static charts, PDF and Parquet |
 | `python -m pip install ".[app]"` | Streamlit, Plotly and analysis extras |
-| `python -m pip install "dist/wastedatakit-0.1.1rc1-py3-none-any.whl[all]"` | Optional local wheel after running `python -m build` with development dependencies |
+| `python -m pip install "dist/wastedatakit-0.2.0.dev1-py3-none-any.whl[all]"` | Optional local wheel after running `python -m build` with development dependencies |
 
 The package name is proposed. These commands reference local code. With a wheel alone, use `wdk app`. With the source tree, `python -m streamlit run app/main.py` also works.
 

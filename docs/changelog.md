@@ -1,5 +1,13 @@
 # Change log
 
+## 0.2.0.dev1 · unreleased
+
+- Added optional event keys and a short-history unit check in Python, YAML, the CLI and local Cleaning Studio. The existing eight-reading minimum and all opt-in defaults remain unchanged.
+- Added comparison bounds, explicit abstentions and pre-review counts in the run metadata and reports.
+- Added an eleven-row walkthrough and a paired evaluation with simulated mistakes, repeated slips, legitimate exceptions, group-wide errors and patterns from a frozen monthly series.
+
+- Added a phone-friendly workspace for fictional trip and village records. The Streamlit app and portable viewer share the same review interface, worked correction and export formats. The full local application retains file importing.
+
 ## 0.1.1rc1 · public development candidate
 
 - Added explicit month, fiscal quarter and fiscal year labels, calendar-gap detection and configurable source-unit restrictions in Python, YAML and Cleaning Studio.

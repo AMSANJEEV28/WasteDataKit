@@ -1,0 +1,119 @@
+{
+  "version": "0.2.0.dev1",
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu": "x86_64",
+    "dependencies": {
+      "wastedatakit": "0.2.0.dev1",
+      "pandas": "2.3.3",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "geopandas": "1.2.1",
+      "shapely": "2.2.0",
+      "pyproj": "3.8.0",
+      "rapidfuzz": "4.0.1",
+      "pyogrio": "0.13.0",
+      "streamlit": "1.69.0",
+      "plotly": "7.3.0",
+      "matplotlib": "3.11.2",
+      "weasyprint": "70.0",
+      "pydantic": "2.14.4",
+      "PyYAML": "6.0.5",
+      "openpyxl": "3.1.5",
+      "pyarrow": "26.0.1",
+      "jinja2": "3.1.6",
+      "typer": "0.30.1"
+    }
+  },
+  "generator_seeds": {
+    "500": [
+      2101,
+      2102,
+      2103,
+      2104,
+      2105,
+      2106,
+      2107,
+      2108,
+      2109,
+      2110
+    ],
+    "1000": [
+      2201,
+      2202,
+      2203,
+      2204,
+      2205,
+      2206,
+      2207,
+      2208,
+      2209,
+      2210
+    ],
+    "5000": [
+      2301,
+      2302,
+      2303,
+      2304,
+      2305,
+      2306,
+      2307,
+      2308,
+      2309,
+      2310
+    ]
+  },
+  "stress_seeds": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105,
+    3106,
+    3107,
+    3108,
+    3109,
+    3110
+  ],
+  "profile_seed": 4101,
+  "profile_sha256": "437b5ea16230f570686ec290e855b9a74962a3a30e706f0ecdb1aeef8261eb89",
+  "policies": {
+    "rows_8": {
+      "minimum_peers": 8
+    },
+    "rows_4": {
+      "minimum_peers": 4
+    },
+    "events_4": {
+      "minimum_peers": 4,
+      "event_keys": [
+        "record_id"
+      ]
+    },
+    "stable_4": {
+      "minimum_peers": 8,
+      "event_keys": [
+        "record_id"
+      ],
+      "sparse_minimum_peers": 4
+    }
+  },
+  "inputs": [
+    "record_id",
+    "village_name",
+    "waste_category",
+    "waste_quantity",
+    "quantity_unit"
+  ],
+  "group_by": [
+    "village_name",
+    "waste_category_standardized"
+  ],
+  "factor": 1000,
+  "tolerance": 2,
+  "source_script": "d788cc43a33ce8f04972fcc2cf32c92bf1b81a1760a2b9666456b6f552daf883",
+  "trial": "One original event. Appended copies enter the detector only.",
+  "scope": "All labels are simulated. Profile ratios use 118 blocks of 8 complete months."
+}

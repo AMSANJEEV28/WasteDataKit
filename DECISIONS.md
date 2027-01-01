@@ -14,3 +14,9 @@
 ## Private 0.1.1rc1
 
 The verified 0.1.0 snapshot remains intact. The candidate keeps the same name and accepts existing policies. Calendar handling is opt-in. The label experiment showed why restricting all inputs to kg is unsafe for legitimately mixed units. A separate retrospective comparison now produces review evidence without changing mass or the quality score. The 75 rule identifiers are unchanged. New unit, number and calendar logic uses rule revision 0.1.1. No hosting, public upload or submission is enabled.
+
+## 0.2.0.dev1 · Event support and short histories
+
+The regular minimum remains eight. Reducing it indiscriminately gives an uncertain reference more influence. The additional policy requires an explicit source event identity and at least four other events so every omission leaves at least three. These are experimental design choices. Identical converted masses with one event key contribute one vote. Differing masses for that key give no vote. Output rows and review decisions retain their own WDK identifiers.
+
+The smallest and largest median after one further omission come from dropping an extreme peer. Order statistics yield these endpoints after one sort per group. The test checks the entire interval. Keeping the ratio within a single review band guards against a decision that depends on one reading. Systematic errors, unrecognised copies and legitimate extreme values remain risks.

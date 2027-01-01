@@ -46,3 +46,5 @@ Open the supplied `datasets/public/nyc-district-month.csv` locally. In Cleaning 
 ## Interpreting an unexpected mass
 
 In Cleaning Studio, choose **Compare unit scales within** only if you can identify a defensible comparison group. For a daily material register, use village and standardised material within a single measurement basis. Inspect the median, peer count and ratio in Dataset Explorer. Open **Review Centre** and choose `UNIT-SCALE` to inspect an exceptional value. Use the original collection book to verify the unit or mark the record as a valid exception. Read [the interval definitions](units.md) before changing the multiplier.
+
+For short registers, select **Fields identifying one event within each group**. Only use keys that identify the same event across copies. With a regular minimum above four, enable **Check short histories** and choose the lower limit. Click **Preview selected operations**. Expand **Why could some readings be unassessed?** to see comparison statuses and median bounds before confirmation. The [worked example](short-history.md) explains the effect of repeated and inconsistent slips.

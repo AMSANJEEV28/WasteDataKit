@@ -116,6 +116,8 @@ class Units(Section):
     allowed_source_units: list[str] = []
     scale_group_by: list[str] = []
     scale_minimum_peers: int = Field(8, ge=2)
+    scale_event_keys: list[str] = []
+    scale_sparse_minimum_peers: int | None = Field(None, ge=4)
     scale_factor: float = Field(1000.0, gt=1)
     scale_tolerance: float = Field(2.0, ge=1)
     conflict_action: Literal["flag", "header", "field", "inline"] = "flag"
@@ -335,14 +337,23 @@ class Config(Section):
             not self.dates.period_column or self.dates.interval_days
         ):
             raise ValueError("For calendar gaps declare a period column and omit interval_days.")
-        if self.units.scale_group_by:
-            groups = self.units.scale_group_by
-            if len(groups) != len(set(groups)) or any(not key.strip() for key in groups):
-                raise ValueError("Choose distinct, non-empty scale group fields.")
-            if self.units.scale_tolerance >= self.units.scale_factor or self.missing.forecasting:
-                raise ValueError(
-                    "Use a tolerance below the factor. This review uses retrospective data only."
+        u = self.units
+        if u.scale_group_by or u.scale_event_keys or u.scale_sparse_minimum_peers is not None:
+            from .preprocessing.scale import check_scale_settings
+
+            if self.missing.forecasting:
+                raise ValueError("Unit scale review uses retrospective data only.")
+            try:
+                check_scale_settings(
+                    u.scale_group_by,
+                    u.scale_minimum_peers,
+                    u.scale_factor,
+                    u.scale_tolerance,
+                    u.scale_event_keys,
+                    u.scale_sparse_minimum_peers,
                 )
+            except ConfigurationError as exc:
+                raise ValueError(str(exc)) from exc
         if self.units.allowed_source_units:
             from .preprocessing.units import lookup
 

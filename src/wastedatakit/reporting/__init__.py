@@ -70,6 +70,22 @@ def render(result) -> str:
             f"{m['applied_changes']} cell events, {len(r.imputed_values)} imputations",
         ),
     ]
+    if "unit_scale_review" in m:
+        review = m["unit_scale_review"]
+        reasons = ", ".join(
+            f"{status} ({count})"
+            for status, count in sorted(m["unit_scale_status"].items())
+            if status not in ("checked", "review low", "review high")
+        )
+        details.append(
+            (
+                "Unit scale review",
+                f"{review['assessed_rows']} rows assessed, {review['flagged_rows']} flagged before "
+                f"review, {review['unassessed_rows']} unassessed."
+                + (f" Reasons include {reasons}." if reasons else "")
+                + " Check source evidence before changing any unit.",
+            )
+        )
     for scope in ["Time", "Measurement", "Geography", "Operations", "Material balance"]:
         subset = rules[rules.scope == scope]
         details.append(

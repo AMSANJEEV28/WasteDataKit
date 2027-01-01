@@ -1,0 +1,10 @@
+general:
+  name: Fictional collection slips
+  observation_grain: trip_category
+units:
+  scale_group_by: [village_name, waste_category_standardized]
+  scale_event_keys: [trip_id]
+  scale_minimum_peers: 8
+  scale_sparse_minimum_peers: 4
+  scale_factor: 1000
+  scale_tolerance: 2

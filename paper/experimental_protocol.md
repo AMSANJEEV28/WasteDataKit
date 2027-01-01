@@ -23,3 +23,7 @@ The compatibility study uses a fixed public transcription and an unmodified API 
 ## Post hoc unit diagnostic
 
 The extended baseline missed plausible incorrect labels. Process the original positions of each corrupted table with the ordinary converter, an illustrative kilogram-only declaration and the optional leave-one-out screen. No ground-truth flag, clean mass, mirrored collection column, location coordinate or price is provided to the detector. Keep presence and eligibility separate from a negative review. The target is an injected wrong unit per position. Report sensitivity to false positives including legitimate gram representations. Two new seeds repeat the same simulator. They cannot establish independent site validity.
+
+## Exploratory extension for sparse comparisons
+
+Compare raw row counts with event counts and an interval obtained by omitting one other event at a time. Require the full ratio interval to support the same scale flag for four to seven other events. Use the [paired script and evaluation design](../benchmarks/README.md#short-collection-histories) and retain both ambiguous decisions and end-to-end false negatives. The [measured comparisons](../docs/short-history.md) include an error-free stress control and complete failure to identify group-wide shifts. These simulations and normalised public patterns do not validate labels in any field register.

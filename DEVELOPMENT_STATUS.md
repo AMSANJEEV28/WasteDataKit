@@ -1,4 +1,13 @@
-# Development log · 0.1.1rc1
+# Development log · 0.2.0.dev1
+
+## Short collection histories · 1 January 2027
+
+The first 0.2.0 development build adds an optional comparison for small groups. [The walkthrough](docs/short-history.md) includes the example, assumptions, counts and failure cases. The scale check stays off unless the analyst selects comparison groups. Reliable event keys are required for the new option. It never changes a source measurement. The public sample interface and its default policies are unchanged.
+
+- Linux Python 3.12.16 passed all 267 tests with no failures or skips. The coverage run took 277.42 seconds and executed 4,046 of 4,450 statements in the package (90.92%). The scale module executed all 123 statements. Statement coverage does not measure scientific accuracy.
+- The 39 focused tests passed on Linux Python 3.11.18 and 3.13.5. These were separate from the [hosted matrix](https://github.com/AMSANJEEV28/WasteDataKit/actions). Ruff, Mypy, strict MkDocs and all 39 Python documentation blocks passed locally.
+- A local wheel installed outside the checkout produced a five-page report for the eleven-row example. The original ten-row example retained ten rows and seven open findings. Simulated benchmark outputs reproduced byte for byte on rerun, including all 60 comparisons against the earlier row-based policies on the 30 registers.
+- All 210 group-wide wrong labels escaped relative detection. Next, evaluate separately declared instrument units against uniform labelling mistakes and legitimate mixed-unit controls. Keep any unverified source assumptions out of automatic cleaning. No release, upload to PyPI or journal submission is implied by this build.
 
 ## Previous build · 0.1.0
 
@@ -13,7 +22,7 @@
 9. The 41-page manual, notebooks, verified examples, release workflows, deployment files, citation metadata and paper draft are in place. The browser retained all 20 rows from two compatible delimited extracts. The download passed digest verification.
 10. All 201 distinct tests passed on Linux Python 3.11, 3.12 and 3.13. Python 3.11 used two batches. On 3.12 the concurrent run had one report timeout. The unchanged full rerun passed with 90.48% (3,752/4,147) statement coverage across the package. Static analysis, strict documentation and out-of-tree wheel checks passed. See [the prior evidence](verification/baseline-0.1.0.md) for versions, warning details, benchmark measurements and commands.
 
-## Current stage
+## Previous candidate · 0.1.1rc1
 
 Phase 10 local verification has run on the private 0.1.1rc1 candidate. The source ZIP includes the offline manual at `site/index.html`, local build artifacts and a separate Git bundle. The [verification record](VERIFICATION.md) records 231 passes on each of three Linux Python versions and 90.58% whole-package statement coverage on 3.12.16.
 

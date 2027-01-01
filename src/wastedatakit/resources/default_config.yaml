@@ -65,6 +65,8 @@ units:
   allowed_source_units: []
   scale_group_by: []
   scale_minimum_peers: 8
+  scale_event_keys: []
+  scale_sparse_minimum_peers: null
   scale_factor: 1000.0
   scale_tolerance: 2.0
   conflict_action: flag

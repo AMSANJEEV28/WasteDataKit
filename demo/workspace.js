@@ -225,30 +225,14 @@ function exportPanel(d){
     <p>${names[d.sample]} · ${d.summary.rows} fictional rows. ${d.sample==="confirmed"?"Includes the sample correction for record 006.":""}</p>
     ${downloads.map(([file,label,desc,glyph])=>{
       const link=d.files?.[file];
-      if(!link) return `<p>${label} unavailable. See the bundle manifest.</p>`;
+      if(!link?.path) return `<p>${label} unavailable. See the bundle manifest.</p>`;
       const details=`${icon(glyph)}<span><b>${label}</b><small>${desc}</small></span><em>${file.split(".")[1].toUpperCase()} ${icon("download")}</em>`;
-      return link.path ?
-      `<a class="download" href="${esc(link.path)}" download>${details}</a>` :
-      btn("download",details,"download",`data-name="${file}"`);
+      return `<a class="download" href="${esc(link.path)}" download>${details}</a>`;
     }).join("")}
     <details><summary>Run information</summary>
     <p>WasteDataKit ${esc(d.version)}</p>
     <small>Run ID</small><code>${esc(d.run)}</code>
     <small>Input SHA-256</small><code>${esc(d.fingerprint)}</code></details></div>`;
-}
-
-function save(d,name){
-  const file=d.files?.[name];
-  if(!file?.content) return;
-  const bytes=Uint8Array.from(atob(file.content),c=>c.charCodeAt(0));
-  const a=document.createElement("a");
-  const url=URL.createObjectURL(new Blob([bytes],{type:file.type}));
-  a.href=url;
-  a.download=d.sample+"-"+name;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 
 function fresh(tab="all",active="WDK-000002") {
@@ -269,9 +253,12 @@ export default function render(component) {
   if(data.task==="export") s.tab="export";
   function request(sample,task){
     const action=sample+"/"+task;
-    root.setAttribute("aria-busy","true");
-    root.innerHTML='<p role="status" class="loader">'+(task==="export"?"Preparing your files…":"Checking the sample…")+'</p>';
-    setStateValue("request",action);
+    if(task==="view"){
+      root.setAttribute("aria-busy","true");
+      root.innerHTML='<p role="status" class="loader">Checking the sample…</p>';
+    }
+    if(data.portable) setStateValue("request",action);
+    else component.setTriggerValue("request",action);
   }
   function show(){
     root.removeAttribute("aria-busy");
@@ -332,7 +319,6 @@ export default function render(component) {
     const button=e.target.closest("[data-action]"), row=e.target.closest("[data-row]");
     if(!button && !row) return;
     const action=button?.dataset.action || "row";
-    if (action==="download") return save(d,button.dataset.name);
     if (action==="confirm" || action==="undo") {
       request(action==="confirm"?"confirmed":"trips","view");
       return;
@@ -343,7 +329,7 @@ export default function render(component) {
       focusDetail();
       return;
     }
-    if(action==="export" && !d.files) {
+    if(action==="export" && !data.portable) {
       request(d.sample,"export");
       return;
     }

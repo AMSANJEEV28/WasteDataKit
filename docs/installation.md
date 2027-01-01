@@ -53,7 +53,7 @@ Build static documentation using `mkdocs build --strict`. Preview it with `mkdoc
 
 ### Sample workspace
 
-The [public phone demo](https://wastedatakit.novelauk512.chatgpt.site) uses results prepared by WasteDataKit. To run the same interface with Python processing, install the PDF system libraries above, then run these commands from the repository root in a fresh Python 3.12 environment.
+The [live Streamlit demo](https://wastedatakit.streamlit.app/) runs the package on fictional registers. The [portable version](https://wastedatakit.novelauk512.chatgpt.site) displays saved runs. To run the Streamlit demo locally, install the PDF system libraries above, then run these commands from the repository root in a fresh Python 3.12 environment.
 
 ```bash
 python -m pip install -r demo/requirements.txt

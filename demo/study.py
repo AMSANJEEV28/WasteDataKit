@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import base64
 import io
 import tempfile
 import zipfile
@@ -19,13 +18,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 LOGO = (ROOT / "src/wastedatakit/app/logo.svg").read_text(encoding="utf-8")
 SAMPLES = ("trips", "confirmed", "villages")
-FILES = {
-    "source.csv": "text/csv",
-    "cleaned.csv": "text/csv",
-    "findings.csv": "text/csv",
-    "report.pdf": "application/pdf",
-    "results.zip": "application/zip",
-}
 
 
 def analyse(sample: str):
@@ -182,10 +174,3 @@ def exports(result) -> dict[str, bytes]:
             if name in z.namelist():
                 files[short] = z.read(name)
     return files
-
-
-def inline_files(result) -> dict:
-    return {
-        key: {"content": base64.b64encode(data).decode("ascii"), "type": FILES[key]}
-        for key, data in exports(result).items()
-    }

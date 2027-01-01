@@ -2,15 +2,17 @@
 
 ## Public sample workspace
 
-[Open the phone demo](https://wastedatakit.novelauk512.chatgpt.site). It opens the **Trip register** in your browser. Both registers contain fictional observations. You can explore the examples without uploading anything.
+[Open the live demo](https://wastedatakit.streamlit.app/) on your phone. It opens the **Trip register** in your browser. Both registers contain fictional observations. You can explore the examples without uploading anything.
 
 1. Select **002**. The source says 12,000 g, which equals 12 kg. Two records now look alike. Check the trip evidence before treating them as duplicates.
 2. Choose **Try a correction**. In this example a second slip confirms that “Plstic” means Plastic. Tap **Confirm Plastic**. All 10 records remain, and the number needing review falls from 7 to 6. **Undo correction** returns to the original run.
 3. Choose **Quality**. The trip example measures 55% of the configured score weight. A high score can coexist with serious issues such as a negative quantity. Inspect **For review** before using the data.
-4. Choose **Export** and tap **Quality report** for the PDF or **Reproducibility bundle** for the ZIP. Files reflect the selected run, including the example correction when active. Filters only change what is on screen.
+4. Choose **Export** and tap **Quality report · PDF** or **Reproducibility bundle · ZIP**. Files reflect the selected run, including the example correction when active. Filters only change what is on screen. **Run information** shows the run ID for comparison with the bundle.
 5. Switch to **Village register** for a larger synthetic sample. Search for a village or filter by finding.
 
-The ChatGPT Sites demo switches between saved runs made by the Python package. The [Streamlit example](installation.md#sample-workspace) runs the same analysis on a server and caches only these examples. Both use a fixed list of inputs. Reloading the phone demo resets the view. No answer is sent to the project.
+The [Streamlit example](installation.md#sample-workspace) runs WasteDataKit on a server and caches only these examples. Reloading resets the view. The demo does not collect reviewer responses.
+
+If your browser has trouble saving a file, open **Export** and expand **Trouble saving on your phone?** for links to the matching example on [ChatGPT Sites](https://wastedatakit.novelauk512.chatgpt.site). Those files are from an earlier run with a different ID and timestamp. Keep the files from each run together.
 
 ## Local application
 

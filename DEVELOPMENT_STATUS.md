@@ -25,9 +25,11 @@ Phase 10 local verification has run on the private 0.1.1rc1 candidate. The sourc
 
 ## Public development
 
-The [public sample workspace](https://wastedatakit.novelauk512.chatgpt.site) displays saved WasteDataKit runs. The [demo source](demo/) also supports Streamlit. The public link was checked in a browser, including the review decision and ZIP download. The layout was previewed at phone widths. The Streamlit entry point ran locally in a separate environment. These tests do not establish independent user validation or a successful Community Cloud deployment.
+The [public Streamlit demo](https://wastedatakit.streamlit.app/) opened without sign-in. Confirming the example correction for record 006 reduced the review count from seven to six while retaining all ten rows. The [backup on ChatGPT Sites](https://wastedatakit.novelauk512.chatgpt.site) displays earlier saved runs. Its review controls and ZIP download were checked in a browser. Independent usability testing remains open.
 
-With the three sample tests included, the local Linux Python 3.12.16 run passed 234 tests. Coverage measured 3,932 of 4,341 statements in `src/wastedatakit` (91% rounded). This excludes demo JavaScript and the entry point outside the package. The earlier candidate verification below covers its own snapshot.
+Browser testing could not confirm the original embedded file downloads on Community Cloud. The [demo](demo/) now uses Streamlit download buttons. In a local browser test, the downloaded PDF and CSV matched the copies inside the ZIP byte for byte. Its run ID matched the corrected example on screen.
+
+With the first three sample tests included, the local Linux Python 3.12.16 run passed 234 tests. Coverage measured 3,932 of 4,341 statements in `src/wastedatakit` (91% rounded). This excludes demo JavaScript and the entry point outside the package. The earlier candidate verification covers its own snapshot.
 
 The [source repository](https://github.com/AMSANJEEV28/WasteDataKit) starts from the verified 0.1.1rc1 candidate. The earlier ZIP contained prebuilt artifacts. From a checkout, use `python -m build` for packages and `mkdocs build --strict` for the offline manual.
 

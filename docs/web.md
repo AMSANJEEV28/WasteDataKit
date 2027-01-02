@@ -2,17 +2,18 @@
 
 ## Public sample workspace
 
-[Open the live demo](https://wastedatakit.streamlit.app/) on your phone. It opens the **Trip register** in your browser. Both registers contain fictional observations. You can explore the examples without uploading anything.
+[Open the live demo](https://wastedatakit.streamlit.app/). **Waste pickups** starts with ten fictional records. Seven need checking. The question mark opens a short guide. On a phone, tap a record to open or close its details right below it.
 
-1. Select **002**. The source says 12,000 g, which equals 12 kg. Two records now look alike. Check the trip evidence before treating them as duplicates.
-2. Choose **Try a correction**. In this example a second slip confirms that “Plstic” means Plastic. Tap **Confirm Plastic**. All 10 records remain, and the number needing review falls from 7 to 6. **Undo correction** returns to the original run.
-3. Choose **Quality**. The trip example measures 55% of the configured score weight. A high score can coexist with serious issues such as a negative quantity. Inspect **For review** before using the data.
-4. Choose **Export** and tap **Quality report · PDF** or **Reproducibility bundle · ZIP**. Files reflect the selected run, including the example correction when active. Filters only change what is on screen. **Run information** shows the run ID for comparison with the bundle.
-5. Switch to **Village register** for a larger synthetic sample. Search for a village or filter by finding.
+1. **Try a fix.** The collection slip for record 006 says “Plastic”. Tap **Fix spelling**. Six records now need checking, and all ten are still there. **Undo fix** restores the first example. Only this example has a second slip confirming the correction.
+2. **Check a possible repeat.** Records 001 and 002 show 12 kg and 12,000 g on the same trip. These weights are equal. The trip sheet could tell you whether they were separate loads. We kept both.
+3. **Compare the records.** Open **All records** and switch between **Before** and **After**. Tap an entry to see both versions side by side. **History and rules** shows what changed and why a record needs checking.
+4. **Read the score.** Tap **Score** to compare the data before and after cleaning. Individual values can pass many checks even when several records need attention. Only three areas could be scored in this sample. Their weights account for 55% of the planned score.
+5. **Try another sample.** Open the **Waste pickups** menu and choose **Village records**. Tap the search icon to find a place or ID, or choose one type of issue. Close the search to clear the filters.
+6. **Keep a copy.** Tap **Download**. Choose **Summary report** for a PDF, **Cleaned records** for a spreadsheet or **Full results** for a ZIP. Files include the complete selected sample, even if you filtered it. **About these files** shows the run ID for comparison with the ZIP.
 
-The [Streamlit example](installation.md#sample-workspace) runs WasteDataKit on a server and caches only these examples. Reloading resets the view. The demo does not collect reviewer responses.
+The [Streamlit example](installation.md#sample-workspace) processes only these fictional samples. Switching examples or reloading the page starts over. The demo does not collect reviewer responses.
 
-If your browser has trouble saving a file, open **Export** and expand **Trouble saving on your phone?** for links to the matching example on [ChatGPT Sites](https://wastedatakit.novelauk512.chatgpt.site). Those files are from an earlier run with a different ID and timestamp. Keep the files from each run together.
+If a download fails, open **Download** and expand **Trouble saving on your phone?** for links to the matching example on [ChatGPT Sites](https://wastedatakit.novelauk512.chatgpt.site). Those files come from an earlier run with a different ID and timestamp. Keep the files from each run together.
 
 ## Local application
 

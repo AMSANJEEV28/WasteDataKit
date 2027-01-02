@@ -2,6 +2,7 @@
 
 ## 0.2.0.dev3 · unreleased
 
+- Open the public demo on records that need checking. Added inline phone details, plain-language explanations, a reversible spelling example, a short guide and clearer file choices. The original records, calculations and export contents stay unchanged.
 - Added a per-period reporting comparison to the Python API, `wdk coverage` and the local Quality Analysis page. Outcomes, periods, exclusion reasons and source positions remain inspectable.
 - Recognise the explicit “Not provided” marker in the default missing-value vocabulary and retain the original text.
 - Withhold all-population ratios for incomplete generation, abstain on marked imputations and reject repeated area-period keys.

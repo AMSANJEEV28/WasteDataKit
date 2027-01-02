@@ -27,7 +27,7 @@ def build(target: Path) -> None:
         json.dumps(views, ensure_ascii=False, allow_nan=False, separators=(",", ":")),
         encoding="utf-8",
     )
-    for name in ("index.html", "standalone.js", "workspace.css", "workspace.js"):
+    for name in ("index.html", "collection.svg", "standalone.js", "workspace.css", "workspace.js"):
         (target / name).write_bytes((HERE / name).read_bytes())
     (target / "logo.svg").write_text(LOGO, encoding="utf-8")
 

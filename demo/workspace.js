@@ -13,6 +13,17 @@ const glyphs = {
   chart: 'M5 20v-7m7 7V4m7 16V9',
   archive: 'M3 4h18v4H3zM5 8v12h14V8M10 12h4',
   edit: 'm4 15 12-12 5 5-12 12-6 1zM13 6l5 5',
+  copy:'M9 8h11v13H9zM15 8V3H4v13h5',
+  scale:'M6 7h12l3 14H3L6 7zm3 0V5a3 3 0 1 1 6 0v2m-5 6h4',
+  date:'M3 6h18v15H3zM7 3v5m10-5v5M3 11h18m-12 3 5 4m0-4-5 4',
+  pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Zm3-13a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  house:'M2 11 12 3l10 8m-17-2v12h14V9M10 21v-7h4v7',
+  filter:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zm6 10h4v4h-4z',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3v.2',
+  close:'M6 6l12 12M18 6 6 18',
+  down:'m6 9 6 6 6-6',
+  list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+  clipboard:'M8 5H4v16h16V5h-4M8 3h8v4H8zm0 11 3 3 5-6',
   reset: 'M4 10a8 8 0 1 1 1 6M4 4v6h6'
 };
 const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${glyphs[name]}"/></svg>`;
@@ -24,234 +35,376 @@ const number = (v, digits=2) => v == null ? "—" : Number(v).toLocaleString("en
 const measurement = v => v.quantity == null || v.quantity === "" ? "Missing" :
   `${Number(v.quantity).toLocaleString("en-US",{maximumFractionDigits:8})} ${esc(v.unit)}`;
 const title = s => s[0].toUpperCase()+s.slice(1).replaceAll("_"," ");
-const described = (row, mode) => row[mode].material || row.stream || (row.suggestion ? "Unresolved" : "Unclassified");
+
 const baseURL = "https://github.com/AMSANJEEV28/WasteDataKit";
-const names = {trips:"Trip register", confirmed:"Trip register", villages:"Village register"};
-const sizes = {trips:10, confirmed:10, villages:12};
-const shortIssues = {
-  "WDK-009":"Check quantity", "WDK-012":"Check spelling", "WDK-026":"Invalid date",
-  "WDK-070":"Possible duplicate", "WDK-069":"Matching records", "WDK-068":"Repeated ID",
-  "WDK-019":"Household count", "WDK-022":"Coverage", "WDK-056":"Invalid latitude",
-  "WDK-059":"Check coordinates", "WDK-065":"Same location", "ANOMALY":"High reading",
-  "MISSING":"Missing value"
+const examples = {trips:"Waste pickups", confirmed:"Waste pickups", villages:"Village records"};
+const button = (action, label, css="", attr="") =>
+  `<button type="button" data-action="${action}" class="${css}" ${attr}>${label}</button>`;
+const isExample = (row, d) => d.sample!=="villages" && row.id==="006";
+const pagesize = 12;
+const issueTypes = {
+  "WDK-009":["Negative weight","scale","coral"],
+  "WDK-012":["Check the spelling","edit","purple"],
+  "WDK-026":["Check the date","date","coral"],
+  "WDK-070":["Same trip twice?","copy","amber"],
+  "WDK-069":["Identical entries","copy","amber"],
+  "WDK-068":["Repeated ID","copy","amber"],
+  "WDK-019":["Household count","house","coral"],
+  "WDK-022":["Household total","house","coral"],
+  "WDK-056":["Invalid latitude","pin","coral"],
+  "WDK-059":["Check the location","pin","blue"],
+  "WDK-065":["Same location","pin","blue"],
+  ANOMALY:["Unusual weight","scale","amber"],
+  MISSING:["Missing weight","scale","blue"]
 };
-const badge = row => {
-  const issue = row.issues[0];
-  if (!issue) return `<span class="tag pass">${icon("check")}No flag</span>`;
-  const n = row.issues.length;
-  return `<span class="tag ${esc(issue.severity)}">${icon("alert")}${esc(shortIssues[issue.rule_id] || issue.message)}${n>1 ? " +"+(n-1):""}</span>`;
-};
-const btn = (id,label,css="",attr="") =>
-  `<button type="button" data-action="${id}" class="${css}" ${attr}>${label}</button>`;
-const pct = n => Math.max(0,Math.min(100,Number(n)));
-const scores = q => Object.entries(q.after.dimensions).filter(([,v]) => v!=null);
+const issueType = code => issueTypes[code] || ["Needs a check","alert","amber"];
+const idLabel = row => `Record ${esc(row.id)}`;
+const chip = (glyph,tone) => `<span class="tile ${tone}">${icon(glyph)}</span>`;
 
 function header(d, data) {
   const logo = data.portable ? '<img width="36" height="36" src="logo.svg" alt="">' : data.logo;
-  return `<header><div class="inner banner">
-    <div class="brand">${logo}WasteDataKit</div>
-    <span class="chip">Sample data</span>
-    <a class="source" href="${baseURL}" target="_blank" rel="noopener noreferrer">${icon("code")}GitHub</a>
+  const landscape = data.portable ? '<img src="collection.svg" alt="">' : data.scene;
+  const villages = d.sample==="villages";
+  const {flagged,rows}=d.summary;
+  return `<header><div class="inner bar">
+    <div class="brand">${logo}WasteDataKit</div><span class="demo">Demo</span>
+    ${button("help",icon("help")+"<span>How it works</span>","help",'aria-label="How it works" aria-haspopup="dialog"')}
+    ${button("export",icon("download")+"Download","primary")}
   </div></header>
-  <div class="inner headline">
-    <div><h1>Collection records</h1>
-    <p>Explore fictional records. Select a row to compare the original and cleaned values.</p></div>
-    <div class="tools">
-      <label class="pick">${icon("layers")}
-        <select aria-label="Sample dataset" id="sample">
-          <option value="trips" ${d.sample!=="villages"?"selected":""}>Trip register</option>
-          <option value="villages" ${d.sample==="villages"?"selected":""}>Village register</option>
+  <section class="inner hero">
+    <div class="scene" aria-hidden="true">${landscape}</div>
+    <div class="hero-text">
+      <label class="choose dataset">${icon("layers")}
+        <select aria-label="Choose a sample" id="sample">
+          <option value="trips" ${!villages?"selected":""}>Waste pickups</option>
+          <option value="villages" ${villages?"selected":""}>Village records</option>
         </select>
       </label>
-      ${btn("export",icon("download")+"Export","primary")}
-    </div>
-  </div>`;
-}
-
-function overview(d){
-  const q=d.quality, a=q.after, s=d.summary;
-  const delta = a.score-q.before.score;
-  return `<section class="summary" aria-label="Run summary">
-    <div class="score">
-      <div class="ring"><svg viewBox="0 0 104 104" aria-hidden="true">
-        <circle cx="52" cy="52" r="46"/>
-        <circle cx="52" cy="52" r="46" pathLength="100" stroke-dasharray="${pct(a.score)} 100"/>
-        </svg><b>${number(a.score,1)}</b><span>/ 100</span>
-      </div>
-      <div><h2>Quality score</h2>
-      <p>${number(q.before.score,1)} before cleaning</p>
-      <span class="difference">${delta>0?"+":""}${number(delta,1)} points</span></div>
-    </div>
-    <div class="counts">
-      ${btn("all",`<span>Records kept</span><b>${s.rows}</b><small>of ${s.original_rows} rows</small>`,"metric")}
-      ${btn("review",`<span>For review</span><b>${s.flagged}</b><small>${s.issues} findings</small>`,"metric amber")}
-      ${btn("quality",`<span>Coverage</span><b>${number(a.weight_coverage_pct,0)}%</b><small>of score weight</small>`,"metric")}
+      <h1><strong>${flagged} of ${rows}</strong> records <span>need checking</span></h1>
+      <p>Sample data only.<span> Choose a record to see what we found.</span></p>
     </div>
   </section>`;
 }
 
-function quality(d){
-  const a=d.quality.after, b=d.quality.before;
-  const chart=scores(d.quality).map(([k,v])=>{
-    const old=b.dimensions[k];
-    const [passes,total]=a.counts[k];
-    return `<div class="dimension">
-      <div><b>${esc(title(k))}</b><small>${passes} of ${total} after cleaning</small></div>
-      <div class="bands">
-        <div><span><i style="width:${pct(old)}%"></i></span>${number(old,1)}</div>
-        <div><span><i style="width:${pct(v)}%"></i></span>${number(v,1)}</div>
-      </div>
-    </div>`;
-  }).join("");
-  const skipped = a.unavailable.map(title).join(", ");
-  return `<div class="wide"><h2>Measured quality</h2>
-    <p>Dimension scores out of 100 for ${d.summary.rows} fictional records. Higher scores mean more of the evaluated checks passed.</p>
-    <div class="legend"><span>Before</span><span>After</span></div>
-    ${chart}
-    <div class="note"><b>What does ${number(a.weight_coverage_pct,0)}% coverage mean?</b>
-    <p>${a.applicable.length} of ${Object.keys(a.dimensions).length} dimensions could be measured. Their original weights cover ${number(a.weight_coverage_pct,0)}% of the full score. WasteDataKit scales those weights to sum to one.</p>
-    ${skipped ? `<p>Unavailable · ${esc(skipped)}</p>`:""}
-    <p>The score measures data quality under these checks. Even a high score can leave errors unresolved. ${d.summary.flagged} records still need review.</p></div>
-    ${btn("review","See flagged records","primary")}
-    </div>`;
+function guide() {
+  return `<dialog aria-labelledby="help-title">
+    <div class="dialog-title"><h2 id="help-title">How it works</h2>
+    ${button("close",icon("close"),"icon-only",'aria-label="Close help"')}</div>
+    <p>WasteDataKit checks waste collection records for problems like missing weights, typos and repeated trips.</p>
+    <div class="hint">${chip("edit","purple")}<div><b>Try a spelling fix</b>
+    <p>In Waste pickups, open record 006 and tap “Fix spelling”. You can undo the fix.</p></div></div>
+    <div class="hint">${chip("list","green")}<div><b>See what changed</b>
+    <p>In All records, switch between Before and After to compare the values.</p></div></div>
+    <div class="hint">${chip("download","blue")}<div><b>Keep a copy</b>
+    <p>Download a report or spreadsheet. It includes every record in the sample.</p></div></div>
+    <p class="privacy">To check your own files, <a href="${baseURL}/blob/main/docs/installation.md" target="_blank" rel="noopener noreferrer">install WasteDataKit on your computer</a>.</p>
+    ${button("close","Got it","primary")}</dialog>`;
 }
 
-function detail(row,d){
-  if(!row) return "";
-  const a=row.raw,b=row.clean;
-  const changes=[
-    ["Quantity",measurement(a),measurement(b)],
-    ["Material",esc(a.material),esc(described(row,"clean"))],
+function scoreView(d) {
+  const {before,after}=d.quality;
+  const labels = {
+    completeness:["Filled in","values recorded"],
+    validity:["Valid values","checks passed"],
+    standardisation:["Consistent formats","values in the expected format"],
+    consistency:["Fields that agree","checks passed"],
+    uniqueness:["Unique records","distinct records"],
+    geospatial_validity:["Location checks","checks passed"]
+  };
+  const display = k => labels[k] || [title(k),"checks passed"];
+  const bars=after.applicable.map(key=>{
+    const [n,total]=after.counts[key], [name,unit]=display(key);
+    return `<div class="dimension">
+      <div><b>${esc(name)}</b><small>${number(n,0)} of ${number(total,0)} ${unit}</small></div>
+      <div class="bands">${[before,after].map((m,i)=>{
+        const value=m.dimensions[key];
+        return `<div><span class="sr">${i?"After":"Before"}</span><span class="track"><i style="width:${Math.max(0,Math.min(100,value))}%"></i></span>${number(value,1)}</div>`;
+      }).join("")}</div>
+    </div>`;
+  }).join("");
+  const delta=after.score-before.score;
+  return `<section class="wide"><h2>Data quality score</h2>
+    <p>We check individual values, like dates and weights. A high score can still leave records to check.</p>
+    <div class="score">
+     <div>Before cleaning<b>${number(before.score,1)} <small>/ 100</small></b></div>
+     <div>After cleaning<b>${number(after.score,1)} <small>/ 100</small></b></div>
+     <span>${delta>0?"+":""}${number(delta,1)} points</span>
+    </div>
+    <div class="legend"><span>Before</span><span>After</span></div>${bars}
+    <details><summary>How is the score calculated?</summary>
+    <p>Each type of check counts for a different share of the score. We used ${after.applicable.length} of ${Object.keys(after.dimensions).length} types.
+    They account for ${number(after.weight_coverage_pct,0)}% of the planned score. We scaled their shares to add up to 100%.</p>
+    ${after.unavailable.length?`<p>There wasn’t enough information to score these areas.</p><ul>${after.unavailable.map(k=>`<li>${esc(display(k)[0])}</li>`).join("")}</ul>`:""}
+    <p>These figures describe the checks we could run. Check the original slips to confirm what really happened.</p>
+    </details>${button("review",icon("clipboard")+"See records to check","primary")}
+  </section>`;
+}
+
+// Translate the rules exercised by the two fixed samples. Unknown rules keep their
+// original messages and the exported evidence always contains the library wording.
+function explain(issue, row, d) {
+  const a = row.raw;
+  switch(issue.rule_id) {
+    case "WDK-070":
+      return d.sample==="villages" ?
+        "These entries look alike after cleaning. Check the trip sheets before counting them twice." :
+        `The two weights match. Check the slip for trip ${esc(row.trip)} before counting this load twice. We kept both entries.`;
+    case "WDK-069":
+      return "Another entry matches this one exactly. Check the original sheet before removing either entry.";
+    case "WDK-068":
+      return `More than one record uses ID ${esc(row.id)}. Check whether each trip has its own number.`;
+    case "ANOMALY":
+      return d.configured_threshold!=null ?
+        `This is above the ${number(d.configured_threshold,0)} kg limit for this example. Check whether the scale used grams or kilograms. A large load can be real.` : esc(issue.message);
+    case "WDK-012":
+      return isExample(row,d) ?
+        "The slip says “Plastic”. Fix the spelling in this copy?" :
+        "Check the spelling on the original slip. We left this name unchanged.";
+    case "WDK-009":
+      return "Waste cannot weigh less than zero. Check the minus sign on the collection slip. We’ve left the number as written.";
+    case "MISSING":
+      return "No weight was recorded. We left it blank because a missing weight doesn’t mean zero.";
+    case "WDK-026":
+      return `“${esc(a.date)}” isn’t a calendar date. Check the day and month on the original sheet. We left the date as written.`;
+    case "WDK-019":
+      return "More households received collection than were registered. Check whether the team also visited unregistered homes.";
+    case "WDK-022":
+      return "The share of households served is outside 0–100%. Check that both counts refer to the same area and dates.";
+    case "WDK-056":
+      return "Latitude must fall between −90 and 90 degrees. Check the recorded location.";
+    case "WDK-059":
+      return "Latitude and longitude may be the wrong way round. Check the GPS reading. We kept the location as entered.";
+    case "WDK-065":
+      return "Another record has this location. It may be a return visit. Check the trip number and date.";
+    default:
+      return esc(issue.message)+" "+esc(issue.recommendation);
+  }
+}
+
+function comparison(row) {
+  const a=row.raw, b=row.clean;
+  const values = [
+    ["Weight",measurement(a),measurement(b)],
+    ["Material",esc(a.material),esc(b.material || (row.stream ? "Not specified" : "Unconfirmed"))],
     ["Village",esc(a.village),esc(b.village)],
     ["Date",esc(a.date),esc(b.date)]
   ];
-  const evidence = row.issues.map(issue=>{
-    let message=issue.message, hint=issue.recommendation;
-    if(issue.rule_id==="WDK-070" && d.sample!=="villages") {
-      message="Two records for this trip have the same material and weight.";
-      hint="Both entries stay in the table. Check the trip sheet before treating them as a duplicate.";
-    } else if(issue.rule_id==="ANOMALY" && d.configured_threshold!=null){
-      message=`This quantity exceeds the ${number(d.configured_threshold,0)} kg example limit.`;
-      hint="The group is too small for a reliable statistical comparison. Verify the unit and the weigh slip.";
-    } else if(issue.rule_id==="MISSING" && issue.column==="waste_quantity") {
-      message="The quantity is missing.";
-      hint="The cell stays empty. A missing reading is different from a recorded zero.";
-    } else if(issue.rule_id==="WDK-012" && row.suggestion){
-      message=`Possible match for “${a.material}” · ${row.suggestion}.`;
-      hint="Check the original material label before accepting this suggestion.";
-    }
-    return `<div class="finding ${esc(issue.severity)}"><span>${icon("alert")}${esc(issue.rule_id)} · ${esc(title(issue.severity))}</span>
-      <b>${esc(message)}</b><p>${esc(hint)}</p></div>`;
-  }).join("");
-  const trial = row.id==="006" && d.sample!=="villages";
-  const other = Object.entries(row.context).map(([k,v])=>`<span>${esc(title(k))}</span><b>${esc(v)}</b>`).join("");
-  const events = row.changes.map(t=>`<li><b>${esc(title(t.field))}</b>
-    <span>${esc(t.reason)}</span><code>${esc(t.before)} → ${esc(t.after)}</code></li>`).join("");
-  return `<aside id="inspector" tabindex="-1">
-    <div class="aside-top"><div><small>RECORD DETAILS</small><h2>${esc(row.id)}</h2></div>
-      <span class="trip">Trip ${esc(row.trip)}</span>
+  const context=Object.entries(row.context).map(([k,v])=>`<dt>${esc(title(k))}</dt><dd>${esc(v)}</dd>`).join("");
+  return `<table aria-label="Before and after cleaning">
+    <thead><tr><th>Field</th><th>Before</th><th>After</th></tr></thead>
+    <tbody>${values.map(([key,old,now])=>`<tr><th scope="row">${key}</th><td>${old}</td><td class="${old!==now?"changed":""}">${now}</td></tr>`).join("")}</tbody>
+    </table>
+    ${row.stream?`<p>“${esc(row.stream)}” describes a group of waste. The exact material is unknown.</p>`:""}
+    ${context?`<dl>${context}</dl>`:""}`;
+}
+
+function history(row) {
+  const names={waste_category_standardized:"Material",waste_category:"Material",waste_quantity:"Weight",quantity_unit:"Unit",collection_date:"Date",village_name:"Village"};
+  const reasons={text:"Tidied the text",unit_conversion:"Read the weight in kilograms",dates:"Used year, month, day",category_mapping:"Matched a known material name",review:"Spelling confirmed in this example"};
+  const events=row.changes.map(t=>`<li><b>${esc(names[t.field] || title(t.field))}</b>
+    <span>${esc(reasons[t.operation] || t.reason)}</span><code>${esc(t.before)} → ${esc(t.after)}</code></li>`).join("");
+  return `<details><summary>History and rules</summary>
+    ${events?`<ul class="events">${events}</ul>`:"<p>No changes to the fields shown.</p>"}
+    ${row.issues.map(i=>`<p>${esc(i.rule_id)} · ${esc(title(i.severity))} · ${esc(i.message)}</p>`).join("")}
+    <small>Row ${esc(row.uid)} · Trip ${esc(row.trip)}</small></details>`;
+}
+
+
+function pair(left, value, right, other, sign="→") {
+  return `<div class="pair">
+    <div><small>${left}</small><b>${value}</b></div>
+    <i aria-hidden="true">${sign}</i>
+    <div><small>${right}</small><b>${other}</b></div>
+  </div>`;
+}
+
+function evidence(row,d) {
+  const code=row.issues[0]?.rule_id;
+  if (code==="WDK-012" && row.suggestion)
+    return pair("Written",esc(row.raw.material),"Suggested",esc(row.suggestion));
+  if (isExample(row,d) && d.sample==="confirmed")
+    return pair("Written",esc(row.raw.material),"Fixed",esc(row.clean.material));
+  if (code==="WDK-070" && d.sample!=="villages") {
+    const match=d.rows.find(r=>r.uid!==row.uid && r.trip===row.trip && r.clean.quantity===row.clean.quantity);
+    if(match) return pair(idLabel(row),measurement(row.raw),idLabel(match),measurement(match.raw),"=");
+  }
+  return "";
+}
+
+function detail(row,d,review,more) {
+  const example=isExample(row,d);
+  const fixed=example && d.sample==="confirmed";
+  const lead=evidence(row,d);
+  const messages=row.issues.map((issue,i)=>`<div class="finding">
+     ${i>0?`<b>${esc(issueType(issue.rule_id)[0])}</b>`:""}
+     <p>${explain(issue,row,d)}</p></div>`).join("");
+  const action = example ? (fixed ?
+    button("undo",icon("reset")+"Undo fix","outline") :
+    button("confirm",icon("check")+"Fix spelling","primary")) : "";
+  const good = fixed ? "Spelling fixed. The original entry is safe." : "No issues found in these checks.";
+  return `<aside id="inspector" aria-label="Details for record ${esc(row.id)}" tabindex="-1">
+    <div class="detail-title">
+      <div><small>${idLabel(row)} · ${esc(row.clean.village)}</small>
+      <h2>${fixed?"Spelling fixed":row.issues.length?esc(issueType(row.issues[0].rule_id)[0]):"Record details"}</h2></div>
+      <span>${icon("layers")}${esc(row.trip)}</span>
     </div>
-    <div class="comparison"><span>Field</span><span>Original</span><span>Cleaned</span>
-    ${changes.map(([key,old,now])=>`<span>${key}</span><div>${old}</div><strong class="${old!==now?"changed":""}">${now}</strong>`).join("")}</div>
-    ${row.stream?`<p class="muted">${esc(row.stream)} is a waste stream. The material is unresolved.</p>`:""}
-    ${other?`<div class="context">${other}</div>`:""}
-    ${evidence || `<p class="clean">${icon("check")}No open findings for this record.</p>`}
-    ${trial?`<div class="simulation">
-    ${d.sample==="confirmed"?`<p>The fictional collection slip confirmed Plastic. The original spelling is preserved.</p>${btn("undo",icon("reset")+"Undo sample correction","outline")}`:
-    `<p>Try the example where a second slip confirms Plastic.</p>${btn("confirm",icon("check")+"Confirm Plastic","primary")}`}
-    </div>`:""}
-    <details><summary>${icon("audit")}Selected field history (${row.changes.length})</summary>
-    ${events?`<ul>${events}</ul>`:"<p>No changes to the displayed fields.</p>"}
-    <small>${esc(row.uid)} · The ZIP includes the audit log.</small></details>
-    ${btn("back","Back to table","outline back")}
+    ${review?lead:comparison(row)}
+    ${messages || `<p class="clear">${icon("check")}${good}</p>`}
+    ${review && !lead?comparison(row):""}
+    <div class="actions">${action}
+      ${more?button("advance","Next record","outline"):""}
+    </div>
+    ${review && lead?`<details><summary>See full record</summary>${comparison(row)}</details>`:""}
+    ${history(row)}
   </aside>`;
 }
 
-function records(d,s){
-  const full = d.rows.filter(row => s.tab==="all" || row.issues.length);
-  const rows = full.filter(row=>{
-    const match=!s.filter || row.issues.some(i=>i.rule_id===s.filter);
-    return match && [row.id,row.trip,...Object.values(row.raw),...Object.values(row.clean),row.suggestion,...row.issues.map(x=>x.rule_id)]
-      .join(" ").toLowerCase().includes(s.search.trim().toLowerCase());
+function entry(row,d,s) {
+  const v=row[s.mode], review=s.tab==="review", selected=s.active===row.uid;
+  const [reason,glyph,tone]=row.issues.length ? issueType(row.issues[0].rule_id) : ["No issues","check","green"];
+  const material=v.material || row.stream || row.raw.material || "Unknown";
+  const extra=row.issues.length>1 ? `<span class="extra"> +${row.issues.length-1}</span>` : "";
+  const title=review ? esc(reason) : esc(material);
+  const sub=review?`${idLabel(row)} · ${esc(row.clean.village)}`:`${idLabel(row)} · ${esc(v.village)} · ${esc(v.date)}`;
+  const note=review?(row.raw.quantity==null?"":measurement(row.raw)):`<b>${measurement(v)}</b><small>${esc(reason)}</small>`;
+  return button("row",`${chip(glyph,tone)}<span class="entry-text"><b>${title}${extra}</b>
+    <small>${sub}</small></span><span class="trailing">${note}</span>${icon("down")}`,
+    `entry ${selected?"selected":""}`,`data-uid="${esc(row.uid)}" aria-expanded="${selected}"`);
+}
+
+function showMatchFirst(row,filter) {
+  if(!filter || row.issues[0]?.rule_id===filter) return row;
+  return {...row,issues:row.issues.filter(i=>i.rule_id===filter)
+    .concat(row.issues.filter(i=>i.rule_id!==filter))};
+}
+
+function listed(d,s) {
+  const term=s.search.trim().toLowerCase();
+  const rows=d.rows.filter(row=>{
+    if(s.tab==="review" && !row.issues.length) return false;
+    if(s.filter && !row.issues.some(i=>i.rule_id===s.filter)) return false;
+    if(!term) return true;
+    return [row.id,row.trip,...Object.values(row.raw),...Object.values(row.clean),
+      row.suggestion,...row.issues.flatMap(i=>[i.rule_id,issueType(i.rule_id)[0]])]
+      .join(" ").toLowerCase().includes(term);
   });
-  const perPage=sizes[d.sample], nPages=Math.max(1,Math.ceil(rows.length/perPage));
-  s.page=Math.min(nPages-1,Math.max(s.page,0));
-  const start=s.page*perPage;
-  const slice=rows.slice(start,start+perPage);
-  const active=slice.find(r=>r.uid===s.active) || slice[0];
-  if(active) s.active=active.uid;
-  const body=slice.map(row=>{
-    const v=row[s.mode];
-    return `<tr data-row="${row.uid}" class="${active===row?"selected":""}">
-      <td>${btn("row",esc(row.id),"id",`data-uid="${row.uid}" aria-label="Inspect record ${esc(row.id)}, ${row.uid}" aria-pressed="${active===row}"`)}
-      <small>${esc(v.village)}</small></td>
-      <td>${esc(described(row,s.mode))}<small>${esc(v.date)}</small></td>
-      <td class="measure">${measurement(v)}</td><td>${badge(row)}</td></tr>`;
-  }).join("");
-  return `<div class="split"><section class="table-card">
-  <div class="line">
-    <h2>${s.tab==="review"?"Flagged records":"Record explorer"}</h2>
-    <div class="switch">${["raw","clean"].map((mode,i)=>btn(mode,["Original","Cleaned"][i],"",`aria-pressed="${s.mode===mode}"`)).join("")}</div>
-  </div>
-  <div class="filters">
-    <label class="search">${icon("search")}<input type="search" id="search" maxlength="80" autocomplete="off" aria-label="Search sample records" placeholder="Search records" value="${esc(s.search)}"></label>
-    <label class="pick">
-      <select id="filter" aria-label="Filter by finding">
-        <option value="">All findings</option>
-        ${[...new Set(full.flatMap(r=>r.issues.map(i=>i.rule_id)))].sort().map(k=>
-          `<option value="${esc(k)}" ${k===s.filter?"selected":""}>${esc(shortIssues[k]||k)}</option>`).join("")}
+  // The only correction supported by this example comes first in the review list.
+  // Leave source order, row IDs and downloads unchanged.
+  if(s.tab==="review" && d.sample==="trips") {
+    const i=rows.findIndex(row=>isExample(row,d));
+    if(i>0) rows.unshift(...rows.splice(i,1));
+  }
+  return rows;
+}
+
+function results(d,s) {
+  const review=s.tab==="review", rows=listed(d,s);
+  const pages=Math.max(1,Math.ceil(rows.length/pagesize));
+  s.page=Math.min(pages-1,Math.max(s.page,0));
+  const start=s.page*pagesize, slice=rows.slice(start,start+pagesize).map(row=>showMatchFirst(row,s.filter));
+  const current=s.active===null ? null : slice.find(r=>r.uid===s.active) || slice[0];
+  if(current) s.active=current.uid;
+  const position=slice.indexOf(current)+start;
+  const pager=pages>1 ? button("prev","Previous","outline",s.page?"":"disabled")+
+    button("next","Next","outline",s.page===pages-1?"disabled":""):"";
+  const count=rows.length?`${start+1}–${start+slice.length} of ${rows.length}`:"0 records";
+  const empty=`<div class="empty"><h2>No matches</h2><p>Try a different name or clear your filters.</p>
+    ${button("clear","Clear filters","outline")}</div>`;
+  return `<div class="results ${review?"review":"all"} ${!rows.length?"no-results":""}">
+    <section class="stack" aria-label="${review?"Records to check":"All records"}">
+    ${rows.length?slice.map(r=>entry(r,d,s)).join(""):empty}
+    <div class="pagination"><span aria-live="polite">${count}</span>${pager}</div>
+    </section>
+    ${current?detail(current,d,review,position<rows.length-1):""}
+  </div>`;
+}
+
+function filters(d,s) {
+  const full=d.rows.flatMap(row=>row.issues.map(i=>i.rule_id));
+  const options=[...new Set(full)].sort((a,b)=>issueType(a)[0].localeCompare(issueType(b)[0]));
+  return `<div class="filters">
+    <label class="search">${icon("search")}<input type="search" id="search" maxlength="80" autocomplete="off" aria-label="Search records" placeholder="Search" value="${esc(s.search)}"></label>
+    <label class="choose">
+      <select id="filter" aria-label="Filter by issue"><option value="">All issues</option>
+      ${options.map(k=>`<option value="${esc(k)}" ${k===s.filter?"selected":""}>${esc(issueType(k)[0])}</option>`).join("")}
       </select>
     </label>
-  </div>
-  <table aria-label="${s.mode==="clean"?"Cleaned":"Original"} records">
-  <thead><tr><th>ID / Village</th><th>Material / Date</th><th>Quantity</th><th>Status</th></tr></thead>
-  <tbody>${body}</tbody></table>
-  ${!rows.length?`<div class="empty"><p>No records match those filters.</p>${btn("clear","Clear filters","outline")}</div>`:""}
-  <div class="pagination"><span aria-live="polite">${rows.length?`${start+1}–${start+slice.length} of ${rows.length} records`:"0 records"}</span>
-    ${nPages>1?btn("prev","Previous","outline",s.page?"":"disabled")+btn("next","Next","outline",s.page===nPages-1?"disabled":""):""}
-  </div></section>
-  ${detail(active,d)}</div>`;
+
+  </div>`;
 }
 
-const downloads = [
-  ["cleaned.csv","Cleaned records","All retained rows with original identifiers and standardised fields.","table"],
-  ["report.pdf","Quality report","A4 report with charts, limitations and run information.","report"],
-  ["results.zip","Reproducibility bundle","Tables, reports, settings, redacted audit log and manifest.","archive"],
-  ["findings.csv","Open findings","Issues, severity, review status and recommended checks.","alert"],
-  ["source.csv","Original register","Fictional records before cleaning, formatted for spreadsheets.","layers"]
+function records(d,s) {
+  const review=s.tab==="review";
+  return `${s.filters?filters(d,s):""}
+    ${review && d.sample==="confirmed"?`<div class="success" role="status">${icon("check")}
+    <div><b>Spelling fixed</b><p>Record 006 now says Plastic.</p></div>
+    ${button("undo",icon("reset")+"Undo fix","plain")}</div>`:""}
+    ${review?"":`<div class="options"><span>Show values</span>
+      <div class="switch">${["raw","clean"].map((mode,i)=>button(mode,["Before","After"][i],"",`aria-pressed="${s.mode===mode}"`)).join("")}</div>
+    </div>`}
+    ${results(d,s)}`;
+}
+
+const downloads=[
+  ["report.pdf","Summary report","Read the results and charts.","report"],
+  ["cleaned.csv","Cleaned records","Open the cleaned data in a spreadsheet.","table"],
+  ["findings.csv","Issues to check","See each issue and what to check.","alert"],
+  ["source.csv","Original records","See the entries before cleaning.","layers"],
+  ["results.zip","Full results","Get the report, tables, settings and change history.","archive"]
 ];
-function exportPanel(d){
-  return `<div class="wide"><h2>Download results</h2>
-    <p>${names[d.sample]} · ${d.summary.rows} fictional rows. ${d.sample==="confirmed"?"Includes the sample correction for record 006.":""}</p>
+function exportPanel(d) {
+  return `<section class="wide"><h2>Download results</h2>
+    <p>${examples[d.sample]} · All ${d.summary.rows} sample records. ${d.sample==="confirmed"?"Includes the spelling fix for record 006.":""}</p>
     ${downloads.map(([file,label,desc,glyph])=>{
       const link=d.files?.[file];
-      if(!link?.path) return `<p>${label} unavailable. See the bundle manifest.</p>`;
-      const details=`${icon(glyph)}<span><b>${label}</b><small>${desc}</small></span><em>${file.split(".")[1].toUpperCase()} ${icon("download")}</em>`;
-      return `<a class="download" href="${esc(link.path)}" download>${details}</a>`;
+      if(!link?.path) return `<p>${label} unavailable.</p>`;
+      const ext=file.split(".")[1].toUpperCase();
+      return `<a class="download" href="${esc(link.path)}" download>${chip(glyph,"green")}<span><b>${label}</b>
+        <small>${desc}</small></span><em>${ext} ${icon("download")}</em></a>`;
     }).join("")}
-    <details><summary>Run information</summary>
+    <details><summary>About these files</summary>
     <p>WasteDataKit ${esc(d.version)}</p>
     <small>Run ID</small><code>${esc(d.run)}</code>
-    <small>Input SHA-256</small><code>${esc(d.fingerprint)}</code></details></div>`;
+    <small>Input SHA-256</small><code>${esc(d.fingerprint)}</code></details></section>`;
 }
 
-function fresh(tab="all",active="WDK-000002") {
-  return {tab,active,mode:"clean",search:"",page:0,filter:""};
+function fresh(tab="review") {
+  return {tab,active:"",mode:"clean",search:"",page:0,filter:"",filters:false};
+}
+
+// Use one inspector. On narrow screens the open record and its controls stay
+// together, even after a search, page change or rotation.
+function placeDetail(root) {
+  const inspector=root.querySelector("#inspector"), entry=root.querySelector(".selected");
+  if(!inspector || !entry) return;
+  const mobile=root.clientWidth<820;
+  if(mobile && entry.nextElementSibling!==inspector) entry.after(inspector);
+  if(!mobile && inspector.parentElement!==root.querySelector(".results"))
+    root.querySelector(".results").append(inspector);
 }
 
 export default function render(component) {
-  const {parentElement, data, setStateValue}=component;
+  const {parentElement,data,setStateValue}=component;
   const root=parentElement.querySelector("#study");
   if(!root || !data?.view) return;
-  const d=data.view, small=d.sample!=="villages", confirmed=d.sample==="confirmed";
+  const d=data.view;
   let s=root.demoState || fresh();
+  const changed=s.sample && s.sample!==d.sample;
   if(s.sample!==d.sample) {
-    s=fresh("all",confirmed?"WDK-000006":"WDK-000002");
+    const keepRecord=changed && [s.sample,d.sample].every(name=>name!=="villages") && s.tab==="all";
+    s=fresh(keepRecord?"all":"review");
+    if(keepRecord) s.active=d.rows.find(row=>isExample(row,d))?.uid;
     s.sample=d.sample;
   }
   root.demoState=s;
+  if(!root.demoObserver && typeof ResizeObserver!=="undefined"){
+    root.demoObserver=new ResizeObserver(()=>placeDetail(root));
+    root.demoObserver.observe(root);
+  }
   if(data.task==="export") s.tab="export";
+
   function request(sample,task){
+    if(root.hasAttribute("aria-busy")) return;
     const action=sample+"/"+task;
     if(task==="view"){
       root.setAttribute("aria-busy","true");
@@ -260,104 +413,125 @@ export default function render(component) {
     if(data.portable) setStateValue("request",action);
     else component.setTriggerValue("request",action);
   }
-  function show(){
+
+  function show() {
     root.removeAttribute("aria-busy");
-    const menu = [["all","Records",d.summary.rows],["review","For review",d.summary.flagged],["quality","Quality",null]];
-    const panel=s.tab==="export"?exportPanel(d):s.tab==="quality"?quality(d):records(d,s);
+    const tabs=[["review","To check","clipboard"],["all","All records","list"],["score","Score","chart"]];
+    const browsing=["review","all"].includes(s.tab);
+    const panel=browsing?records(d,s):s.tab==="score"?scoreView(d):exportPanel(d);
     root.innerHTML=header(d,data)+`<main class="inner">
-      ${overview(d)}
-      <nav aria-label="Workspace views">${menu.map(([id,name,n])=>
-        btn(id,name+(n===null?"":`<span>${n}</span>`),"",`aria-pressed="${s.tab===id}"`)).join("")}
-      ${s.tab==="export"?'<span class="exporting">Downloads</span>':""}
+      <nav aria-label="Views">
+        ${tabs.map(([id,name,glyph])=>button(id,icon(glyph)+name,"tab",`aria-pressed="${s.tab===id}"`)).join("")}
+        ${browsing?button("filters",icon(s.filters?"close":"search")+'<span>'+(s.filters?"Close filters":"Search and filter")+'</span>',"filter-toggle",`aria-label="Search and filter" aria-expanded="${s.filters}"`):""}
       </nav>
-      ${small && ["all","review"].includes(s.tab)?
-        `<div class="tip">${icon(confirmed?"check":"edit")}<span>${confirmed?"Record 006 now reads Plastic. The original is preserved.":"Record 006 says “Plstic”. See how a confirmed label changes the results."}</span>
-        ${btn(confirmed?"undo":"try",confirmed?"Undo correction":"Try a correction","text-button")}</div>`:""}
       <div id="panel">${panel}</div>
       <footer><span>WasteDataKit ${esc(d.version)} · A. M. Sanjeev</span>
-      <span>${data.portable?"Precomputed sample runs":"Server-processed samples"} · Fictional records only · No uploads</span>
-      <a href="${baseURL}/blob/main/docs/web.md" rel="noopener noreferrer" target="_blank">User guide</a></footer>
-      </main>`;
+      <span>${data.portable?"Saved examples":"Sample data"} · No uploads</span>
+      ${button("top","Back to top","plain top")}
+      <a href="${baseURL}/blob/main/docs/web.md" rel="noopener noreferrer" target="_blank">Guide</a>
+      <a href="${baseURL}" target="_blank" rel="noopener noreferrer">${icon("code")}GitHub</a></footer>
+      </main>${guide()}`;
+    placeDetail(root);
   }
-  function updateTable(){
-    root.querySelector("#panel").innerHTML=records(d,s);
+
+  function updateList() {
+    root.querySelector(".results").outerHTML=results(d,s);
+    placeDetail(root);
   }
-  function focusDetail(){
-    const el=root.querySelector("#inspector");
-    if(!el) return;
-    el.focus({preventScroll:true});
-    if(el.getBoundingClientRect().top>window.innerHeight*0.55 || el.getBoundingClientRect().top<0 || root.offsetWidth<900)
-      el.scrollIntoView({block:"start"});
+  function focus(selector,scroll=false) {
+    const element=root.querySelector(selector);
+    if(!element) return;
+    element.focus({preventScroll:true});
+    if(scroll) element.scrollIntoView({block:"start"});
   }
-  root.onchange=e=>{
-    if(e.target.id==="sample"){
-      request(e.target.value,"view");
-    }else if(e.target.id==="filter"){
-      s.filter=e.target.value;
-      s.page=0;
-      updateTable();
-      root.querySelector("#filter").focus({preventScroll:true});
+  function choose(uid) {
+    s.active=uid;
+    updateList();
+    const mobile=root.clientWidth<820;
+    const el=root.querySelector(".selected");
+    const outside=el && (el.getBoundingClientRect().top<70 || el.getBoundingClientRect().bottom>window.innerHeight-40);
+    focus(".selected",mobile || outside);
+    if(!mobile) {
+      const box=root.querySelector("#inspector")?.getBoundingClientRect();
+      if(box && box.top>window.innerHeight*.6) root.querySelector(".results").scrollIntoView({block:"start"});
     }
-  };
+  }
+
   root.oninput=e=>{
     if(e.target.id!=="search" || e.isComposing) return;
-    const input=e.target;
-    s.search=input.value;
+    s.search=e.target.value;
     s.page=0;
-    // Preserve the input element to keep the software keyboard and selection.
-    const tmpl=document.createElement("template");
-    tmpl.innerHTML=records(d,s);
-    const old=root.querySelector(".table-card");
-    old.querySelectorAll("table,.empty,.pagination").forEach(el=>el.remove());
-    const updated=tmpl.content.querySelector(".table-card");
-    old.append(...updated.querySelectorAll("table,.empty,.pagination"));
-    root.querySelector("#inspector")?.remove();
-    const aside=tmpl.content.querySelector("#inspector");
-    if(aside) root.querySelector(".split").append(aside);
+    s.active="";
+    // Only replace the list. The search field and phone keyboard stay in place.
+    updateList();
+  };
+  root.onchange=e=>{
+    if(e.target.id==="sample") request(e.target.value,"view");
+    if(e.target.id==="filter"){
+      s.filter=e.target.value;
+      s.page=0;
+      s.active="";
+      show();
+      focus("#filter");
+    }
   };
   root.onclick=e=>{
-    const button=e.target.closest("[data-action]"), row=e.target.closest("[data-row]");
-    if(!button && !row) return;
-    const action=button?.dataset.action || "row";
-    if (action==="confirm" || action==="undo") {
-      request(action==="confirm"?"confirmed":"trips","view");
+    const b=e.target.closest("[data-action]");
+    if(!b || b.disabled) return;
+    const action=b.dataset.action;
+    if(action==="top") {
+      root.querySelector("header").scrollIntoView({block:"start"});
+      focus("#sample");
       return;
     }
-    if(action==="try"){
-      Object.assign(s,fresh("all","WDK-000006"));
+    if(action==="help") return root.querySelector("dialog").showModal();
+    if(action==="close") return root.querySelector("dialog").close();
+    if(action==="confirm" || action==="undo")
+      return request(action==="confirm"?"confirmed":"trips","view");
+    if(action==="export" && !data.portable) return request(d.sample,"export");
+    if(["score","review","all","export"].includes(action)){
+      Object.assign(s,fresh(action));
       show();
-      focusDetail();
+      focus(`[data-action="${action}"]`,root.querySelector("nav").getBoundingClientRect().top<64);
       return;
     }
-    if(action==="export" && !data.portable) {
-      request(d.sample,"export");
-      return;
-    }
-    if(["quality","review","all","export"].includes(action)) {
-      s.tab=action;
+    if(action==="filters" || action==="clear"){
+      s.filters=action==="clear" || !s.filters;
       s.filter=s.search="";
       s.page=0;
+      s.active="";
       show();
-      if(root.offsetWidth<900) root.querySelector("nav").scrollIntoView({block:"start"});
-      return;
-    }
-    if(action==="back"){
-      root.querySelector(".table-card").scrollIntoView({block:"start"});
-      root.querySelector(".selected button")?.focus({preventScroll:true});
+      focus(s.filters?"#search":'[data-action="filters"]');
       return;
     }
     if(action==="row") {
-      s.active=row.dataset.row;
-      updateTable();
-      focusDetail();
+      if(s.active===b.dataset.uid && root.clientWidth<820){
+        s.active=null;
+        updateList();
+        focus(`[data-uid="${b.dataset.uid}"]`);
+      } else choose(b.dataset.uid);
       return;
     }
-    if(action==="prev"||action==="next") s.page+=action==="next"?1:-1;
-    else if(action==="clear") {s.filter=s.search="";s.page=0;}
-    else if(action==="raw"||action==="clean") s.mode=action;
-    updateTable();
-    if(action==="prev"||action==="next") root.querySelector(".table-card").scrollIntoView({block:"start"});
-    root.querySelector(`[data-action="${action}"]`)?.focus({preventScroll:true});
+    if(action==="advance"){
+      const rows=listed(d,s), i=rows.findIndex(row=>row.uid===s.active)+1;
+      if(i && i<rows.length){
+        s.page=Math.floor(i/pagesize);
+        choose(rows[i].uid);
+      }
+      return;
+    }
+    if(action==="prev" || action==="next"){
+      s.page+=action==="next"?1:-1;
+      s.active="";
+      updateList();
+      focus(".selected",true);
+    }
+    if(action==="raw" || action==="clean"){
+      s.mode=action;
+      show();
+      focus(`[data-action="${action}"]`);
+    }
   };
   show();
+  if(changed) focus(s.tab==="all"?".selected":"#sample");
 }

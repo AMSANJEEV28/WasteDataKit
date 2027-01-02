@@ -4,7 +4,7 @@
 
 **Transforming inconsistent waste management records into analysis-ready datasets.**
 
-**[Try WasteDataKit on your phone](https://wastedatakit.streamlit.app/)** · Open the fictional trip register and choose **Try a correction**. You can compare the original and cleaned readings and download a PDF or ZIP. No login, installation or uploads are required.
+**[Try WasteDataKit on your phone](https://wastedatakit.streamlit.app/)** · Start with a sample waste pickup. Tap **Fix spelling** to change “Plstic” to “Plastic” in a copy. You can undo the fix, compare the records and download a report. No login or upload needed.
 
 The live Streamlit demo runs WasteDataKit on fixed examples. The [backup on ChatGPT Sites](https://wastedatakit.novelauk512.chatgpt.site) shows saved results. Use the [local application](docs/web.md#local-application) to process your own records.
 

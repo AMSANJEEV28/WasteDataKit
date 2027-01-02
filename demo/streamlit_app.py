@@ -7,15 +7,17 @@ from streamlit.components.v2 import component
 from study import HERE, LOGO, SAMPLES, analyse, exports, public_view
 
 DOWNLOADS = {
-    "report.pdf": ("Quality report · PDF", "application/pdf"),
-    "results.zip": ("Reproducibility bundle · ZIP", "application/zip"),
+    "report.pdf": ("Summary report · PDF", "application/pdf"),
+    "results.zip": ("Full results · ZIP", "application/zip"),
     "cleaned.csv": ("Cleaned records · CSV", "text/csv"),
-    "findings.csv": ("Open findings · CSV", "text/csv"),
-    "source.csv": ("Original register · CSV", "text/csv"),
+    "findings.csv": ("Issues to check · CSV", "text/csv"),
+    "source.csv": ("Original records · CSV", "text/csv"),
 }
 
 st.set_page_config(
-    page_title="WasteDataKit · Sample workspace", layout="wide", initial_sidebar_state="collapsed"
+    page_title="WasteDataKit · Check waste records",
+    layout="wide",
+    initial_sidebar_state="collapsed",
 )
 st.html("""<style>
 .stMainBlockContainer{padding:3.6rem 0 0;max-width:none}
@@ -44,14 +46,15 @@ def downloads(sample, run_id, _result):
 
 @st.dialog("Download results")
 def download_dialog(sample, view, result):
-    register = "Village register" if sample == "villages" else "Trip register"
-    st.write(f"**{register}** · {view['summary']['rows']} fictional rows")
+    register = "Village records" if sample == "villages" else "Waste pickups"
+    st.write(f"**{register}** · All {view['summary']['rows']} sample records")
     if sample == "confirmed":
-        st.caption("Includes the sample correction for record 006.")
+        st.caption("Includes the spelling fix for record 006.")
+    st.caption("Choose PDF to read, CSV for a spreadsheet or ZIP for all results.")
     files = downloads(sample, view["run"], result)
     for name, (label, mime) in DOWNLOADS.items():
         if name not in files:
-            st.caption(f"{label} unavailable. See the bundle manifest.")
+            st.caption(f"{label} unavailable. See the file list in the ZIP.")
             continue
         st.download_button(
             label,
@@ -71,7 +74,7 @@ def download_dialog(sample, view, result):
             f"[ZIP]({backup}-results.zip)"
         )
         st.caption("These copies come from an earlier run with its own ID and timestamp.")
-    with st.expander("Run information"):
+    with st.expander("About these files"):
         st.write(f"WasteDataKit {view['version']}")
         st.caption("Run ID")
         st.code(view["run"], language=None)
@@ -98,6 +101,14 @@ board = component(
     css=(HERE / "workspace.css").read_text(encoding="utf-8"),
     js=(HERE / "workspace.js").read_text(encoding="utf-8"),
 )
-board(key="board", data={"view": view, "logo": LOGO}, on_request_change=select_sample)
+board(
+    key="board",
+    data={
+        "view": view,
+        "logo": LOGO,
+        "scene": (HERE / "collection.svg").read_text(encoding="utf-8"),
+    },
+    on_request_change=select_sample,
+)
 if st.session_state.pop("pending_export", None) == sample:
     download_dialog(sample, view, result)

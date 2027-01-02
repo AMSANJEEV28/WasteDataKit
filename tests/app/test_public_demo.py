@@ -64,11 +64,11 @@ def test_public_download_dialog_uses_the_active_sample_once():
     assert not app.exception and not app.error
     controls = app.get("download_button")
     assert {button.proto.label for button in controls} == {
-        "Quality report · PDF",
-        "Reproducibility bundle · ZIP",
+        "Summary report · PDF",
+        "Full results · ZIP",
         "Cleaned records · CSV",
-        "Open findings · CSV",
-        "Original register · CSV",
+        "Issues to check · CSV",
+        "Original records · CSV",
     }
     assert all(button.proto.ignore_rerun and button.proto.url for button in controls)
     backup = next(item.value for item in app.markdown if "Saved example" in item.value)

@@ -26,7 +26,7 @@ python -m pytest
 wdk app
 ```
 
-On Debian-based machines install `libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-core` for PDF output. On macOS install Pango with Homebrew and ensure its libraries are discoverable. Install local fonts with Devanagari and Tamil coverage and inspect your PDF. Run `python -m weasyprint --info` to check the renderer. HTML is available without a native renderer.
+On Debian-based machines install `libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0 fonts-noto-core` for PDF output. On macOS install Pango with Homebrew and ensure its libraries are discoverable. Install local fonts with Devanagari and Tamil coverage and inspect your PDF. Run `python -m weasyprint --info` to check the renderer. HTML is available without a native renderer.
 
 ## Smaller installations
 
@@ -37,7 +37,7 @@ On Debian-based machines install `libpango-1.0-0 libpangoft2-1.0-0 fonts-noto-co
 | `python -m pip install ".[ml]"` | Scikit-learn and SciPy |
 | `python -m pip install ".[report,parquet]"` | Static charts, PDF and Parquet |
 | `python -m pip install ".[app]"` | Streamlit, Plotly and analysis extras |
-| `python -m pip install "dist/wastedatakit-0.2.0.dev2-py3-none-any.whl[all]"` | Optional local wheel after running `python -m build` with development dependencies |
+| `python -m pip install "dist/wastedatakit-0.2.0.dev3-py3-none-any.whl[all]"` | Optional local wheel after running `python -m build` with development dependencies |
 
 The package name is proposed. These commands reference local code. With a wheel alone, use `wdk app`. With the source tree, `python -m streamlit run app/main.py` also works.
 

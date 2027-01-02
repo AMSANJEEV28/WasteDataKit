@@ -8,7 +8,7 @@
 
 The live Streamlit demo runs WasteDataKit on fixed examples. The [backup on ChatGPT Sites](https://wastedatakit.novelauk512.chatgpt.site) shows saved results. Use the [local application](docs/web.md#local-application) to process your own records.
 
-WasteDataKit is an offline-first Python library, command-line tool and Streamlit application for researchers and practitioners working with solid waste records. Its development version is **0.2.0.dev2**. Install `wastedatakit` from this repository. The package is under evaluation and has no PyPI release.
+WasteDataKit is an offline-first Python library, command-line tool and Streamlit application for researchers and practitioners working with solid waste records. Its development version is **0.2.0.dev3**. Install `wastedatakit` from this repository. The package is under evaluation and has no PyPI release.
 
 [Quickstart](docs/quickstart.md) · [Local app](docs/web.md) · [Python API](docs/api.md) · [75 checks](docs/rules.md) · [Verification](DEVELOPMENT_STATUS.md) · [Limitations](KNOWN_LIMITATIONS.md)
 
@@ -25,6 +25,12 @@ The project grew from the dissertation *AI–GIS Based Decision Support System f
 [Read the draft](paper/paper.md) · [Inspect the evidence](paper/publication_checklist.md) · [View the PDF builds and research checks](https://github.com/AMSANJEEV28/WasteDataKit/actions/workflows/paper.yml)
 
 In a [study of Indian public records](docs/reporting-coverage.md), only 34 of 36 jurisdictions supplied a single numeric collection rate. Holding the numerator fixed, the ratio changes from 95.85% to 91.09% when generation in all 36 enters the denominator. The example shows why analysts need to report coverage alongside an indicator. The published government total has its own numerator.
+
+To check the same indicator on your machine, run this from the checkout after installing the base library. The [walkthrough](docs/reporting-coverage.md) shows how to use your own table or the local interface.
+
+```bash
+wdk coverage datasets/public/india-state-tpd.csv --entity state --period financial_year --generated generated_tpd --outcome collected_tpd --unit tonne/day --json
+```
 
 After installation with the development extras, run `python scripts/check_paper.py --replay` from the repository root. This checks the paper and recomputes ten tables across four studies. The [dated instrument example](docs/instruments.md) also shows a failure mode. An outdated rule for the expected unit can generate thousands of false alarms in a simulation.
 

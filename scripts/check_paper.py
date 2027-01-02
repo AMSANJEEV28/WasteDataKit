@@ -14,6 +14,7 @@ import tempfile
 import tomllib
 from datetime import datetime
 from hashlib import sha256
+from math import isclose
 from pathlib import Path
 
 import yaml
@@ -71,7 +72,17 @@ def manuscript():
         [x["name"] for x in metadata["authors"]] == [x["name"] for x in package["authors"]],
         "Check paper and package authors.",
     )
-    for author in metadata["authors"]:
+    require(
+        len(citation["authors"]) == len(metadata["authors"]),
+        "Check the authors in CITATION.cff.",
+    )
+    for author, credited in zip(metadata["authors"], citation["authors"]):
+        require(
+            author["given-names"] == credited["given-names"]
+            and author["surname"] == credited["family-names"]
+            and affiliations.get(str(author["affiliation"])) == credited["affiliation"],
+            "Check author spelling and affiliation in the paper and CITATION.cff.",
+        )
         for key in str(author["affiliation"]).split(","):
             require(affiliations.get(key.strip(), "").strip(), "Unresolved affiliation.")
     require(tuple(re.findall(r"^# (.+)$", body, re.M)) == REQUIRED, "Review the paper headings.")
@@ -140,6 +151,29 @@ def replay():
         w.__version__ == tomllib.loads(read(ROOT / "pyproject.toml"))["project"]["version"],
         "Install this revision before replay.",
     )
+    # Also derive the paper figures directly from a wide source table with the
+    # installed library. The original longitudinal study script remains separate.
+    source = w.load(ROOT / "datasets/public/india-state-tpd.csv")
+    for item in rows(RESULTS / "reporting-coverage/summary.csv"):
+        totals, ledger = w.reporting_coverage(
+            source,
+            entity="state",
+            period="financial_year",
+            generated="generated_tpd",
+            outcome=item["basis"],
+            unit="tonne/day",
+        )
+        require(len(totals) == 1, "Check the financial year.")
+        require(
+            int(ledger.paired.sum()) == int(item["reporters"]),
+            "Check the reporting population.",
+        )
+        for metric in ("paired_pct", "mixed_population_pct", "change_pp"):
+            require(
+                isclose(totals.iloc[0][metric], float(item[metric]), abs_tol=1e-8, rel_tol=0),
+                "Reporting comparison changed for " + item["basis"],
+            )
+    print("Installed API matched both sets of reporting populations and ratios.")
     studies = {
         "reporting_coverage": ("reporting-coverage", ["summary", "rates", "unresolved"]),
         "instrument_study": ("instruments", ["by_seed", "summary"]),

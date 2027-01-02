@@ -9,6 +9,7 @@ from .geo import aggregate_opz, geodesic, validate_geo
 from .io import load, load_sheets, profile, sheets, write_table
 from .missing import GroupImputer, impute, missing_profile
 from .pipeline import Pipeline, clean, validate
+from .populations import reporting_coverage
 from .preprocessing.categories import standardize_categories
 from .preprocessing.columns import standardize_columns
 from .preprocessing.dates import parse_date
@@ -43,6 +44,7 @@ __all__ = [
     "parse_number",
     "profile",
     "quality_score",
+    "reporting_coverage",
     "review_unit_scale",
     "sensitivity",
     "sheets",

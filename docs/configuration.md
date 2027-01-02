@@ -25,6 +25,7 @@ general:
     - N/A
     - 'NULL'
     - Not Available
+    - Not provided
     - Missing
     - --
     - NA

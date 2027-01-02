@@ -193,6 +193,7 @@ EXAMPLES = {
     "parse_number": 'assert wdk.parse_number("1,25,000")["value"] == 125000',
     "profile": "summary = wdk.profile(raw)",
     "quality_score": "baseline = wdk.quality_score(raw)",
+    "reporting_coverage": 'rates = wdk.load("datasets/public/india-state-tpd.csv")\nsummary, ledger = wdk.reporting_coverage(rates, entity="state", period="financial_year", generated="generated_tpd", outcome="collected_tpd", unit="tonne/day")\nassert summary.reporters.tolist() == [34]',
     "review_unit_scale": 'scale = wdk.review_unit_scale(processed, ["village_name"], minimum_peers=3)',
     "sensitivity": "scenarios = wdk.sensitivity(result.quality_after, draws=50)",
     "sheets": 'names = wdk.sheets("examples/output/data_dictionary.xlsx")',

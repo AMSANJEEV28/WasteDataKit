@@ -2,7 +2,7 @@
 
 **Transforming inconsistent waste management records into analysis-ready datasets.**
 
-Inspect a collection register, standardise comparable units and trace every reviewed record back to its source. Version 0.2.0.dev2 is an unreleased development build by A. M. Sanjeev.
+Inspect a collection register, standardise comparable units and trace every reviewed record back to its source. Version 0.2.0.dev3 is an unreleased development build by A. M. Sanjeev.
 
 [Install locally](installation.md) · [Run a ten-row example](quickstart.md) · [Use the application](web.md) · [Find a check](rules.md)
 

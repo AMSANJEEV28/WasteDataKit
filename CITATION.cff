@@ -7,7 +7,7 @@ authors:
   - family-names: Sanjeev
     given-names: A. M.
     affiliation: Independent Researcher, India
-version: "0.2.0.dev2"
+version: "0.2.0.dev3"
 license: MIT
 keywords:
   - solid waste management

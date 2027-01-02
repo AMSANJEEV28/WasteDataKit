@@ -1,5 +1,13 @@
 # Change log
 
+## 0.2.0.dev3 · unreleased
+
+- Added a per-period reporting comparison to the Python API, `wdk coverage` and the local Quality Analysis page. Outcomes, periods, exclusion reasons and source positions remain inspectable.
+- Recognise the explicit “Not provided” marker in the default missing-value vocabulary and retain the original text.
+- Withhold all-population ratios for incomplete generation, abstain on marked imputations and reject repeated area-period keys.
+- Flag a conversion that overflows in the requested target unit. Reject nonpositive conversion factors in standalone calls as well as the pipeline.
+- Cross-check the reusable API against the paper's frozen analysis. Check source payloads and CLI behaviour outside the repository. Pin GitHub Actions versions and include the font subsetting dependency for Linux.
+
 ## 0.2.0.dev2 · unreleased
 
 - Added optional dated declarations for the recorded mass unit in Python, YAML, the CLI and the local app. Preserved the default treatment when the register is absent.

@@ -119,3 +119,32 @@ def test_instrument_register_preview():
     press(a, "Confirm this preview")
     assert a.session_state["cfg"].units.instrument_register == register
     assert a.session_state["r"].cleaned_data.instrument_status.iloc[2] == "unit mismatch"
+
+
+def test_source_population_preview():
+    import wastedatakit as w
+
+    a = run()
+    raw = w.load("datasets/public/india-state-tpd.csv")
+    a.session_state["raw"] = raw
+    a.session_state["name"] = "Public reporting rates"
+    a.session_state["r"] = w.clean(raw)
+    a.session_state["page"] = "Quality Analysis"
+    a.run()
+    for label, field in [
+        ("Reporting area", "state"),
+        ("Reporting period", "financial_year"),
+        ("Generation field", "generated_tpd"),
+        ("Outcome field", "collected_tpd"),
+        ("Shared unit", "tonne/day"),
+    ]:
+        next(s for s in a.selectbox if s.label == label).set_value(field)
+    a.run()
+    next(c for c in a.checkbox if c.label == "Compare the selected source fields").check().run()
+    assert not a.exception and not a.error
+    assert any("reporters" in d.value and d.value["reporters"].iloc[0] == 34 for d in a.dataframe)
+    next(s for s in a.selectbox if s.label == "Outcome field").set_value("processed_tpd").run()
+    assert any("reporters" in d.value and d.value["reporters"].iloc[0] == 35 for d in a.dataframe)
+    next(s for s in a.selectbox if s.label == "Shared unit").set_value("kg/period").run()
+    assert any("basis" in warning.value for warning in a.warning)
+    assert not any("reporters" in d.value for d in a.dataframe)

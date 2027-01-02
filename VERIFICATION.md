@@ -1,5 +1,31 @@
 # Verification record
 
+## 0.2.0.dev3 · reporting population checks
+
+| Local check | Observed result |
+| --- | --- |
+| Python 3.12.16 on Linux | 316 passed, 0 failed, 0 skipped in 204.15 seconds. Coverage was 4,358 of 4,762 statements (91.52%). |
+| Population, application and conversion regressions | 20 passed on each of 3.11, 3.12 and 3.13. The 3.12 checks also ran again after expanding the missing marker list. |
+| Outside the source checkout | Installed the wheel and reproduced 34 paired areas, 95.85% and 91.09% via the CLI. The ten-row acceptance fixture retained ten records with seven flags. |
+| Research checks | The installed library agreed with the source-specific study on both outcomes. All ten reference tables matched under the documented tolerances. |
+| Documentation and static checks | 42 executable blocks, strict MkDocs, CFF schema validation, Ruff and Mypy passed. The local manuscript resolved ten references and compiled to four pages. |
+
+Run `python scripts/check_paper.py --replay` after installing the project with the ML extra. The installed API must reproduce the numbers of eligible areas and both denominator comparisons from the two public outcomes. The test suite includes property tests for ratios, abstentions, duplicate-key refusal, the CLI and switching outcomes in the local application. Use the [current validation jobs](https://github.com/AMSANJEEV28/WasteDataKit/actions/workflows/tests.yml) for exact revision-specific test counts.
+
+## Hosted verification for a11bc91
+
+The following results refer to the [exact dev2 source revision](https://github.com/AMSANJEEV28/WasteDataKit/commit/a11bc913fddd6906320f909c49f1306de4fcdc10). The links identify the evidence even after later development changes the default branch.
+
+| Workflow | Result |
+| --- | --- |
+| [Validation](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53197592185) | All nine jobs passed, with 296 tests in each on Ubuntu, Windows and macOS under Python 3.11, 3.12 and 3.13 |
+| [Build distributions](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53197592104) | Built the source and wheel, installed the wheel and ran an example outside the checkout |
+| [Documentation](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53197592156) | Strict site build, 40 Python blocks and seven notebooks in separate Jupyter kernels passed |
+| [Container](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53197592127) | Built and started Compose, reached Streamlit, checked the non-root user and PDF in the export bundle |
+| [Paper and research](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53197592112) | Four studies reproduced ten tables. Open Journals compiled a four-page article preview. The standard draft watermark and placeholder publication metadata are supplied by the renderer. |
+
+The dev2 run emitted warnings for older GitHub action runtimes and a future Linux font subsetting dependency. The working revision updates the actions and installs that library explicitly.
+
 ## 0.2.0.dev2 · 2 January 2027
 
 | Local check | Observed result |

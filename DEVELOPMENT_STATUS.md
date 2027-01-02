@@ -1,4 +1,16 @@
-# Development log · 0.2.0.dev2
+# Development log · 0.2.0.dev3
+
+## Reusable reporting populations · 2 January 2027
+
+The public study exposed a portability issue. A script fixed to 36 jurisdictions could not answer the same question for another register. The [wide-table comparison](docs/reporting-coverage.md) now works across distinct periods and arbitrary reporting populations in Python, the CLI and the local application. The original study scripts and results remain unchanged. The paper check verifies the new method against both outcomes. A regression also guards conversions that overflow only in the requested unit.
+
+- The full Linux Python 3.12.16 run passed all 316 tests with 91.52% statement coverage. The built wheel worked outside the source checkout.
+- Twenty new cases passed on Linux Python 3.11, 3.12 and 3.13. They cover the two public outcomes, missing generation, excluded estimates, duplicate keys, multiple periods, arithmetic invariants, conversion limits and app selection changes. The default marker list now includes the source's “Not provided” label.
+- The dev3 manual contains 42 executable Python blocks. The strict documentation build, CFF validation, Ruff and Mypy checks passed. All four reference workflows reproduced the saved tables.
+- The [dev2 snapshot](VERIFICATION.md) passed distribution installation, hosted Docker, independent notebook kernels, nine Python and operating system combinations and the Open Journals preview. Use the [current workflow history](https://github.com/AMSANJEEV28/WasteDataKit/actions) to verify subsequent changes. Automated success cannot attest to human review or development over time.
+- The next author task is to review the paper and evidence, verify the underlying decisions and document any corrections. Keep the reporting population, source and unit definitions with each research use. See [publication preparation](paper/publication_checklist.md).
+
+## Previous build · 0.2.0.dev2
 
 ## Dated recording rules and research evidence · 2 January 2027
 

@@ -1,6 +1,6 @@
 # WasteDataKit journal preparation
 
-**Author review draft · 2 January 2027 · 0.2.0.dev2**
+**Author review draft · 2 January 2027 · 0.2.0.dev3**
 
 The public development period is still too short for JOSS. This record separates the checks that can be rerun from the conclusions only the author or editors can make. Read the current [submission guidance](https://joss.readthedocs.io/en/latest/submitting.html), [paper format](https://joss.readthedocs.io/en/latest/paper.html) and [review criteria](https://joss.readthedocs.io/en/latest/review_criteria.html) again at submission.
 

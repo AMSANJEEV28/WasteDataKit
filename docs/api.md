@@ -314,6 +314,39 @@ Evaluate canonical checks and report dimensions for the input population.
 baseline = wdk.quality_score(raw)
 ```
 
+### reporting_coverage
+
+```text
+wdk.reporting_coverage(data: DataFrame, *, entity: str, period: str, generated: str, outcome: str, unit: str, general: General | None = None) -> tuple[DataFrame, DataFrame]
+```
+
+Compare two denominators for a single outcome. Return a summary and row ledger.
+
+Supply a wide table with a unique entity and period per row. Identify generation
+and one outcome by their column names and declare their shared unit as kg/day,
+tonne/day, kg/period or tonne/period. The optional General policy sets number
+separators and missing markers. Bare nonnegative measurements are eligible.
+Generation must be positive. Imputed cells with WDK indicators are withheld.
+A ratio using all rows is reported only when every row has valid generation.
+No missing outcome is filled. Ratios can exceed 100%. See the reporting coverage
+guide for assumptions, exclusion reasons and the treatment of absent entities.
+
+Raises ConfigurationError on ambiguous columns, duplicate keys or missing IDs,
+InvalidUnitError on incompatible declarations and ValueError on numeric overflow.
+
+```python
+rates = wdk.load("datasets/public/india-state-tpd.csv")
+summary, ledger = wdk.reporting_coverage(
+    rates,
+    entity="state",
+    period="financial_year",
+    generated="generated_tpd",
+    outcome="collected_tpd",
+    unit="tonne/day",
+)
+assert summary.reporters.tolist() == [34]
+```
+
 ### review_unit_scale
 
 ```text

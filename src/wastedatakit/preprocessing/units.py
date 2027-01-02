@@ -89,7 +89,10 @@ def convert_value(value: float, unit: str, target: str = "kg", **kwargs) -> floa
     a, b = lookup(unit, c), lookup(target, c)
     if not a or not b or a[0] != b[0]:
         raise InvalidUnitError("Use recognised units of the same dimension.")
-    v = float(value) * a[2] / b[2]
+    try:
+        v = float(value) * a[2] / b[2]
+    except OverflowError as exc:
+        raise InvalidUnitError("Conversion exceeds the numeric range.") from exc
     if not math.isfinite(v):
         raise InvalidUnitError("Conversion is not finite. Check the magnitude.")
     return v
@@ -182,6 +185,8 @@ def convert_units(
             elif parsed["currency"]:
                 status = "incompatible"
             elif not math.isfinite(num * src[2]):
+                status = "infinite"
+            elif src[0] == dest[0] and not math.isfinite(num * src[2] / dest[2]):
                 status = "infinite"
             elif src[0] == dest[0]:
                 value, label, status = num * src[2] / dest[2], dest[1], "converted"

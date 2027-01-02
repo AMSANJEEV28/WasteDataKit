@@ -46,7 +46,7 @@ units:
         source: register-A-revision-1
 ```
 
-Use the column names after mapping and quote IDs with leading zeroes. Give each instrument non-overlapping inclusive calendar intervals. Declare the timezone and date convention when needed. Incomplete coverage withholds conversions. No nearest-date substitution is attempted. This policy checks mass units. Incompatible settings such as a default unit, a global source-unit restriction or a precedence override raise a configuration error. Re-run from original readings to avoid output-name collisions. Use anonymous source codes since the resolved configuration is exported.
+Use the column names after mapping and quote IDs with leading zeroes. Give each instrument non-overlapping inclusive calendar intervals. Declare the timezone and date convention when needed. Incomplete coverage withholds conversions. No nearest-date substitution is attempted. This policy checks mass units. Incompatible settings such as a default unit, a global restriction that excludes a declared unit or a precedence override raise a configuration error. Re-run from original readings to avoid output-name collisions. Use anonymous source codes since the resolved configuration is exported.
 
 ## What can go wrong
 

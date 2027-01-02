@@ -24,13 +24,60 @@ from wastedatakit.app.common import (
     strip,
     yaml_config,
 )
+from wastedatakit.exceptions import WasteDataKitError
+from wastedatakit.populations import BASIS
 from wastedatakit.privacy import privatize
 from wastedatakit.reporting import tables
 from wastedatakit.utils import ID, dump
 
 
+def reporting_populations():
+    """Use the original uploaded table. Recompute whenever a selection changes."""
+    with st.expander("Compare reporting populations"):
+        st.write(
+            "Choose an original table with one row per area and period. Exclude totals and use the same unit for both measures. This comparison uses source values before cleaning."
+        )
+        fields = list(S.raw.columns)
+        if len(fields) < 4:
+            st.info("Supply an area, a period, generation and an outcome in separate columns.")
+            return
+        form_id = "pop_" + S.r.run_metadata["run_id"]
+        params: dict[str, str] = {}
+        left, right = st.columns(2)
+        for place, field, label in [
+            (left, "entity", "Reporting area"),
+            (right, "period", "Reporting period"),
+            (left, "generated", "Generation field"),
+            (right, "outcome", "Outcome field"),
+        ]:
+            selected = place.selectbox(label, fields, index=None, key=form_id + field)
+            if selected is not None:
+                params[field] = selected
+        unit = st.selectbox("Shared unit", BASIS, index=None, key=form_id + "unit")
+        if unit is None or len(params) != 4:
+            return
+        if not st.checkbox("Compare the selected source fields", key=form_id + "compare"):
+            return
+        try:
+            totals, rows = w.reporting_coverage(S.raw, **params, unit=unit, general=S.cfg.general)
+        except (WasteDataKitError, ValueError) as exc:
+            st.warning(str(exc))
+            return
+        st.caption(
+            "Matched percentages use only areas with both measures. The all-area comparison keeps the same numerator. It is unavailable when any area lacks valid generation. Review omissions before interpreting the difference."
+        )
+        display(totals)
+        csv_download(totals, "population-summary.csv")
+        st.write("Excluded rows", int((~rows.paired).sum()))
+        if (~rows.paired).any():
+            display(rows.loc[~rows.paired])
+        st.caption("The full ledger contains source values and area identifiers. Keep it private.")
+        csv_download(rows, "population-ledger.csv")
+
+
 def quality():
     r = S.r
+    reporting_populations()
     first, last = r.quality_before, r.quality_after
     if not last:
         st.info("Enable quality scoring in Cleaning Studio.")

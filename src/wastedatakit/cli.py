@@ -16,6 +16,7 @@ from .config import METHODS, Config
 from .exceptions import ExportError, OptionalDependencyError, WasteDataKitError
 from .io import load, profile
 from .pipeline import Pipeline
+from .populations import reporting_coverage
 from .synthetic import generate_synthetic
 from .utils import dump, read_yaml, require
 
@@ -96,6 +97,37 @@ def inspect_file(ctx: typer.Context, file: Path, config: Path | None = None, jso
         c = Config.resolve(config)
         d = load(file, **c.input.model_dump())
         emit(profile(d, c.general.markers))
+
+
+@app.command("coverage")
+def coverage(
+    ctx: typer.Context,
+    file: Path,
+    entity: str = typer.Option(..., help="Unique reporting entity within each period."),
+    period: str = typer.Option(..., help="Column naming the reporting period."),
+    generated: str = typer.Option(..., help="Generation column."),
+    outcome: str = typer.Option(..., help="One outcome such as collection or processing."),
+    unit: str = typer.Option(
+        ..., help="Common basis: kg/day, tonne/day, kg/period or tonne/period."
+    ),
+    config: Path | None = None,
+    json: bool = False,
+    show_rows: bool = typer.Option(False, help="Include raw rows. Use only in trusted storage."),
+):
+    """Compare reporting populations in a wide source table, separately by period."""
+    with _run(ctx, json) as emit:
+        policy = Config.resolve(config)
+        table = load(file, **policy.input.model_dump())
+        summary, ledger = reporting_coverage(
+            table,
+            entity=entity,
+            period=period,
+            generated=generated,
+            outcome=outcome,
+            unit=unit,
+            general=policy.general,
+        )
+        emit({"summary": summary, **({"ledger": ledger} if show_rows else {})})
 
 
 @app.command("validate")

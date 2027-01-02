@@ -48,6 +48,9 @@ def verify(directory: Path) -> None:
             "tests/regression/test_acceptance.py",
             "benchmarks/quick.yaml",
             "src/wastedatakit/app/main.py",
+            "src/wastedatakit/populations.py",
+            "tests/integration/test_populations.py",
+            "datasets/public/india-state-tpd.csv",
         ):
             assert any(m.endswith("/" + part) for m in members), part
         assert not any("__pycache__" in name or "/.git/" in name for name in members)

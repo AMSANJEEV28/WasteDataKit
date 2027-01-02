@@ -20,7 +20,7 @@ WEIGHTS = dict(
     geospatial_validity=0.1,
 )
 MARKERS = {
-    "missing": ["", "N/A", "NULL", "Not Available", "Missing", "--", "NA", "NaN"],
+    "missing": ["", "N/A", "NULL", "Not Available", "Not provided", "Missing", "--", "NA", "NaN"],
     "unknown": ["Unknown"],
     "not_applicable": ["Not applicable"],
     "not_collected": ["Not collected"],
@@ -179,6 +179,8 @@ class Units(Section):
 
     @model_validator(mode="after")
     def trusted_units(self):
+        if any(x <= 0 for x in self.factors_kg.values()):
+            raise ValueError("Factors must be positive.")
         reg = self.instrument_register
         if reg is None:
             return self
@@ -382,8 +384,6 @@ class Config(Section):
             raise ValueError("Contamination must be in (0,0.5].")
         if a.minimum is not None and a.maximum is not None and a.minimum > a.maximum:
             raise ValueError("Check anomaly bounds.")
-        if any(x <= 0 for x in self.units.factors_kg.values()):
-            raise ValueError("Factors must be positive.")
         if self.units.allow_density_conversion and not self.units.density_source:
             raise ValueError("Declare density_source.")
         if set([self.missing.strategy, *self.missing.fields.values()]) - set(STRATEGIES):

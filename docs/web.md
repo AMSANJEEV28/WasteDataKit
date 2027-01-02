@@ -49,6 +49,10 @@ In Cleaning Studio, choose **Compare unit scales within** only if you can identi
 
 For short registers, select **Fields identifying one event within each group**. Only use keys that identify the same event across copies. With a regular minimum above four, enable **Check short histories** and choose the lower limit. Click **Preview selected operations**. Expand **Why could some readings be unassessed?** to see comparison statuses and median bounds before confirmation. The [worked example](short-history.md) explains the effect of repeated and inconsistent slips.
 
+## Compare reporting populations
+
+In the local workspace, upload `datasets/public/india-state-tpd.csv`. Open **Quality Analysis → Compare reporting populations**. Choose `state`, `financial_year`, `generated_tpd`, `collected_tpd` and `tonne/day`. Select **Compare the selected source fields**. Check the two excluded rows and the 34 paired areas. Switching the outcome to `processed_tpd` gives 35 paired areas. [See how both percentages are calculated](reporting-coverage.md). You can download the summary and the row evidence separately.
+
 ## Check a weighing register
 
 In the full local application, import the fictional file `datasets/examples/instruments.csv`. In Cleaning Studio, open **Dated weighing records** and select **Check recorded units by instrument**. Paste the keys and values under `instrument_register` from `examples/instruments.yaml`. Omit the outer `units` and `instrument_register` keys. Clear any project default unit. Preview the run and inspect the record for 2 February from scale 001. Only confirm the policy once its date boundaries and source references agree with your register. See [the eight readings](instruments.md) for the expected decisions.

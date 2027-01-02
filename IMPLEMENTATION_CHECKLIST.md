@@ -52,7 +52,7 @@ Checked items have working code and a corresponding local test, build, example, 
 - [x] A prior public revision passed all nine Windows, macOS and Linux jobs and hosted sample download checks. Review each later commit independently.
 - [x] Matched reporting populations, qualified cell preservation, dated instrument scenarios and a four-study replay against ten result tables.
 - [x] Local manuscript compilation with resolved citations, figure, author affiliation and funding and conflict statement.
-- [x] The [dev2 revision](https://github.com/AMSANJEEV28/WasteDataKit/commit/a11bc913fddd6906320f909c49f1306de4fcdc10) passed Open Journals compilation, live Docker verification, all seven separate notebook kernels and nine operating system and Python combinations on GitHub. Inspect the workflows for each subsequent revision.
+- [x] The [dev3 revision](VERIFICATION.md#hosted-verification-for-3a803e8) passed Open Journals compilation, live Docker verification, all seven separate notebook kernels and nine operating system and Python combinations on GitHub. Inspect the workflows for each subsequent revision.
 - [x] Reusable reporting population comparison in the Python API, CLI and local application. Checked against both public outcomes and multi-period fixtures.
 - [ ] Verify continuing public development beyond six months, actual research use, human authorship and the complete AI disclosure before submission.
 - [ ] Confirm namespace and human author approval. Public source hosting is separate from a PyPI release, permanent archive and journal submission. Those steps are outstanding.

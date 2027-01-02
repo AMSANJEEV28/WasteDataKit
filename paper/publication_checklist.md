@@ -4,6 +4,8 @@
 
 The public development period is still too short for JOSS. This record separates the checks that can be rerun from the conclusions only the author or editors can make. Read the current [submission guidance](https://joss.readthedocs.io/en/latest/submitting.html), [paper format](https://joss.readthedocs.io/en/latest/paper.html) and [review criteria](https://joss.readthedocs.io/en/latest/review_criteria.html) again at submission.
 
+[Open the verified dev3 build record](../VERIFICATION.md#hosted-verification-for-3a803e8) for the source revision, test matrix, reproduced tables, package checks and four-page article preview.
+
 ## Before considering submission
 
 | Question | Evidence so far | Remaining decision or check |

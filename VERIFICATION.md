@@ -12,6 +12,20 @@
 
 Run `python scripts/check_paper.py --replay` after installing the project with the ML extra. The installed API must reproduce the numbers of eligible areas and both denominator comparisons from the two public outcomes. The test suite includes property tests for ratios, abstentions, duplicate-key refusal, the CLI and switching outcomes in the local application. Use the [current validation jobs](https://github.com/AMSANJEEV28/WasteDataKit/actions/workflows/tests.yml) for exact revision-specific test counts.
 
+## Hosted verification for 3a803e8
+
+The [dev3 source](https://github.com/AMSANJEEV28/WasteDataKit/commit/3a803e86bc3344fcba2bccb02b53de9987fef491) passed all five workflows. Counts are per environment. Running the same cases on several platforms does not increase the distinct test count.
+
+| Workflow | Observed evidence |
+| --- | --- |
+| [Validation](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53256386690) | 316 passed, 0 failed and 0 skipped on each of Windows, macOS and Ubuntu with Python 3.11, 3.12 and 3.13. Windows emitted an MSYS2 deprecation warning. |
+| [Package](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53256386745) | Wheel and source archive verified. The hosted wheel matched every file in the local build. A separate install retained 10 example records and verified 19 file digests in the exported bundle. |
+| [Documentation](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53256386668) | Strict manual, 42 Python blocks and seven notebooks executed in fresh kernels |
+| [Docker](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53256386685) | Live health check, non-root application process, synthetic data and PDF export |
+| [Manuscript and data](https://github.com/AMSANJEEV28/WasteDataKit/actions/runs/53256386675) | Open Journals built four pages. The library matched both source outcomes. Four studies matched ten tables. The author, affiliation, figure, funding disclosure and reference list were visible in the rendered draft. |
+
+The follow-up Windows workflow uses UCRT64 and verifies the Pango library location. The Python package and paper are unchanged. See the [current runs](https://github.com/AMSANJEEV28/WasteDataKit/actions/workflows/tests.yml) for verification after this infrastructure change.
+
 ## Hosted verification for a11bc91
 
 The following results refer to the [exact dev2 source revision](https://github.com/AMSANJEEV28/WasteDataKit/commit/a11bc913fddd6906320f909c49f1306de4fcdc10). The links identify the evidence even after later development changes the default branch.

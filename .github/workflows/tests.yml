@@ -20,12 +20,22 @@ jobs:
       - if: runner.os == 'macOS'
         run: brew install pango && echo "DYLD_FALLBACK_LIBRARY_PATH=$(brew --prefix)/lib" >> "$GITHUB_ENV"
       - if: runner.os == 'Windows'
+        id: msys2
         uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e  # v2
         with:
-          install: mingw-w64-x86_64-pango
-          msystem: MINGW64
+          install: mingw-w64-ucrt-x86_64-pango
+          msystem: UCRT64
       - if: runner.os == 'Windows'
-        run: echo "WEASYPRINT_DLL_DIRECTORIES=$env:RUNNER_TEMP\msys64\mingw64\bin" >> $env:GITHUB_ENV
+        name: Locate the UCRT64 Pango runtime
+        shell: pwsh
+        env:
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
+        run: |
+          $dllDirectory = Join-Path $env:MSYS2_LOCATION 'ucrt64\bin'
+          if (-not (Test-Path (Join-Path $dllDirectory 'libpango-1.0-0.dll'))) {
+            throw "Pango was not installed in the expected MSYS2 UCRT64 directory."
+          }
+          "WEASYPRINT_DLL_DIRECTORIES=$dllDirectory" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - run: python -m pip install -e ".[all,dev]"
       - run: python -m ruff check .
       - run: python -m ruff format --check .

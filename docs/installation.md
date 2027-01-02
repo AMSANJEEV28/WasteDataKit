@@ -15,6 +15,19 @@ wdk app
 
 If activation is restricted, call `.\.venv\Scripts\python.exe` and `.\.venv\Scripts\wdk.exe` directly. PDF rendering requires Pango and related libraries. Follow the [WeasyPrint platform instructions](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html) for MSYS2, DLL paths and verification.
 
+For a 64-bit Windows installation using the [MSYS2 UCRT64 environment](https://www.msys2.org/docs/environments/), install [Pango for UCRT64](https://packages.msys2.org/package/mingw-w64-ucrt-x86_64-pango) in that shell.
+
+```bash
+pacman -S mingw-w64-ucrt-x86_64-pango
+```
+
+Then set the DLL directory in the PowerShell session used to run WasteDataKit. Adjust the folder if MSYS2 is installed outside its default location. Check that the renderer sees Pango before generating a report.
+
+```powershell
+$env:WEASYPRINT_DLL_DIRECTORIES = 'C:\msys64\ucrt64\bin'
+python -m weasyprint --info
+```
+
 ## Linux and macOS
 
 ```bash
